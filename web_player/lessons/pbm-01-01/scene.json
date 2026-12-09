@@ -1,0 +1,233 @@
+{
+  "subbab_id": "pbm-01-01",
+  "subtes": "PBM",
+  "judul": "Pemakaian Huruf Kapital dan Huruf Miring",
+  "voice": "Sulafat",
+  "duration_sec": 188.8,
+  "preview_only": true,
+  "badge_text": "PBM • Pemakaian Huruf Kapital…",
+  "quiz_pause": {
+    "start": 162.54,
+    "end": 165.74,
+    "answer_start": 165.74
+  },
+  "scenes": [
+    {
+      "id": "scene-a1-story",
+      "template": "story_flow",
+      "start": 0.0,
+      "end": 32.59,
+      "module": "A",
+      "data": {
+        "badge": "PBM • PETA KAIDAH",
+        "title": "Kapital vs Miring (EYD V): Cek Visualnya!",
+        "nodes": [
+          {
+            "icon": "Aa",
+            "label": "Nama Diri vs Jenis",
+            "sub": "Semeru vs jeruk bali",
+            "tone": "accent"
+          },
+          {
+            "icon": "P",
+            "label": "Jabatan & Sapaan",
+            "sub": "Diikuti nama = Kapital",
+            "tone": "accent"
+          },
+          {
+            "icon": "I",
+            "label": "Huruf Miring",
+            "sub": "Judul & istilah asing",
+            "tone": "correct"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "POIN 1",
+            "text": "Geografi: Gunung Semeru (nama diri = kapital) vs jeruk bali (nama jenis…",
+            "tone": "accent"
+          },
+          {
+            "tag": "POIN 2",
+            "text": "Jabatan & Sapaan: Presiden Prabowo (diikuti nama = kapital) vs…",
+            "tone": "accent"
+          },
+          {
+            "tag": "POIN 3",
+            "text": "Bangsa, Suku, Bahasa, Sejarah: suku Jawa, bahasa Indonesia, Perang…",
+            "tone": "correct"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-a2-compare",
+      "template": "sentence_compare",
+      "start": 32.59,
+      "end": 69.245,
+      "module": "A",
+      "data": {
+        "badge": "EYD V • KAPITAL & MIRING",
+        "title": "Bandingkan Penulisan Nama Jenis & Judul Buku",
+        "rule_tag": "EYD V",
+        "wrong_label": "SALAH ❌",
+        "wrong_sentence": "Ibu membeli jeruk Bali dan membaca \"Laskar Pelangi\".",
+        "wrong_reason": "Nama jenis tidak dikapitalkan & judul buku wajib huruf miring.",
+        "right_label": "BENAR ✅",
+        "right_sentence": "Ibu membeli jeruk bali dan membaca *Laskar Pelangi*.",
+        "right_reason": "jeruk bali = nama jenis (kecil) + *Laskar Pelangi* = judul buku…",
+        "rule_note": "Nama diri geografi (Gunung Semeru) kapital; istilah asing belum…"
+      }
+    },
+    {
+      "id": "chapter-2",
+      "template": "chapter_stinger",
+      "start": 69.245,
+      "end": 71.095,
+      "module": "B",
+      "data": {
+        "modul_label": "MODUL 02",
+        "title": "02 • Radar Jebakan UTBK"
+      }
+    },
+    {
+      "id": "scene-b1-traps",
+      "template": "trap_radar",
+      "start": 71.095,
+      "end": 107.235,
+      "module": "B",
+      "data": {
+        "badge": "MODUL 02 • RADAR JEBAKAN",
+        "title": "3 Jebakan Klasik yang Wajib Diwaspadai",
+        "traps": [
+          {
+            "num": "JEBAKAN 01",
+            "icon": "flip",
+            "title": "Geografi Jenis",
+            "badge": "WASPADA 01",
+            "desc": "gula jawa, kacang bogor -> huruf kecil (bukan lokasi peta)",
+            "fix": "Coret opsi pengecoh sebelum menghitung/memilih!"
+          },
+          {
+            "num": "JEBAKAN 02",
+            "icon": "scope",
+            "title": "Jabatan Tanpa Nama",
+            "badge": "WASPADA 02",
+            "desc": "dilantik menjadi gubernur -> huruf 'g' kecil",
+            "fix": "Coret opsi pengecoh sebelum menghitung/memilih!"
+          },
+          {
+            "num": "JEBAKAN 03",
+            "icon": "warn",
+            "title": "Istilah vs Lembaga Asing",
+            "badge": "WASPADA 03",
+            "desc": "*work from home* (miring) vs World Health Organization (tegak, kapital)",
+            "fix": "Coret opsi pengecoh sebelum menghitung/memilih!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-b2-funnel",
+      "template": "step_funnel",
+      "start": 107.235,
+      "end": 135.935,
+      "module": "B",
+      "data": {
+        "badge": "ALGORITMA CEPAT",
+        "title": "Algoritma Eliminasi 3 Langkah",
+        "dots": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "steps": [
+          {
+            "tag": "LANGKAH 1",
+            "text": "Huruf G pada gubernur harus kecil karena tidak menyebut nama…"
+          },
+          {
+            "tag": "LANGKAH 2",
+            "text": "Jebakan ketiga adalah membedakan istilah asing dan nama lembaga…"
+          },
+          {
+            "tag": "LANGKAH 3",
+            "text": "Lihat perbandingan pada bagian bawah layar."
+          }
+        ],
+        "priority": {
+          "title": "★ ATURAN PRIORITAS:",
+          "text": "Eliminasi opsi pengecoh terlebih dahulu untuk mengunci akurasi."
+        }
+      }
+    },
+    {
+      "id": "chapter-3",
+      "template": "chapter_stinger",
+      "start": 135.935,
+      "end": 137.785,
+      "module": "C",
+      "data": {
+        "modul_label": "MODUL 03",
+        "title": "03 • Kuis Kilat 3 Detik"
+      }
+    },
+    {
+      "id": "scene-quiz",
+      "template": "quiz_split",
+      "start": 137.785,
+      "end": 188.8,
+      "module": "C",
+      "data": {
+        "badge": "KUIS KILAT • MODUL 03",
+        "left_mode": "quote",
+        "left_badge": "STIMULUS SOAL",
+        "left_title": "Kapital vs Miring (EYD V): Cek Visualnya!",
+        "left_body": "Bandingkan penulisan kalimat pada opsi A dan opsi B dengan saksama.",
+        "left_footer_1": "Bandingkan Opsi A vs Opsi B",
+        "left_footer_2": "Eliminasi jebakan klasik!",
+        "premise_fact": "Cermati kasus dan kaidah inti yang berlaku.",
+        "premise_conc": "Subtes PBM • Uji Ketelitian 3 Detik",
+        "question": "Manakah penulisan yang sesuai kaidah EYD V?",
+        "keyword_mark": "EYD V",
+        "option_a": "Ibu membeli jeruk bali dan membaca novel *Laskar Pelangi*.",
+        "option_b": "Ibu membeli jeruk Bali dan membaca novel \"Laskar Pelangi\".",
+        "correct": "A",
+        "anchor_title_correct": "✓ Tepat Sekali! — Kunci Opsi A",
+        "anchor_title_wrong": "✕ Kurang Tepat — Jawabannya Opsi A",
+        "anchor_title_default": "Kunci: Opsi A",
+        "anchor_sub": "jeruk bali (nama jenis = 'b' kecil) + *Laskar Pelangi* (judul buku = miring)",
+        "quiz_pause": {
+          "start": 162.54,
+          "end": 165.74,
+          "answer_start": 165.74
+        },
+        "timings": {
+          "overlay_in": 142.35,
+          "premise_in": 142.6,
+          "question_in": 148.135,
+          "mark_in": 149.035,
+          "opt_a_in": 153.785,
+          "opt_b_in": 182.93,
+          "wait_in": 159.96,
+          "answer_start": 165.74,
+          "eliminate_wrong": 172.74
+        }
+      }
+    },
+    {
+      "id": "scene-end",
+      "template": "end_card",
+      "start": 188.8,
+      "end": 190.8,
+      "module": "C",
+      "data": {
+        "title": "skolace.my.id",
+        "subtitle": "Materi Selesai • Pemakaian Huruf Kapital dan Huruf… (PBM-01-01)",
+        "button_label": "↻ Ulangi Materi"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1940 @@
+{
+  "subbab_id": "pk-01-05",
+  "subtes": "PK",
+  "judul_subbab": "Persamaan dan Fungsi Kuadrat",
+  "voice": "Varo",
+  "tempo": 1.0,
+  "duration_sec": 185.0,
+  "preview_only": true,
+  "modules": {
+    "A": {
+      "start": 0.0,
+      "end": 62.145
+    },
+    "B": {
+      "start": 63.995,
+      "end": 125.75
+    },
+    "C": {
+      "start": 127.6,
+      "end": 185.0
+    }
+  },
+  "quiz_pause": {
+    "start": 156.37,
+    "end": 159.57,
+    "answer_start": 159.57
+  },
+  "sentences": [
+    {
+      "idx": 0,
+      "module": "A",
+      "text": "Banyak peserta ujian langsung mencari akar persamaan kuadrat saat melihat soal aljabar.",
+      "start": 0.18,
+      "end": 6.37,
+      "words": [
+        {
+          "word": "Banyak",
+          "start": 0.18,
+          "end": 0.65
+        },
+        {
+          "word": "peserta",
+          "start": 0.68,
+          "end": 1.205
+        },
+        {
+          "word": "ujian",
+          "start": 1.235,
+          "end": 1.65
+        },
+        {
+          "word": "langsung",
+          "start": 1.68,
+          "end": 2.26
+        },
+        {
+          "word": "mencari",
+          "start": 2.29,
+          "end": 2.815
+        },
+        {
+          "word": "akar",
+          "start": 2.845,
+          "end": 3.205
+        },
+        {
+          "word": "persamaan",
+          "start": 3.235,
+          "end": 3.87
+        },
+        {
+          "word": "kuadrat",
+          "start": 3.9,
+          "end": 4.425
+        },
+        {
+          "word": "saat",
+          "start": 4.455,
+          "end": 4.815
+        },
+        {
+          "word": "melihat",
+          "start": 4.845,
+          "end": 5.37
+        },
+        {
+          "word": "soal",
+          "start": 5.4,
+          "end": 5.76
+        },
+        {
+          "word": "aljabar.",
+          "start": 5.79,
+          "end": 6.37
+        }
+      ]
+    },
+    {
+      "idx": 1,
+      "module": "A",
+      "text": "Padahal, kamu sering tidak perlu memfaktorkan sama sekali.",
+      "start": 6.92,
+      "end": 10.905,
+      "words": [
+        {
+          "word": "Padahal,",
+          "start": 6.92,
+          "end": 7.5
+        },
+        {
+          "word": "kamu",
+          "start": 7.53,
+          "end": 7.89
+        },
+        {
+          "word": "sering",
+          "start": 7.92,
+          "end": 8.39
+        },
+        {
+          "word": "tidak",
+          "start": 8.42,
+          "end": 8.835
+        },
+        {
+          "word": "perlu",
+          "start": 8.865,
+          "end": 9.28
+        },
+        {
+          "word": "memfaktorkan",
+          "start": 9.31,
+          "end": 9.96
+        },
+        {
+          "word": "sama",
+          "start": 9.99,
+          "end": 10.35
+        },
+        {
+          "word": "sekali.",
+          "start": 10.38,
+          "end": 10.905
+        }
+      ]
+    },
+    {
+      "idx": 2,
+      "module": "A",
+      "text": "Lihat pola Teorema Vieta di layar.",
+      "start": 11.455,
+      "end": 14.04,
+      "words": [
+        {
+          "word": "Lihat",
+          "start": 11.455,
+          "end": 11.87
+        },
+        {
+          "word": "pola",
+          "start": 11.9,
+          "end": 12.26
+        },
+        {
+          "word": "Teorema",
+          "start": 12.29,
+          "end": 12.815
+        },
+        {
+          "word": "Vieta",
+          "start": 12.845,
+          "end": 13.26
+        },
+        {
+          "word": "di",
+          "start": 13.29,
+          "end": 13.54
+        },
+        {
+          "word": "layar.",
+          "start": 13.57,
+          "end": 14.04
+        }
+      ]
+    },
+    {
+      "idx": 3,
+      "module": "A",
+      "text": "Saat soal menanyakan jumlah, hasil kali, atau menyusun persamaan kuadrat baru, langsung pakai rasio koefisiennya.",
+      "start": 14.59,
+      "end": 22.31,
+      "words": [
+        {
+          "word": "Saat",
+          "start": 14.59,
+          "end": 14.95
+        },
+        {
+          "word": "soal",
+          "start": 14.98,
+          "end": 15.34
+        },
+        {
+          "word": "menanyakan",
+          "start": 15.37,
+          "end": 16.02
+        },
+        {
+          "word": "jumlah,",
+          "start": 16.05,
+          "end": 16.575
+        },
+        {
+          "word": "hasil",
+          "start": 16.605,
+          "end": 17.02
+        },
+        {
+          "word": "kali,",
+          "start": 17.05,
+          "end": 17.465
+        },
+        {
+          "word": "atau",
+          "start": 17.495,
+          "end": 17.855
+        },
+        {
+          "word": "menyusun",
+          "start": 17.885,
+          "end": 18.465
+        },
+        {
+          "word": "persamaan",
+          "start": 18.495,
+          "end": 19.13
+        },
+        {
+          "word": "kuadrat",
+          "start": 19.16,
+          "end": 19.685
+        },
+        {
+          "word": "baru,",
+          "start": 19.715,
+          "end": 20.13
+        },
+        {
+          "word": "langsung",
+          "start": 20.16,
+          "end": 20.74
+        },
+        {
+          "word": "pakai",
+          "start": 20.77,
+          "end": 21.185
+        },
+        {
+          "word": "rasio",
+          "start": 21.215,
+          "end": 21.63
+        },
+        {
+          "word": "koefisiennya.",
+          "start": 21.66,
+          "end": 22.31
+        }
+      ]
+    },
+    {
+      "idx": 4,
+      "module": "A",
+      "text": "Strategi ini jauh lebih cepat dan anti salah hitung.",
+      "start": 22.86,
+      "end": 26.78,
+      "words": [
+        {
+          "word": "Strategi",
+          "start": 22.86,
+          "end": 23.44
+        },
+        {
+          "word": "ini",
+          "start": 23.47,
+          "end": 23.775
+        },
+        {
+          "word": "jauh",
+          "start": 23.805,
+          "end": 24.165
+        },
+        {
+          "word": "lebih",
+          "start": 24.195,
+          "end": 24.61
+        },
+        {
+          "word": "cepat",
+          "start": 24.64,
+          "end": 25.055
+        },
+        {
+          "word": "dan",
+          "start": 25.085,
+          "end": 25.39
+        },
+        {
+          "word": "anti",
+          "start": 25.42,
+          "end": 25.78
+        },
+        {
+          "word": "salah",
+          "start": 25.81,
+          "end": 26.225
+        },
+        {
+          "word": "hitung.",
+          "start": 26.255,
+          "end": 26.78
+        }
+      ]
+    },
+    {
+      "idx": 5,
+      "module": "A",
+      "text": "Sekarang perhatikan kurva parabola di layar.",
+      "start": 27.33,
+      "end": 30.425,
+      "words": [
+        {
+          "word": "Sekarang",
+          "start": 27.33,
+          "end": 27.91
+        },
+        {
+          "word": "perhatikan",
+          "start": 27.94,
+          "end": 28.59
+        },
+        {
+          "word": "kurva",
+          "start": 28.62,
+          "end": 29.035
+        },
+        {
+          "word": "parabola",
+          "start": 29.065,
+          "end": 29.645
+        },
+        {
+          "word": "di",
+          "start": 29.675,
+          "end": 29.925
+        },
+        {
+          "word": "layar.",
+          "start": 29.955,
+          "end": 30.425
+        }
+      ]
+    },
+    {
+      "idx": 6,
+      "module": "A",
+      "text": "Bentuk grafik langsung terbaca dari tanda koefisien eks kuadrat dan nilai diskriminannya.",
+      "start": 30.975,
+      "end": 36.96,
+      "words": [
+        {
+          "word": "Bentuk",
+          "start": 30.975,
+          "end": 31.445
+        },
+        {
+          "word": "grafik",
+          "start": 31.475,
+          "end": 31.945
+        },
+        {
+          "word": "langsung",
+          "start": 31.975,
+          "end": 32.555
+        },
+        {
+          "word": "terbaca",
+          "start": 32.585,
+          "end": 33.11
+        },
+        {
+          "word": "dari",
+          "start": 33.14,
+          "end": 33.5
+        },
+        {
+          "word": "tanda",
+          "start": 33.53,
+          "end": 33.945
+        },
+        {
+          "word": "koefisien",
+          "start": 33.975,
+          "end": 34.61
+        },
+        {
+          "word": "eks",
+          "start": 34.64,
+          "end": 34.945
+        },
+        {
+          "word": "kuadrat",
+          "start": 34.975,
+          "end": 35.5
+        },
+        {
+          "word": "dan",
+          "start": 35.53,
+          "end": 35.835
+        },
+        {
+          "word": "nilai",
+          "start": 35.865,
+          "end": 36.28
+        },
+        {
+          "word": "diskriminannya.",
+          "start": 36.31,
+          "end": 36.96
+        }
+      ]
+    },
+    {
+      "idx": 7,
+      "module": "A",
+      "text": "Koefisien positif membuat kurva terbuka ke atas, sedangkan diskriminan mengatur jumlah titik potong dengan sumbu eks.",
+      "start": 37.51,
+      "end": 45.715,
+      "words": [
+        {
+          "word": "Koefisien",
+          "start": 37.51,
+          "end": 38.145
+        },
+        {
+          "word": "positif",
+          "start": 38.175,
+          "end": 38.7
+        },
+        {
+          "word": "membuat",
+          "start": 38.73,
+          "end": 39.255
+        },
+        {
+          "word": "kurva",
+          "start": 39.285,
+          "end": 39.7
+        },
+        {
+          "word": "terbuka",
+          "start": 39.73,
+          "end": 40.255
+        },
+        {
+          "word": "ke",
+          "start": 40.285,
+          "end": 40.535
+        },
+        {
+          "word": "atas,",
+          "start": 40.565,
+          "end": 40.98
+        },
+        {
+          "word": "sedangkan",
+          "start": 41.01,
+          "end": 41.645
+        },
+        {
+          "word": "diskriminan",
+          "start": 41.675,
+          "end": 42.325
+        },
+        {
+          "word": "mengatur",
+          "start": 42.355,
+          "end": 42.935
+        },
+        {
+          "word": "jumlah",
+          "start": 42.965,
+          "end": 43.435
+        },
+        {
+          "word": "titik",
+          "start": 43.465,
+          "end": 43.88
+        },
+        {
+          "word": "potong",
+          "start": 43.91,
+          "end": 44.38
+        },
+        {
+          "word": "dengan",
+          "start": 44.41,
+          "end": 44.88
+        },
+        {
+          "word": "sumbu",
+          "start": 44.91,
+          "end": 45.325
+        },
+        {
+          "word": "eks.",
+          "start": 45.355,
+          "end": 45.715
+        }
+      ]
+    },
+    {
+      "idx": 8,
+      "module": "A",
+      "text": "Jika diskriminan negatif, kurva melayang tanpa menyentuh sumbu eks, yang dikenal sebagai definit.",
+      "start": 46.265,
+      "end": 53.025,
+      "words": [
+        {
+          "word": "Jika",
+          "start": 46.265,
+          "end": 46.625
+        },
+        {
+          "word": "diskriminan",
+          "start": 46.655,
+          "end": 47.305
+        },
+        {
+          "word": "negatif,",
+          "start": 47.335,
+          "end": 47.915
+        },
+        {
+          "word": "kurva",
+          "start": 47.945,
+          "end": 48.36
+        },
+        {
+          "word": "melayang",
+          "start": 48.39,
+          "end": 48.97
+        },
+        {
+          "word": "tanpa",
+          "start": 49.0,
+          "end": 49.415
+        },
+        {
+          "word": "menyentuh",
+          "start": 49.445,
+          "end": 50.08
+        },
+        {
+          "word": "sumbu",
+          "start": 50.11,
+          "end": 50.525
+        },
+        {
+          "word": "eks,",
+          "start": 50.555,
+          "end": 50.915
+        },
+        {
+          "word": "yang",
+          "start": 50.945,
+          "end": 51.305
+        },
+        {
+          "word": "dikenal",
+          "start": 51.335,
+          "end": 51.86
+        },
+        {
+          "word": "sebagai",
+          "start": 51.89,
+          "end": 52.415
+        },
+        {
+          "word": "definit.",
+          "start": 52.445,
+          "end": 53.025
+        }
+      ]
+    },
+    {
+      "idx": 9,
+      "module": "A",
+      "text": "Prinsip diskriminan ini juga dipakai saat mengecek kedudukan garis terhadap parabola serta menentukan daerah pertidaksamaan.",
+      "start": 53.575,
+      "end": 61.695,
+      "words": [
+        {
+          "word": "Prinsip",
+          "start": 53.575,
+          "end": 54.1
+        },
+        {
+          "word": "diskriminan",
+          "start": 54.13,
+          "end": 54.78
+        },
+        {
+          "word": "ini",
+          "start": 54.81,
+          "end": 55.115
+        },
+        {
+          "word": "juga",
+          "start": 55.145,
+          "end": 55.505
+        },
+        {
+          "word": "dipakai",
+          "start": 55.535,
+          "end": 56.06
+        },
+        {
+          "word": "saat",
+          "start": 56.09,
+          "end": 56.45
+        },
+        {
+          "word": "mengecek",
+          "start": 56.48,
+          "end": 57.06
+        },
+        {
+          "word": "kedudukan",
+          "start": 57.09,
+          "end": 57.725
+        },
+        {
+          "word": "garis",
+          "start": 57.755,
+          "end": 58.17
+        },
+        {
+          "word": "terhadap",
+          "start": 58.2,
+          "end": 58.78
+        },
+        {
+          "word": "parabola",
+          "start": 58.81,
+          "end": 59.39
+        },
+        {
+          "word": "serta",
+          "start": 59.42,
+          "end": 59.835
+        },
+        {
+          "word": "menentukan",
+          "start": 59.865,
+          "end": 60.515
+        },
+        {
+          "word": "daerah",
+          "start": 60.545,
+          "end": 61.015
+        },
+        {
+          "word": "pertidaksamaan.",
+          "start": 61.045,
+          "end": 61.695
+        }
+      ]
+    },
+    {
+      "idx": 10,
+      "module": "B",
+      "text": "Ada tiga jebakan klasik yang sering menggugurkan nilai pada topik fungsi kuadrat.",
+      "start": 63.995,
+      "end": 69.705,
+      "words": [
+        {
+          "word": "Ada",
+          "start": 63.995,
+          "end": 64.3
+        },
+        {
+          "word": "tiga",
+          "start": 64.33,
+          "end": 64.69
+        },
+        {
+          "word": "jebakan",
+          "start": 64.72,
+          "end": 65.245
+        },
+        {
+          "word": "klasik",
+          "start": 65.275,
+          "end": 65.745
+        },
+        {
+          "word": "yang",
+          "start": 65.775,
+          "end": 66.135
+        },
+        {
+          "word": "sering",
+          "start": 66.165,
+          "end": 66.635
+        },
+        {
+          "word": "menggugurkan",
+          "start": 66.665,
+          "end": 67.315
+        },
+        {
+          "word": "nilai",
+          "start": 67.345,
+          "end": 67.76
+        },
+        {
+          "word": "pada",
+          "start": 67.79,
+          "end": 68.15
+        },
+        {
+          "word": "topik",
+          "start": 68.18,
+          "end": 68.595
+        },
+        {
+          "word": "fungsi",
+          "start": 68.625,
+          "end": 69.095
+        },
+        {
+          "word": "kuadrat.",
+          "start": 69.125,
+          "end": 69.705
+        }
+      ]
+    },
+    {
+      "idx": 11,
+      "module": "B",
+      "text": "Pertama, lupa tanda negatif saat memakai jumlah akar dan absis titik puncak.",
+      "start": 70.255,
+      "end": 75.84,
+      "words": [
+        {
+          "word": "Pertama,",
+          "start": 70.255,
+          "end": 70.835
+        },
+        {
+          "word": "lupa",
+          "start": 70.865,
+          "end": 71.225
+        },
+        {
+          "word": "tanda",
+          "start": 71.255,
+          "end": 71.67
+        },
+        {
+          "word": "negatif",
+          "start": 71.7,
+          "end": 72.225
+        },
+        {
+          "word": "saat",
+          "start": 72.255,
+          "end": 72.615
+        },
+        {
+          "word": "memakai",
+          "start": 72.645,
+          "end": 73.17
+        },
+        {
+          "word": "jumlah",
+          "start": 73.2,
+          "end": 73.67
+        },
+        {
+          "word": "akar",
+          "start": 73.7,
+          "end": 74.06
+        },
+        {
+          "word": "dan",
+          "start": 74.09,
+          "end": 74.395
+        },
+        {
+          "word": "absis",
+          "start": 74.425,
+          "end": 74.84
+        },
+        {
+          "word": "titik",
+          "start": 74.87,
+          "end": 75.285
+        },
+        {
+          "word": "puncak.",
+          "start": 75.315,
+          "end": 75.84
+        }
+      ]
+    },
+    {
+      "idx": 12,
+      "module": "B",
+      "text": "Banyak peserta terburu-buru sehingga langsung membagi koefisien tanpa membalik tandanya.",
+      "start": 76.39,
+      "end": 82.255,
+      "words": [
+        {
+          "word": "Banyak",
+          "start": 76.39,
+          "end": 76.86
+        },
+        {
+          "word": "peserta",
+          "start": 76.89,
+          "end": 77.415
+        },
+        {
+          "word": "terburu-buru",
+          "start": 77.445,
+          "end": 78.095
+        },
+        {
+          "word": "sehingga",
+          "start": 78.125,
+          "end": 78.705
+        },
+        {
+          "word": "langsung",
+          "start": 78.735,
+          "end": 79.315
+        },
+        {
+          "word": "membagi",
+          "start": 79.345,
+          "end": 79.87
+        },
+        {
+          "word": "koefisien",
+          "start": 79.9,
+          "end": 80.535
+        },
+        {
+          "word": "tanpa",
+          "start": 80.565,
+          "end": 80.98
+        },
+        {
+          "word": "membalik",
+          "start": 81.01,
+          "end": 81.59
+        },
+        {
+          "word": "tandanya.",
+          "start": 81.62,
+          "end": 82.255
+        }
+      ]
+    },
+    {
+      "idx": 13,
+      "module": "B",
+      "text": "Kedua, terkecoh syarat definit positif.",
+      "start": 82.805,
+      "end": 85.55,
+      "words": [
+        {
+          "word": "Kedua,",
+          "start": 82.805,
+          "end": 83.275
+        },
+        {
+          "word": "terkecoh",
+          "start": 83.305,
+          "end": 83.885
+        },
+        {
+          "word": "syarat",
+          "start": 83.915,
+          "end": 84.385
+        },
+        {
+          "word": "definit",
+          "start": 84.415,
+          "end": 84.94
+        },
+        {
+          "word": "positif.",
+          "start": 84.97,
+          "end": 85.55
+        }
+      ]
+    },
+    {
+      "idx": 14,
+      "module": "B",
+      "text": "Banyak yang mengira definit positif berarti diskriminan positif, padahal syaratnya justru koefisien eks kuadrat positif dan diskriminan negatif.",
+      "start": 86.1,
+      "end": 95.925,
+      "words": [
+        {
+          "word": "Banyak",
+          "start": 86.1,
+          "end": 86.57
+        },
+        {
+          "word": "yang",
+          "start": 86.6,
+          "end": 86.96
+        },
+        {
+          "word": "mengira",
+          "start": 86.99,
+          "end": 87.515
+        },
+        {
+          "word": "definit",
+          "start": 87.545,
+          "end": 88.07
+        },
+        {
+          "word": "positif",
+          "start": 88.1,
+          "end": 88.625
+        },
+        {
+          "word": "berarti",
+          "start": 88.655,
+          "end": 89.18
+        },
+        {
+          "word": "diskriminan",
+          "start": 89.21,
+          "end": 89.86
+        },
+        {
+          "word": "positif,",
+          "start": 89.89,
+          "end": 90.47
+        },
+        {
+          "word": "padahal",
+          "start": 90.5,
+          "end": 91.025
+        },
+        {
+          "word": "syaratnya",
+          "start": 91.055,
+          "end": 91.69
+        },
+        {
+          "word": "justru",
+          "start": 91.72,
+          "end": 92.19
+        },
+        {
+          "word": "koefisien",
+          "start": 92.22,
+          "end": 92.855
+        },
+        {
+          "word": "eks",
+          "start": 92.885,
+          "end": 93.19
+        },
+        {
+          "word": "kuadrat",
+          "start": 93.22,
+          "end": 93.745
+        },
+        {
+          "word": "positif",
+          "start": 93.775,
+          "end": 94.3
+        },
+        {
+          "word": "dan",
+          "start": 94.33,
+          "end": 94.635
+        },
+        {
+          "word": "diskriminan",
+          "start": 94.665,
+          "end": 95.315
+        },
+        {
+          "word": "negatif.",
+          "start": 95.345,
+          "end": 95.925
+        }
+      ]
+    },
+    {
+      "idx": 15,
+      "module": "B",
+      "text": "Ketiga, jebakan pada soal kecukupan data yang menanyakan letak akar atau perpotongan sumbu eks.",
+      "start": 96.475,
+      "end": 103.2,
+      "words": [
+        {
+          "word": "Ketiga,",
+          "start": 96.475,
+          "end": 97.0
+        },
+        {
+          "word": "jebakan",
+          "start": 97.03,
+          "end": 97.555
+        },
+        {
+          "word": "pada",
+          "start": 97.585,
+          "end": 97.945
+        },
+        {
+          "word": "soal",
+          "start": 97.975,
+          "end": 98.335
+        },
+        {
+          "word": "kecukupan",
+          "start": 98.365,
+          "end": 99.0
+        },
+        {
+          "word": "data",
+          "start": 99.03,
+          "end": 99.39
+        },
+        {
+          "word": "yang",
+          "start": 99.42,
+          "end": 99.78
+        },
+        {
+          "word": "menanyakan",
+          "start": 99.81,
+          "end": 100.46
+        },
+        {
+          "word": "letak",
+          "start": 100.49,
+          "end": 100.905
+        },
+        {
+          "word": "akar",
+          "start": 100.935,
+          "end": 101.295
+        },
+        {
+          "word": "atau",
+          "start": 101.325,
+          "end": 101.685
+        },
+        {
+          "word": "perpotongan",
+          "start": 101.715,
+          "end": 102.365
+        },
+        {
+          "word": "sumbu",
+          "start": 102.395,
+          "end": 102.81
+        },
+        {
+          "word": "eks.",
+          "start": 102.84,
+          "end": 103.2
+        }
+      ]
+    },
+    {
+      "idx": 16,
+      "module": "B",
+      "text": "Pernyataan satu sering hanya memberi koefisien utama tanpa nilai konstanta.",
+      "start": 103.75,
+      "end": 108.97,
+      "words": [
+        {
+          "word": "Pernyataan",
+          "start": 103.75,
+          "end": 104.4
+        },
+        {
+          "word": "satu",
+          "start": 104.43,
+          "end": 104.79
+        },
+        {
+          "word": "sering",
+          "start": 104.82,
+          "end": 105.29
+        },
+        {
+          "word": "hanya",
+          "start": 105.32,
+          "end": 105.735
+        },
+        {
+          "word": "memberi",
+          "start": 105.765,
+          "end": 106.29
+        },
+        {
+          "word": "koefisien",
+          "start": 106.32,
+          "end": 106.955
+        },
+        {
+          "word": "utama",
+          "start": 106.985,
+          "end": 107.4
+        },
+        {
+          "word": "tanpa",
+          "start": 107.43,
+          "end": 107.845
+        },
+        {
+          "word": "nilai",
+          "start": 107.875,
+          "end": 108.29
+        },
+        {
+          "word": "konstanta.",
+          "start": 108.32,
+          "end": 108.97
+        }
+      ]
+    },
+    {
+      "idx": 17,
+      "module": "B",
+      "text": "Jangan langsung memilih cukup sebelum memastikan apakah kedua pernyataan benar-benar mengunci nilai diskriminan atau sekadar arah bukaan grafik.",
+      "start": 109.52,
+      "end": 119.265,
+      "words": [
+        {
+          "word": "Jangan",
+          "start": 109.52,
+          "end": 109.99
+        },
+        {
+          "word": "langsung",
+          "start": 110.02,
+          "end": 110.6
+        },
+        {
+          "word": "memilih",
+          "start": 110.63,
+          "end": 111.155
+        },
+        {
+          "word": "cukup",
+          "start": 111.185,
+          "end": 111.6
+        },
+        {
+          "word": "sebelum",
+          "start": 111.63,
+          "end": 112.155
+        },
+        {
+          "word": "memastikan",
+          "start": 112.185,
+          "end": 112.835
+        },
+        {
+          "word": "apakah",
+          "start": 112.865,
+          "end": 113.335
+        },
+        {
+          "word": "kedua",
+          "start": 113.365,
+          "end": 113.78
+        },
+        {
+          "word": "pernyataan",
+          "start": 113.81,
+          "end": 114.46
+        },
+        {
+          "word": "benar-benar",
+          "start": 114.49,
+          "end": 115.14
+        },
+        {
+          "word": "mengunci",
+          "start": 115.17,
+          "end": 115.75
+        },
+        {
+          "word": "nilai",
+          "start": 115.78,
+          "end": 116.195
+        },
+        {
+          "word": "diskriminan",
+          "start": 116.225,
+          "end": 116.875
+        },
+        {
+          "word": "atau",
+          "start": 116.905,
+          "end": 117.265
+        },
+        {
+          "word": "sekadar",
+          "start": 117.295,
+          "end": 117.82
+        },
+        {
+          "word": "arah",
+          "start": 117.85,
+          "end": 118.21
+        },
+        {
+          "word": "bukaan",
+          "start": 118.24,
+          "end": 118.71
+        },
+        {
+          "word": "grafik.",
+          "start": 118.74,
+          "end": 119.265
+        }
+      ]
+    },
+    {
+      "idx": 18,
+      "module": "B",
+      "text": "Selalu eliminasi opsi yang mengabaikan syarat koefisien utama tidak boleh nol.",
+      "start": 119.815,
+      "end": 125.3,
+      "words": [
+        {
+          "word": "Selalu",
+          "start": 119.815,
+          "end": 120.285
+        },
+        {
+          "word": "eliminasi",
+          "start": 120.315,
+          "end": 120.95
+        },
+        {
+          "word": "opsi",
+          "start": 120.98,
+          "end": 121.34
+        },
+        {
+          "word": "yang",
+          "start": 121.37,
+          "end": 121.73
+        },
+        {
+          "word": "mengabaikan",
+          "start": 121.76,
+          "end": 122.41
+        },
+        {
+          "word": "syarat",
+          "start": 122.44,
+          "end": 122.91
+        },
+        {
+          "word": "koefisien",
+          "start": 122.94,
+          "end": 123.575
+        },
+        {
+          "word": "utama",
+          "start": 123.605,
+          "end": 124.02
+        },
+        {
+          "word": "tidak",
+          "start": 124.05,
+          "end": 124.465
+        },
+        {
+          "word": "boleh",
+          "start": 124.495,
+          "end": 124.91
+        },
+        {
+          "word": "nol.",
+          "start": 124.94,
+          "end": 125.3
+        }
+      ]
+    },
+    {
+      "idx": 19,
+      "module": "C",
+      "text": "Saatnya uji kecepatan tanpa coretan panjang.",
+      "start": 127.6,
+      "end": 130.735,
+      "words": [
+        {
+          "word": "Saatnya",
+          "start": 127.6,
+          "end": 128.125
+        },
+        {
+          "word": "uji",
+          "start": 128.155,
+          "end": 128.46
+        },
+        {
+          "word": "kecepatan",
+          "start": 128.49,
+          "end": 129.125
+        },
+        {
+          "word": "tanpa",
+          "start": 129.155,
+          "end": 129.57
+        },
+        {
+          "word": "coretan",
+          "start": 129.6,
+          "end": 130.125
+        },
+        {
+          "word": "panjang.",
+          "start": 130.155,
+          "end": 130.735
+        }
+      ]
+    },
+    {
+      "idx": 20,
+      "module": "C",
+      "text": "Lihat fungsi kuadrat di layar, yaitu minus dua eks kuadrat tambah empat eks kurang lima.",
+      "start": 131.285,
+      "end": 137.875,
+      "words": [
+        {
+          "word": "Lihat",
+          "start": 131.285,
+          "end": 131.7
+        },
+        {
+          "word": "fungsi",
+          "start": 131.73,
+          "end": 132.2
+        },
+        {
+          "word": "kuadrat",
+          "start": 132.23,
+          "end": 132.755
+        },
+        {
+          "word": "di",
+          "start": 132.785,
+          "end": 133.035
+        },
+        {
+          "word": "layar,",
+          "start": 133.065,
+          "end": 133.535
+        },
+        {
+          "word": "yaitu",
+          "start": 133.565,
+          "end": 133.98
+        },
+        {
+          "word": "minus",
+          "start": 134.01,
+          "end": 134.425
+        },
+        {
+          "word": "dua",
+          "start": 134.455,
+          "end": 134.76
+        },
+        {
+          "word": "eks",
+          "start": 134.79,
+          "end": 135.095
+        },
+        {
+          "word": "kuadrat",
+          "start": 135.125,
+          "end": 135.65
+        },
+        {
+          "word": "tambah",
+          "start": 135.68,
+          "end": 136.15
+        },
+        {
+          "word": "empat",
+          "start": 136.18,
+          "end": 136.595
+        },
+        {
+          "word": "eks",
+          "start": 136.625,
+          "end": 136.93
+        },
+        {
+          "word": "kurang",
+          "start": 136.96,
+          "end": 137.43
+        },
+        {
+          "word": "lima.",
+          "start": 137.46,
+          "end": 137.875
+        }
+      ]
+    },
+    {
+      "idx": 21,
+      "module": "C",
+      "text": "Menurutmu, apakah grafik parabola tersebut memotong sumbu eks?",
+      "start": 138.425,
+      "end": 142.74,
+      "words": [
+        {
+          "word": "Menurutmu,",
+          "start": 138.425,
+          "end": 139.075
+        },
+        {
+          "word": "apakah",
+          "start": 139.105,
+          "end": 139.575
+        },
+        {
+          "word": "grafik",
+          "start": 139.605,
+          "end": 140.075
+        },
+        {
+          "word": "parabola",
+          "start": 140.105,
+          "end": 140.685
+        },
+        {
+          "word": "tersebut",
+          "start": 140.715,
+          "end": 141.295
+        },
+        {
+          "word": "memotong",
+          "start": 141.325,
+          "end": 141.905
+        },
+        {
+          "word": "sumbu",
+          "start": 141.935,
+          "end": 142.35
+        },
+        {
+          "word": "eks?",
+          "start": 142.38,
+          "end": 142.74
+        }
+      ]
+    },
+    {
+      "idx": 22,
+      "module": "C",
+      "text": "Opsi A, memotong sumbu eks di dua titik berbeda.",
+      "start": 143.29,
+      "end": 146.99,
+      "words": [
+        {
+          "word": "Opsi",
+          "start": 143.29,
+          "end": 143.65
+        },
+        {
+          "word": "A,",
+          "start": 143.68,
+          "end": 143.93
+        },
+        {
+          "word": "memotong",
+          "start": 143.96,
+          "end": 144.54
+        },
+        {
+          "word": "sumbu",
+          "start": 144.57,
+          "end": 144.985
+        },
+        {
+          "word": "eks",
+          "start": 145.015,
+          "end": 145.32
+        },
+        {
+          "word": "di",
+          "start": 145.35,
+          "end": 145.6
+        },
+        {
+          "word": "dua",
+          "start": 145.63,
+          "end": 145.935
+        },
+        {
+          "word": "titik",
+          "start": 145.965,
+          "end": 146.38
+        },
+        {
+          "word": "berbeda.",
+          "start": 146.41,
+          "end": 146.99
+        }
+      ]
+    },
+    {
+      "idx": 23,
+      "module": "C",
+      "text": "Opsi B, tidak memotong sumbu eks karena seluruh kurva berada di bawah sumbu.",
+      "start": 147.54,
+      "end": 153.24,
+      "words": [
+        {
+          "word": "Opsi",
+          "start": 147.54,
+          "end": 147.9
+        },
+        {
+          "word": "B,",
+          "start": 147.93,
+          "end": 148.18
+        },
+        {
+          "word": "tidak",
+          "start": 148.21,
+          "end": 148.625
+        },
+        {
+          "word": "memotong",
+          "start": 148.655,
+          "end": 149.235
+        },
+        {
+          "word": "sumbu",
+          "start": 149.265,
+          "end": 149.68
+        },
+        {
+          "word": "eks",
+          "start": 149.71,
+          "end": 150.015
+        },
+        {
+          "word": "karena",
+          "start": 150.045,
+          "end": 150.515
+        },
+        {
+          "word": "seluruh",
+          "start": 150.545,
+          "end": 151.07
+        },
+        {
+          "word": "kurva",
+          "start": 151.1,
+          "end": 151.515
+        },
+        {
+          "word": "berada",
+          "start": 151.545,
+          "end": 152.015
+        },
+        {
+          "word": "di",
+          "start": 152.045,
+          "end": 152.295
+        },
+        {
+          "word": "bawah",
+          "start": 152.325,
+          "end": 152.74
+        },
+        {
+          "word": "sumbu.",
+          "start": 152.77,
+          "end": 153.24
+        }
+      ]
+    },
+    {
+      "idx": 24,
+      "module": "C",
+      "text": "Tentukan pilihanmu dalam tiga detik.",
+      "start": 153.79,
+      "end": 156.37,
+      "words": [
+        {
+          "word": "Tentukan",
+          "start": 153.79,
+          "end": 154.37
+        },
+        {
+          "word": "pilihanmu",
+          "start": 154.4,
+          "end": 155.035
+        },
+        {
+          "word": "dalam",
+          "start": 155.065,
+          "end": 155.48
+        },
+        {
+          "word": "tiga",
+          "start": 155.51,
+          "end": 155.87
+        },
+        {
+          "word": "detik.",
+          "start": 155.9,
+          "end": 156.37
+        }
+      ]
+    },
+    {
+      "idx": 25,
+      "module": "C",
+      "text": "Jawabannya adalah opsi B karena nilai diskriminannya jelas negatif.",
+      "start": 159.57,
+      "end": 164.04,
+      "words": [
+        {
+          "word": "Jawabannya",
+          "start": 159.57,
+          "end": 160.22
+        },
+        {
+          "word": "adalah",
+          "start": 160.25,
+          "end": 160.72
+        },
+        {
+          "word": "opsi",
+          "start": 160.75,
+          "end": 161.11
+        },
+        {
+          "word": "B",
+          "start": 161.14,
+          "end": 161.36
+        },
+        {
+          "word": "karena",
+          "start": 161.39,
+          "end": 161.86
+        },
+        {
+          "word": "nilai",
+          "start": 161.89,
+          "end": 162.305
+        },
+        {
+          "word": "diskriminannya",
+          "start": 162.335,
+          "end": 162.985
+        },
+        {
+          "word": "jelas",
+          "start": 163.015,
+          "end": 163.43
+        },
+        {
+          "word": "negatif.",
+          "start": 163.46,
+          "end": 164.04
+        }
+      ]
+    },
+    {
+      "idx": 26,
+      "module": "C",
+      "text": "Kuadrat dari empat hanya enam belas, jauh lebih kecil dibanding empat kali minus dua kali minus lima yang bernilai empat puluh.",
+      "start": 164.59,
+      "end": 174.015,
+      "words": [
+        {
+          "word": "Kuadrat",
+          "start": 164.59,
+          "end": 165.115
+        },
+        {
+          "word": "dari",
+          "start": 165.145,
+          "end": 165.505
+        },
+        {
+          "word": "empat",
+          "start": 165.535,
+          "end": 165.95
+        },
+        {
+          "word": "hanya",
+          "start": 165.98,
+          "end": 166.395
+        },
+        {
+          "word": "enam",
+          "start": 166.425,
+          "end": 166.785
+        },
+        {
+          "word": "belas,",
+          "start": 166.815,
+          "end": 167.285
+        },
+        {
+          "word": "jauh",
+          "start": 167.315,
+          "end": 167.675
+        },
+        {
+          "word": "lebih",
+          "start": 167.705,
+          "end": 168.12
+        },
+        {
+          "word": "kecil",
+          "start": 168.15,
+          "end": 168.565
+        },
+        {
+          "word": "dibanding",
+          "start": 168.595,
+          "end": 169.23
+        },
+        {
+          "word": "empat",
+          "start": 169.26,
+          "end": 169.675
+        },
+        {
+          "word": "kali",
+          "start": 169.705,
+          "end": 170.065
+        },
+        {
+          "word": "minus",
+          "start": 170.095,
+          "end": 170.51
+        },
+        {
+          "word": "dua",
+          "start": 170.54,
+          "end": 170.845
+        },
+        {
+          "word": "kali",
+          "start": 170.875,
+          "end": 171.235
+        },
+        {
+          "word": "minus",
+          "start": 171.265,
+          "end": 171.68
+        },
+        {
+          "word": "lima",
+          "start": 171.71,
+          "end": 172.07
+        },
+        {
+          "word": "yang",
+          "start": 172.1,
+          "end": 172.46
+        },
+        {
+          "word": "bernilai",
+          "start": 172.49,
+          "end": 173.07
+        },
+        {
+          "word": "empat",
+          "start": 173.1,
+          "end": 173.515
+        },
+        {
+          "word": "puluh.",
+          "start": 173.545,
+          "end": 174.015
+        }
+      ]
+    },
+    {
+      "idx": 27,
+      "module": "C",
+      "text": "Karena koefisien eks kuadrat negatif dan diskriminan negatif, fungsi ini bersifat definit negatif sehingga kurva melayang di bawah sumbu eks.",
+      "start": 174.565,
+      "end": 184.55,
+      "words": [
+        {
+          "word": "Karena",
+          "start": 174.565,
+          "end": 175.035
+        },
+        {
+          "word": "koefisien",
+          "start": 175.065,
+          "end": 175.7
+        },
+        {
+          "word": "eks",
+          "start": 175.73,
+          "end": 176.035
+        },
+        {
+          "word": "kuadrat",
+          "start": 176.065,
+          "end": 176.59
+        },
+        {
+          "word": "negatif",
+          "start": 176.62,
+          "end": 177.145
+        },
+        {
+          "word": "dan",
+          "start": 177.175,
+          "end": 177.48
+        },
+        {
+          "word": "diskriminan",
+          "start": 177.51,
+          "end": 178.16
+        },
+        {
+          "word": "negatif,",
+          "start": 178.19,
+          "end": 178.77
+        },
+        {
+          "word": "fungsi",
+          "start": 178.8,
+          "end": 179.27
+        },
+        {
+          "word": "ini",
+          "start": 179.3,
+          "end": 179.605
+        },
+        {
+          "word": "bersifat",
+          "start": 179.635,
+          "end": 180.215
+        },
+        {
+          "word": "definit",
+          "start": 180.245,
+          "end": 180.77
+        },
+        {
+          "word": "negatif",
+          "start": 180.8,
+          "end": 181.325
+        },
+        {
+          "word": "sehingga",
+          "start": 181.355,
+          "end": 181.935
+        },
+        {
+          "word": "kurva",
+          "start": 181.965,
+          "end": 182.38
+        },
+        {
+          "word": "melayang",
+          "start": 182.41,
+          "end": 182.99
+        },
+        {
+          "word": "di",
+          "start": 183.02,
+          "end": 183.27
+        },
+        {
+          "word": "bawah",
+          "start": 183.3,
+          "end": 183.715
+        },
+        {
+          "word": "sumbu",
+          "start": 183.745,
+          "end": 184.16
+        },
+        {
+          "word": "eks.",
+          "start": 184.19,
+          "end": 184.55
+        }
+      ]
+    }
+  ],
+  "visual_cues": {
+    "modul_a_hook": "Tak Perlu Faktorkan! Kuasai Vieta & Diskriminan",
+    "modul_a_points": [
+      "Vieta: x₁ + x₂ = -b/a | x₁ · x₂ = c/a",
+      "Bukaan kurva: a > 0 (ke atas) | a < 0 (ke bawah)",
+      "Diskriminan D = b² - 4ac: D > 0 (2 titik), D = 0 (singgung), D < 0 (definit)"
+    ],
+    "modul_b_traps": [
+      "Jebakan 1: Lupa tanda minus pada x₁ + x₂ = -b/a & xp = -b/(2a)",
+      "Jebakan 2: Definit positif berarti a > 0 & D < 0 (bukan D > 0!)",
+      "Jebakan 3: Kecukupan Data — cek syarat a ≠ 0 dan kecukupan nilai D"
+    ],
+    "modul_c_quiz_question": "f(x) = -2x² + 4x - 5. Apakah grafik memotong sumbu-x?",
+    "modul_c_option_a": "Memotong sumbu-x di 2 titik",
+    "modul_c_option_b": "Tidak memotong (definit negatif)",
+    "modul_c_correct": "B",
+    "modul_c_anchor_text": "D = 4² - 4(-2)(-5) = 16 - 40 < 0 & a < 0 → Definit Negatif"
+  }
+}

@@ -1,0 +1,281 @@
+{
+  "subbab_id": "pu-01-04",
+  "subtes": "PU",
+  "judul": "Evaluasi Argumen (Memperkuat dan Memperlemah Pernyataan)",
+  "voice": "Varo",
+  "duration_sec": 166.388,
+  "preview_only": false,
+  "badge_text": "PU • Evaluasi Argumen",
+  "quiz_pause": {
+    "start": 148.94,
+    "end": 152.14,
+    "answer_start": 152.14
+  },
+  "scenes": [
+    {
+      "id": "scene-a1-story",
+      "template": "story_flow",
+      "start": 0.0,
+      "end": 13.692,
+      "module": "A",
+      "data": {
+        "badge": "KASUS PEMBUKA",
+        "title": "Kafe Ramai Usai Pasang Lampu Neon",
+        "nodes": [
+          {
+            "icon": "💡",
+            "label": "NEON KAFE",
+            "sub": "Pasang lampu baru",
+            "tone": "accent"
+          },
+          {
+            "icon": "👥",
+            "label": "Ramai Pengunjung",
+            "sub": "Tepat di hari sama",
+            "tone": "accent"
+          },
+          {
+            "icon": "↑",
+            "label": "Omzet Naik",
+            "sub": "Pemilik yakin efek lampu",
+            "tone": "correct"
+          }
+        ],
+        "twist": {
+          "label": "DISKON BESAR?",
+          "tone": "danger"
+        },
+        "takeaway": "Korelasi ≠ Penyebab Pasti — cek faktor lain!"
+      }
+    },
+    {
+      "id": "scene-a2-bridge",
+      "template": "bridge_diagram",
+      "start": 13.692,
+      "end": 37.05,
+      "module": "A",
+      "data": {
+        "badge": "ANATOMI ARGUMEN",
+        "title": "Jembatan Asumsi: Memperkuat vs Memperlemah",
+        "left_island": "Fakta Awal",
+        "left_sub": "(Pulau 1)",
+        "right_island": "Kesimpulan",
+        "right_sub": "(Pulau 2)",
+        "bridge_label": "Jembatan Asumsi Implisit",
+        "strengthen_label": "+ MEMPERKUAT: Bukti Relevan",
+        "weaken_label": "− MEMPERLEMAH: Sebab Lain",
+        "takeaway": "Serang Jembatan = Runtuhkan Argumen"
+      }
+    },
+    {
+      "id": "scene-a3a-paradox",
+      "template": "venn_logic",
+      "start": 37.05,
+      "end": 44.39,
+      "module": "A",
+      "data": {
+        "badge": "RESOLUSI PARADOKS",
+        "title": "Menyelesaikan Paradoks Dua Fakta",
+        "mode": "implication",
+        "premise_p": "Fakta A",
+        "conclusion_q": "Fakta B",
+        "overlap_label": "Info Penghubung Masuk Akal",
+        "cards": [
+          {
+            "tag": "ATURAN PARADOKS",
+            "text": "Cari satu fakta baru yang membuat A dan B logis terjadi bersamaan.",
+            "tone": "correct"
+          },
+          {
+            "tag": "HINDARI",
+            "text": "Jangan memilih pernyataan yang hanya mengulang atau membantah A/B.",
+            "tone": "danger"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-a3b-scale",
+      "template": "balance_scale",
+      "start": 44.39,
+      "end": 51.874,
+      "module": "A",
+      "data": {
+        "badge": "KUALITAS BUKTI",
+        "title": "Bandingkan Kualitas Bukti",
+        "left_title": "Fakta Objektif",
+        "left_sub": "Terukur & Data Jelas",
+        "right_title": "Opini Emosional",
+        "right_sub": "Tanpa Dasar Kuat",
+        "tilt_deg": -12,
+        "strike_side": "right",
+        "takeaway": "Data objektif terukur selalu mengalahkan opini emosional."
+      }
+    },
+    {
+      "id": "scene-a3c-target",
+      "template": "target_scope",
+      "start": 51.874,
+      "end": 58.196,
+      "module": "A",
+      "data": {
+        "badge": "FOKUS LINGKUP",
+        "title": "Arah Panah Bukti ke Inti Simpulan",
+        "core_label": "Inti",
+        "mid_label": "Simpulan",
+        "hit_label": "TEPAT SASARAN",
+        "miss_label": "✕ Luar Lingkup",
+        "takeaway": "Pastikan bukti menyasar inti kesimpulan, bukan topik lain."
+      }
+    },
+    {
+      "id": "chapter-2",
+      "template": "chapter_stinger",
+      "start": 58.196,
+      "end": 60.046,
+      "module": "B",
+      "data": {
+        "modul_label": "MODUL 02",
+        "title": "02 • Radar Jebakan UTBK"
+      }
+    },
+    {
+      "id": "scene-b1-traps",
+      "template": "trap_radar",
+      "start": 60.046,
+      "end": 86.013,
+      "module": "B",
+      "data": {
+        "badge": "MODUL 02 • RADAR JEBAKAN",
+        "title": "3 Jebakan Klasik yang Wajib Diwaspadai",
+        "traps": [
+          {
+            "num": "JEBAKAN 01",
+            "icon": "flip",
+            "title": "Korelasi ≠ Kausalitas",
+            "badge": "A & B Bersamaan ≠ Sebab",
+            "desc": "Dua kejadian berbarengan belum tentu saling menyebabkan.",
+            "fix": "Cek faktor ketiga / penyebab alternatif!"
+          },
+          {
+            "num": "JEBAKAN 02",
+            "icon": "scope",
+            "title": "Kata Ekstrem Absolut",
+            "badge": "SEMUA • SELALU • PASTI",
+            "desc": "Klaim 100% tanpa pengecualian sangat rapuh dan mudah patah.",
+            "fix": "Waspadai kuantor ekstrem yang terlalu luas!"
+          },
+          {
+            "num": "JEBAKAN 03",
+            "icon": "warn",
+            "title": "Balik Arah & Opini Luar",
+            "badge": "B → A / Opini Subjektif",
+            "desc": "Membalik arah sebab-akibat atau menyodorkan opini luar lingkup.",
+            "fix": "Pastikan arah bukti tepat ke inti argumen!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-b2-funnel",
+      "template": "step_funnel",
+      "start": 86.013,
+      "end": 119.739,
+      "module": "B",
+      "data": {
+        "badge": "ALGORITMA CEPAT",
+        "title": "Algoritma Eliminasi 3 Langkah",
+        "dots": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "steps": [
+          {
+            "tag": "LANGKAH 1",
+            "text": "Kunci Kesimpulan Utama (Abaikan Pengecoh)"
+          },
+          {
+            "tag": "LANGKAH 2",
+            "text": "Coret Luar Topik, Opini & Klaim Absolut"
+          },
+          {
+            "tag": "LANGKAH 3",
+            "text": "Uji Dampak ke Jembatan Asumsi"
+          }
+        ],
+        "priority": {
+          "title": "★ ATURAN PRIORITAS (Jika 2 Bukti Relevan):",
+          "text": "Pilih data yang paling menyentuh akar sebab-akibat!"
+        }
+      }
+    },
+    {
+      "id": "chapter-3",
+      "template": "chapter_stinger",
+      "start": 119.739,
+      "end": 121.589,
+      "module": "C",
+      "data": {
+        "modul_label": "MODUL 03",
+        "title": "03 • Kuis Kilat 3 Detik"
+      }
+    },
+    {
+      "id": "scene-quiz",
+      "template": "quiz_split",
+      "start": 121.589,
+      "end": 166.388,
+      "module": "C",
+      "data": {
+        "badge": "KUIS KILAT • MODUL 03",
+        "left_mode": "svg_case",
+        "svg_preset": "bike_pollution",
+        "left_badge": "ILUSTRASI KASUS",
+        "left_footer_1": "Fakta: Polusi turun bersamaan",
+        "left_footer_2": "Simpulan: Efek jalur sepeda?",
+        "premise_fact": "Jalur sepeda dibangun → Polusi kota turun drastis.",
+        "premise_conc": "Simpulan Pemerintah: Jalur sepeda berhasil menekan polusi.",
+        "question": "Manakah pernyataan yang PALING MEMPERLEMAH simpulan tersebut?",
+        "keyword_mark": "PALING MEMPERLEMAH",
+        "option_a": "Harga sepeda lipat sedang naik tajam bulan ini.",
+        "option_b": "2 pabrik besar di kota tersebut tutup permanen di waktu bersamaan.",
+        "correct": "B",
+        "anchor_title_correct": "✓ Tepat Sekali! — Kunci Opsi B",
+        "anchor_title_wrong": "✕ Kurang Tepat — Jawabannya Opsi B",
+        "anchor_title_default": "Kunci: Opsi B",
+        "anchor_sub": "Opsi B memutus jembatan asumsi via sebab alternatif (pabrik tutup). Opsi A di luar lingkup polusi.",
+        "quiz_pause": {
+          "start": 148.94,
+          "end": 152.14,
+          "answer_start": 152.14
+        },
+        "timings": {
+          "overlay_in": 125.393,
+          "premise_in": 125.643,
+          "question_in": 134.446,
+          "mark_in": 135.346,
+          "opt_a_in": 138.158,
+          "opt_b_in": 142.24,
+          "wait_in": 147.537,
+          "answer_start": 152.14,
+          "eliminate_wrong": 160.902
+        }
+      }
+    },
+    {
+      "id": "scene-end",
+      "template": "end_card",
+      "start": 166.388,
+      "end": 168.388,
+      "module": "C",
+      "data": {
+        "title": "skolace.my.id",
+        "subtitle": "Materi Selesai • Evaluasi Argumen (Memperkuat dan… (PU-01-04)",
+        "button_label": "↻ Ulangi Materi"
+      }
+    }
+  ]
+}

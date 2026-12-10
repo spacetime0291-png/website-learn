@@ -151,7 +151,8 @@
         .to(v, { x: 350, autoAlpha: 0, duration: 1.05, ease: "power2.inOut" }, vt + 0.08);
     });
 
-    const neonAt = t0 + Math.min(3.3, dur * 0.25);
+    const c = anim.cues || opts.cues || {};
+    const neonAt = c.neon_at ?? (t0 + Math.min(3.3, dur * 0.25));
     tl.call(() => ctx.sfx("pop"), null, neonAt);
     tl.to(neon, { opacity: 1, duration: 0.1 }, neonAt)
       .to(neon, { opacity: 0.25, duration: 0.08 }, neonAt + 0.12)
@@ -159,13 +160,13 @@
       .to(neon, { opacity: 0.42, duration: 0.08 }, neonAt + 0.34)
       .to(neon, { opacity: 1, duration: 0.22 }, neonAt + 0.44);
 
-    const salesAt = t0 + Math.min(5.9, dur * 0.44);
+    const salesAt = c.sales_at ?? (t0 + Math.min(5.9, dur * 0.44));
     tl.call(() => ctx.sfx("pop"), null, salesAt);
     tl.to(sales, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out" }, salesAt);
     mk.drawPath(tl, sCurve, salesAt + 0.15, 0.72);
     mk.drawPath(tl, sTip, salesAt + 0.65, 0.32);
 
-    const twistAt = t0 + Math.min(10.6, dur * 0.78);
+    const twistAt = c.twist_at ?? (t0 + Math.min(10.6, dur * 0.78));
     tl.to(neon, { opacity: 0.28, duration: 0.45 }, twistAt - 1.2);
     tl.call(() => ctx.sfx("cross"), null, twistAt);
     mk.springSwing(tl, diskon, twistAt, { y: -38, rotation: -6 });
@@ -271,13 +272,14 @@
     mk.marchingDash(tl, wave1, t0 + 0.2, t1 - 0.2, "24 14", 24);
     mk.marchingDash(tl, wave2, t0 + 0.2, t1 - 0.2, "18 14", -20);
 
-    const cableAt = t0 + dur * 0.18;
+    const c = anim.cues || opts.cues || {};
+    const cableAt = c.bridge_at ?? (t0 + dur * 0.18);
     tl.call(() => ctx.sfx("pop"), null, cableAt + 0.2);
     mk.drawPath(tl, cables, cableAt, 0.8);
     tl.to(planks, { autoAlpha: 1, y: 0, duration: 0.36, stagger: 0.08, ease: "back.out(1.6)" }, cableAt + 0.25);
     tl.to(bridgeTag, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out" }, cableAt + 0.55);
 
-    const strAt = t0 + dur * 0.38;
+    const strAt = c.pillars_at ?? (t0 + dur * 0.38);
     tl.call(() => ctx.sfx("pop"), null, strAt + 0.2);
     tl.to(strBadge, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out" }, strAt);
     tl.to(pillars, { autoAlpha: 1, scaleY: 1, duration: 0.6, stagger: 0.14, ease: "back.out(1.4)" }, strAt + 0.25);
@@ -285,7 +287,7 @@
       .to(energyDot, { x: 430, duration: 1.25, ease: "power2.inOut" }, strAt + 1.05)
       .to(energyDot, { autoAlpha: 0, duration: 0.2 }, strAt + 2.35);
 
-    const weakAt = t0 + dur * 0.68;
+    const weakAt = c.crack_at ?? (t0 + dur * 0.68);
     tl.to([strBadge, ...pillars], { autoAlpha: 0, duration: 0.3 }, weakAt - 0.3);
     tl.to(bolt, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power3.in" }, weakAt);
     tl.call(() => ctx.sfx("cross"), null, weakAt + 0.36);
@@ -380,11 +382,12 @@
     beam.append(panL, panR);
     rig.append(base, pivot, beam);
 
+    const c = anim.cues || opts.cues || {};
     mk.drawPath(tl, base, t0 + 0.1, 0.55);
-    const tiltAt = t0 + dur * 0.3;
+    const tiltAt = c.tilt_at ?? (t0 + dur * 0.3);
     tl.call(() => ctx.sfx("pop"), null, tiltAt);
     tl.to(beam, { rotation: Number(opts.tilt_deg ?? -13), duration: 1.1, ease: "elastic.out(0.85, 0.52)" }, tiltAt);
-    const strAt = tiltAt + dur * 0.32;
+    const strAt = c.strike_at ?? (tiltAt + dur * 0.32);
     tl.call(() => ctx.sfx("cross"), null, strAt);
     mk.drawPath(tl, strike, strAt, 0.42);
     tl.to(panR, { opacity: 0.45, duration: 0.35 }, strAt + 0.15);
@@ -425,13 +428,14 @@
     mk.drawPath(tl, r2, t0 + 0.25, 0.5);
     mk.drawPath(tl, r1, t0 + 0.4, 0.45);
 
-    const hitAt = t0 + dur * 0.22;
+    const c = anim.cues || opts.cues || {};
+    const hitAt = c.hit_at ?? (t0 + dur * 0.22);
     tl.call(() => ctx.sfx("pop"), null, hitAt);
     mk.drawPath(tl, hitPath, hitAt, 0.55);
     mk.drawPath(tl, hitTip, hitAt + 0.4, 0.25);
     mk.sparkBurst(tl, rig, cx - 42, 168, "var(--v-correct)", hitAt + 0.52, 7, 48);
 
-    const missAt = t0 + dur * 0.42;
+    const missAt = c.miss_at ?? (t0 + dur * 0.42);
     tl.call(() => ctx.sfx("cross"), null, missAt);
     tl.to(missPath, { autoAlpha: 1, duration: 0.45, ease: "power2.out" }, missAt);
     mk.springSwing(tl, missBadge, missAt + 0.18, { scale: 0.75 });
@@ -503,21 +507,23 @@
     mk.drawPath(tl, funnel, t0 + 0.15, 0.85);
     tl.to(dots, { autoAlpha: 1, y: 108, duration: 0.45, stagger: 0.08, ease: "back.out(1.4)" }, t0 + 0.65);
 
+    const c = anim.cues || opts.cues || {};
     const sStep = dur * 0.22;
-    tl.call(() => ctx.sfx("pop"), null, t0 + dur * 0.14);
-    tl.to(dots[0], { x: 96, y: 334, autoAlpha: 0.24, duration: 0.65, ease: "power2.in" }, t0 + dur * 0.18);
+    const a0 = c.step1_at ?? (t0 + dur * 0.14);
+    tl.call(() => ctx.sfx("pop"), null, a0);
+    tl.to(dots[0], { x: 96, y: 334, autoAlpha: 0.24, duration: 0.65, ease: "power2.in" }, a0 + 0.25);
 
-    const a1 = t0 + dur * 0.14 + sStep;
+    const a1 = c.step2_at ?? (a0 + sStep);
     tl.call(() => ctx.sfx("cross"), null, a1 + 0.2);
     tl.to([dots[1], dots[2]], { y: 334, autoAlpha: 0.2, duration: 0.65, stagger: 0.18, ease: "power2.in" }, a1 + 0.25);
     tl.to([dots[3], dots[4]], { y: 196, duration: 0.55, ease: "power2.out" }, a1 + 0.5);
 
-    const a2 = t0 + dur * 0.14 + sStep * 2;
+    const a2 = c.step3_at ?? (a1 + sStep);
     tl.call(() => ctx.sfx("pop"), null, a2);
     tl.to(dots[3], { x: 234, y: 274, duration: 0.55, ease: "power2.out" }, a2 + 0.2);
     tl.to(dots[4], { x: 288, y: 274, duration: 0.55, ease: "power2.out" }, a2 + 0.2);
 
-    const a3 = t0 + dur * 0.76;
+    const a3 = c.prio_at ?? (t0 + dur * 0.76);
     tl.call(() => ctx.sfx("correct"), null, a3 + 0.15);
     tl.to(dots[3], { opacity: 0.3, scale: 0.85, duration: 0.4 }, a3 + 0.2);
     tl.to(dots[4], { x: 260, y: 332, scale: 1.18, duration: 0.5, ease: "back.out(1.8)" }, a3 + 0.2);
@@ -566,10 +572,15 @@
 
     svg.append(lane, dashLane, bike, bikeLbl, downArr, cloudWrap, footBox);
 
+    const c = anim.cues || opts.cues || {};
     mk.drawPath(tl, frame, t0 + 0.2, 0.75);
     mk.marchingDash(tl, dashLane, t0 + 0.3, t1 - 0.3, "10 8", 28);
     mk.ambientFloat(tl, bike, t0 + 0.6, t1 - 0.5, 3);
-    tl.to(cloud, { scale: 0.84, y: 6, duration: 1.0, ease: "power2.out", transformOrigin: "0px 0px" }, t0 + 3.8);
+    const dropAt = c.premise_at ? Math.max(t0 + 1.2, c.premise_at + 1.6) : (t0 + 3.8);
+    tl.to(cloud, { scale: 0.84, y: 6, duration: 1.0, ease: "power2.out", transformOrigin: "0px 0px" }, dropAt);
+    if (c.answer_at) {
+      mk.pulseHalo(tl, footBox, c.answer_at + 0.2, 2);
+    }
 
     return { svg };
   }
@@ -622,14 +633,17 @@
 
     rig.append(axes, el("text", { x: 472, y: 201, "font-size": 16, "font-weight": 800, fill: "var(--v-muted)" }, "x"), el("text", { x: 270, y: 48, "font-size": 16, "font-weight": 800, fill: "var(--v-muted)" }, "y"), curve, projV, tracer, labelPill);
 
+    const c = anim.cues || opts.cues || {};
+    const curveAt = c.curve_at ?? (t0 + 0.65);
+    const dotAt = c.dot_at ?? (curveAt + 0.65);
     mk.drawPath(tl, axes, t0 + 0.15, 0.6);
-    tl.call(() => ctx.sfx("pop"), null, t0 + 0.65);
-    mk.drawPath(tl, curve, t0 + 0.65, 0.95);
-    mk.drawPath(tl, projV, t0 + 1.3, 0.45);
-    tl.to(tracer, { autoAlpha: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, t0 + 1.35);
-    mk.pulseHalo(tl, tracer, t0 + 1.8, Math.min(3, Math.floor(dur / 2)));
-    tl.to(labelPill, { autoAlpha: 1, y: 0, duration: 0.45 }, t0 + 1.1);
-    mk.sparkBurst(tl, rig, 260, vy, "var(--v-correct)", t0 + 1.45, 6, 40);
+    tl.call(() => ctx.sfx("pop"), null, curveAt);
+    mk.drawPath(tl, curve, curveAt, 0.95);
+    mk.drawPath(tl, projV, dotAt, 0.45);
+    tl.to(tracer, { autoAlpha: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, dotAt + 0.05);
+    mk.pulseHalo(tl, tracer, dotAt + 0.5, Math.min(3, Math.floor(dur / 2)));
+    tl.to(labelPill, { autoAlpha: 1, y: 0, duration: 0.45 }, dotAt + 0.1);
+    mk.sparkBurst(tl, rig, 260, vy, "var(--v-correct)", dotAt + 0.15, 6, 40);
 
     return { svg };
   }
@@ -663,6 +677,8 @@
     const bw = Math.min(92, Math.floor(span / (bars.length * 1.7)));
     const gap = Math.floor((span - bw * bars.length) / (bars.length + 1));
 
+    const c = anim.cues || opts.cues || {};
+    const barAts = Array.isArray(c.bar_ats) ? c.bar_ats : [];
     bars.forEach((b, idx) => {
       const bx = leftX + 20 + gap + idx * (bw + gap);
       const bh = Math.max(22, Math.round((Number(b.value) / maxV) * (baseY - 90)));
@@ -674,7 +690,7 @@
       gsap.set([lbl, val], { autoAlpha: 0 });
       rig.append(rect, lbl, val);
 
-      const at = t0 + 0.55 + idx * 0.24;
+      const at = barAts[idx] ?? (t0 + 0.55 + idx * 0.45);
       tl.call(() => ctx.sfx("pop"), null, at);
       tl.to(rect, { scaleY: 1, duration: 0.55, ease: "back.out(1.35)" }, at);
       tl.to([lbl, val], { autoAlpha: 1, duration: 0.3 }, at + 0.25);
@@ -790,14 +806,18 @@
     });
     gsap.set(sumPill, { autoAlpha: 0, y: 10 });
 
+    const c = anim.cues || opts.cues || {};
+    const h1At = c.hop1_at ?? (t0 + 0.55);
+    const h2At = c.hop2_at ?? (h1At + 0.7);
+    const pillAt = c.pill_at ?? (h2At + 0.25);
     rig.append(line, ...ticks, hop1, hop2, dotMid, sumPill);
     mk.drawPath(tl, line, t0 + 0.15, 0.55);
-    mk.drawPath(tl, hop1, t0 + 0.55, 0.6);
-    tl.call(() => ctx.sfx("pop"), null, t0 + 1.05);
-    tl.to(dotMid, { autoAlpha: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, t0 + 1.05);
-    mk.drawPath(tl, hop2, t0 + 1.25, 0.6);
-    tl.to(sumPill, { autoAlpha: 1, y: 0, duration: 0.45 }, t0 + 1.5);
-    mk.pulseHalo(tl, dotMid, t0 + 1.9, 2);
+    mk.drawPath(tl, hop1, h1At, 0.6);
+    tl.call(() => ctx.sfx("pop"), null, h1At + 0.5);
+    tl.to(dotMid, { autoAlpha: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, h1At + 0.5);
+    mk.drawPath(tl, hop2, h2At, 0.6);
+    tl.to(sumPill, { autoAlpha: 1, y: 0, duration: 0.45 }, pillAt);
+    mk.pulseHalo(tl, dotMid, pillAt + 0.4, 2);
 
     return { svg };
   }
@@ -882,15 +902,18 @@
       });
       gsap.set(goodWord, { autoAlpha: 0, scale: 0.88, transformOrigin: "670px 70px" });
 
+      const c = anim.cues || opts.cues || {};
+      const strikeAt = c.strike_at ?? (t0 + 0.85);
+      const fixAt = c.right_at ?? c.fix_at ?? (strikeAt + 0.55);
       rig.append(sheet, badWord, strike, arrow, pen, goodWord);
       mk.drawPath(tl, sheet, t0 + 0.1, 0.45);
-      tl.to(pen, { autoAlpha: 1, x: 14, y: 18, duration: 0.45, ease: "power2.out" }, t0 + 0.4);
-      tl.call(() => ctx.sfx("cross"), null, t0 + 0.85);
-      mk.drawPath(tl, strike, t0 + 0.85, 0.4);
-      mk.marchingDash(tl, arrow, t0 + 1.0, t1 - 0.2, "8 6", 30);
-      tl.call(() => ctx.sfx("correct"), null, t0 + 1.35);
-      mk.springSwing(tl, goodWord, t0 + 1.35, { scale: 0.82 });
-      mk.sparkBurst(tl, rig, 670, 70, "var(--v-correct)", t0 + 1.45, 6, 42);
+      tl.to(pen, { autoAlpha: 1, x: 14, y: 18, duration: 0.45, ease: "power2.out" }, Math.max(t0 + 0.2, strikeAt - 0.45));
+      tl.call(() => ctx.sfx("cross"), null, strikeAt);
+      mk.drawPath(tl, strike, strikeAt, 0.4);
+      mk.marchingDash(tl, arrow, strikeAt + 0.15, t1 - 0.2, "8 6", 30);
+      tl.call(() => ctx.sfx("correct"), null, fixAt);
+      mk.springSwing(tl, goodWord, fixAt, { scale: 0.82 });
+      mk.sparkBurst(tl, rig, 670, 70, "var(--v-correct)", fixAt + 0.1, 6, 42);
       return { svg };
     }
 
@@ -943,14 +966,17 @@
     const lockTag = pill(260, 180, 250, 38, opts.rule_badge || "+ Nama = P Kapital", { fill: "var(--v-surface)", stroke: "var(--v-accent)", ink: "var(--v-accent)", fontSize: 18 });
     gsap.set([b1, b2, b3, b4, lockTag], { autoAlpha: 0, y: 14 });
 
+    const c = anim.cues || opts.cues || {};
+    const topAt = c.top_at ?? (t0 + 0.2);
+    const botAt = c.bottom_at ?? (topAt + 1.3);
     rig.append(b1, b2, b3, b4, linkTop, lockTag);
-    tl.to([b1, b2], { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.16, ease: "back.out(1.4)" }, t0 + 0.2);
-    mk.drawPath(tl, linkTop, t0 + 0.65, 0.35);
-    tl.to([b1, b2], { x: (i) => (i === 0 ? 14 : -14), duration: 0.45, ease: "power2.inOut" }, t0 + 0.9);
-    tl.call(() => ctx.sfx("pop"), null, t0 + 1.0);
-    tl.to(lockTag, { autoAlpha: 1, y: 0, duration: 0.4 }, t0 + 1.15);
-    tl.to([b3, b4], { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.16, ease: "back.out(1.4)" }, t0 + 1.5);
-    mk.ambientFloat(tl, lockTag, t0 + 1.8, t1 - 0.2, 2);
+    tl.to([b1, b2], { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.16, ease: "back.out(1.4)" }, topAt);
+    mk.drawPath(tl, linkTop, topAt + 0.45, 0.35);
+    tl.to([b1, b2], { x: (i) => (i === 0 ? 14 : -14), duration: 0.45, ease: "power2.inOut" }, topAt + 0.7);
+    tl.call(() => ctx.sfx("pop"), null, topAt + 0.8);
+    tl.to(lockTag, { autoAlpha: 1, y: 0, duration: 0.4 }, topAt + 0.95);
+    tl.to([b3, b4], { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.16, ease: "back.out(1.4)" }, botAt);
+    mk.ambientFloat(tl, lockTag, topAt + 1.5, t1 - 0.2, 2);
 
     return { svg };
   }
@@ -1124,11 +1150,14 @@
       rig.appendChild(el("line", { x1: 52, y1: ly, x2: 272, y2: ly, stroke: ly === 124 ? "var(--v-ink)" : "var(--v-muted)", "stroke-width": 6, "stroke-linecap": "round" }));
     });
 
+    const c = anim.cues || opts.cues || {};
+    const sweepAt = c.sweep_at ?? (t0 + 0.6);
+    const linkAt = c.link_at ?? (sweepAt + 0.55);
     mk.drawPath(tl, doc, t0 + 0.1, 0.55);
-    tl.to(hl, { scaleX: 1, duration: 0.75, ease: "power2.out" }, t0 + 0.6);
-    mk.marchingDash(tl, conn, t0 + 1.15, t1 - 0.2, "7 5", 28);
-    tl.call(() => ctx.sfx("pop"), null, t0 + 1.3);
-    tl.to(outPill, { autoAlpha: 1, scale: 1, duration: 0.45, ease: "back.out(1.5)" }, t0 + 1.3);
+    tl.to(hl, { scaleX: 1, duration: 0.75, ease: "power2.out" }, sweepAt);
+    mk.marchingDash(tl, conn, linkAt, t1 - 0.2, "7 5", 28);
+    tl.call(() => ctx.sfx("pop"), null, linkAt + 0.15);
+    tl.to(outPill, { autoAlpha: 1, scale: 1, duration: 0.45, ease: "back.out(1.5)" }, linkAt + 0.15);
 
     return { svg };
   }
@@ -1269,14 +1298,18 @@
     gsap.set(ball, { autoAlpha: 0 });
     rig.appendChild(ball);
 
+    const c = anim.cues || opts.cues || {};
     const hopT = dur * 0.24;
-    tl.to(ball, { autoAlpha: 1, duration: 0.25 }, t0 + 0.6);
-    tl.call(() => ctx.sfx("pop"), null, t0 + 0.8 + hopT);
-    tl.to(ball, { cx: 256, cy: 162, duration: 0.55, ease: "back.out(1.5)" }, t0 + 0.8 + hopT);
-    tl.call(() => ctx.sfx("correct"), null, t0 + 0.8 + hopT * 2);
-    tl.to(ball, { cx: 390, cy: 102, fill: "var(--v-correct)", duration: 0.55, ease: "back.out(1.6)" }, t0 + 0.8 + hopT * 2);
-    mk.sparkBurst(tl, rig, 390, 102, "var(--v-correct)", t0 + 1.2 + hopT * 2, 6, 42);
-    mk.ambientFloat(tl, ball, t0 + 1.5 + hopT * 2, t1 - 0.2, 4);
+    const h1 = c.step1_at ?? (t0 + 0.6);
+    const h2 = c.step2_at ?? (t0 + 0.8 + hopT);
+    const h3 = c.step3_at ?? (t0 + 0.8 + hopT * 2);
+    tl.to(ball, { autoAlpha: 1, duration: 0.25 }, h1);
+    tl.call(() => ctx.sfx("pop"), null, h2);
+    tl.to(ball, { cx: 256, cy: 162, duration: 0.55, ease: "back.out(1.5)" }, h2);
+    tl.call(() => ctx.sfx("correct"), null, h3);
+    tl.to(ball, { cx: 390, cy: 102, fill: "var(--v-correct)", duration: 0.55, ease: "back.out(1.6)" }, h3);
+    mk.sparkBurst(tl, rig, 390, 102, "var(--v-correct)", h3 + 0.4, 6, 42);
+    mk.ambientFloat(tl, ball, h3 + 0.7, t1 - 0.2, 4);
 
     return { svg };
   }
@@ -1287,6 +1320,7 @@
     if (mode === "bike_pollution") return buildBikePollutionScene(opts, anim);
 
     const { tl, t0, t1, mk } = anim;
+    const c = anim.cues || opts.cues || {};
     const svg = makeSvg("0 0 404 488");
     svg.appendChild(el("rect", {
       x: 4, y: 4, width: 396, height: 480, rx: 22,
@@ -1310,8 +1344,9 @@
       gsap.set([vDot, defTag], { autoAlpha: 0 });
       svg.append(axes, curve, vDot, eqTag, defTag);
       mk.drawPath(tl, axes, t0 + 0.2, 0.55);
-      mk.drawPath(tl, curve, t0 + 0.65, 0.85);
-      tl.to([vDot, defTag], { autoAlpha: 1, duration: 0.45 }, t0 + 1.3);
+      mk.drawPath(tl, curve, c.premise_at ?? (t0 + 0.65), 0.85);
+      tl.to(vDot, { autoAlpha: 1, duration: 0.4 }, c.question_at ?? (t0 + 1.3));
+      tl.to(defTag, { autoAlpha: 1, duration: 0.45 }, c.answer_at ?? (t0 + 1.5));
       mk.ambientFloat(tl, curve, t0 + 1.6, t1 - 0.3, 3);
     } else if (mode === "eyd_magnifier") {
       const sheet = el("rect", { x: 48, y: 92, width: 308, height: 226, rx: 18, fill: "var(--v-surface-alt)", stroke: "var(--v-border)", "stroke-width": 2.5 });
@@ -1325,7 +1360,7 @@
       gsap.set(lens, { x: 140, y: 170 });
       svg.append(sheet, p1, p2, lens);
       mk.drawPath(tl, sheet, t0 + 0.2, 0.55);
-      tl.to(lens, { x: 256, y: 214, duration: 1.4, ease: "power2.inOut" }, t0 + 0.8);
+      tl.to(lens, { x: 256, y: 214, duration: 1.4, ease: "power2.inOut" }, c.question_at ?? (t0 + 0.8));
       mk.ambientFloat(tl, lensInner, t0 + 2.2, t1 - 0.3, 3);
     } else {
       // reading_scanner
@@ -1340,9 +1375,10 @@
       gsap.set(stat, { autoAlpha: 0 });
       svg.appendChild(stat);
       mk.drawPath(tl, doc, t0 + 0.2, 0.55);
-      tl.to(hl, { scaleX: 1, duration: 0.75, ease: "power2.out" }, t0 + 0.8);
-      tl.to(stat, { autoAlpha: 1, duration: 0.4 }, t0 + 1.35);
-      mk.ambientFloat(tl, stat, t0 + 1.75, t1 - 0.3, 2);
+      const swAt = c.premise_at ? c.premise_at + 1.2 : (t0 + 0.8);
+      tl.to(hl, { scaleX: 1, duration: 0.75, ease: "power2.out" }, swAt);
+      tl.to(stat, { autoAlpha: 1, duration: 0.4 }, swAt + 0.55);
+      mk.ambientFloat(tl, stat, swAt + 0.95, t1 - 0.3, 2);
     }
 
     const footBox = el("g", { "data-autofit": "1" });

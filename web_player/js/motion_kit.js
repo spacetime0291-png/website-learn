@@ -229,6 +229,97 @@
     });
   }
 
+  function revealSlide(tl, el, atTime, dir = "up", dur = 0.52, sfxCtx = null, sfxName = null) {
+    if (!el) return;
+    const init = { opacity: 0 };
+    const ease = dir === "pop" ? "back.out(1.32)" : "power3.out";
+    if (dir === "left") {
+      init.x = -26;
+      init.y = 0;
+    } else if (dir === "right") {
+      init.x = 26;
+      init.y = 0;
+    } else if (dir === "pop") {
+      init.scale = 0.92;
+      init.y = 10;
+    } else {
+      init.y = 16;
+      init.clipPath = "inset(0% 0% 100% 0%)";
+    }
+    gsap.set(el, init);
+    if (sfxCtx && sfxName && typeof sfxCtx.sfx === "function") {
+      tl.call(() => sfxCtx.sfx(sfxName), null, atTime);
+    }
+    tl.to(
+      el,
+      {
+        opacity: 1,
+        x: 0,
+        y: 0,
+        scale: 1,
+        clipPath: "inset(0% 0% 0% 0%)",
+        duration: dur,
+        ease,
+      },
+      atTime
+    );
+  }
+
+  function focusBand(tl, el, focusStart, focusEnd, opts = {}) {
+    if (!el || focusEnd <= focusStart) return;
+    const liftY = Number(opts.liftY ?? -3);
+    const dimOpacity = Number(opts.dimOpacity ?? 0.84);
+    tl.to(
+      el,
+      {
+        y: liftY,
+        opacity: 1,
+        boxShadow: "0 0 0 2px var(--v-accent), 0 12px 26px var(--v-accent-soft)",
+        duration: 0.34,
+        ease: "power2.out",
+      },
+      focusStart
+    );
+    if (opts.settle !== false) {
+      tl.to(
+        el,
+        {
+          y: 0,
+          opacity: dimOpacity,
+          boxShadow: "0 0 0 0px transparent, 0 0 0 transparent",
+          duration: 0.36,
+          ease: "power2.inOut",
+        },
+        Math.max(focusStart + 0.4, focusEnd - 0.08)
+      );
+    }
+  }
+
+  function scheduleFocusSequence(tl, items, sceneEnd = null) {
+    if (!Array.isArray(items) || items.length === 0) return;
+    items.forEach((item, idx) => {
+      if (!item || !item.el) return;
+      const at = Number(item.at ?? 0);
+      const nextAt = idx + 1 < items.length ? Number(items[idx + 1].at ?? at + 2.5) : null;
+      const fEnd = Number(item.focusEnd ?? nextAt ?? (sceneEnd ? sceneEnd - 0.35 : at + 3.0));
+      revealSlide(tl, item.el, at, item.dir || "up", item.dur || 0.5, item.ctx, item.sfx);
+      if (fEnd > at + 0.55) {
+        focusBand(tl, item.el, at + 0.12, fEnd, {
+          dimOpacity: item.dimAfter !== false ? 0.86 : 1,
+          settle: idx + 1 < items.length || (sceneEnd && sceneEnd - fEnd > 0.6),
+        });
+      }
+    });
+    if (sceneEnd && items.length > 1) {
+      const lastRestore = Math.max(0.2, sceneEnd - 0.55);
+      items.forEach((item) => {
+        if (item && item.el) {
+          tl.to(item.el, { opacity: 1, y: 0, boxShadow: "0 0 0 0px transparent", duration: 0.3 }, lastRestore);
+        }
+      });
+    }
+  }
+
   window.SkolAceMotionKit = {
     svgEl,
     prepDraw,
@@ -241,6 +332,9 @@
     springSwing,
     pulseHalo,
     revealMaskText,
+    revealSlide,
+    focusBand,
+    scheduleFocusSequence,
     sweepHighlighter,
     strikeMultiLine,
   };

@@ -30,12 +30,15 @@
           {
             "tag": "MASALAH",
             "text": "Membaca seluruh teks panjang dari awal hanya membuang waktu ujian.",
-            "tone": "danger"
+            "tone": "danger",
+            "at": 0.4,
+            "focus_end": 6.885
           },
           {
             "tag": "SOLUSI 2 TAHAP",
             "text": "Skimming peta paragraf dulu, baru Scanning kata kunci spesifik!",
-            "tone": "correct"
+            "tone": "correct",
+            "at": 6.885
           }
         ]
       }
@@ -53,6 +56,12 @@
         "prop_opts": {
           "output": "Jangkar Fakta"
         },
+        "cues": {
+          "sweep_at": 37.375,
+          "link_at": 38.225
+        },
+        "quote_at": 14.745,
+        "sweep_at": 37.375,
         "source_tag": "KUTIPAN BACAAN",
         "passage": "Pada tahun 2024, produksi panel surya nasional meningkat 40 persen tepat setelah pemerintah menurunkan tarif impor komponen utama untuk mempercepat transisi energi bersih daerah.",
         "highlight_phrase": "meningkat 40 persen tepat setelah pemerintah menurunkan tarif impor",
@@ -60,12 +69,15 @@
           {
             "tag": "TAHAP 1 • SKIMMING",
             "text": "Baca kalimat awal tiap paragraf (definisi, klasifikasi, kronologi).",
-            "tone": "accent"
+            "tone": "accent",
+            "at": 14.545,
+            "focus_end": 30.525
           },
           {
             "tag": "TAHAP 2 • LOCK",
             "text": "Kunci pelaku, tahun, angka %, atau penyebab dari pertanyaan.",
-            "tone": "correct"
+            "tone": "correct",
+            "at": 30.525
           }
         ]
       }
@@ -88,12 +100,15 @@
           {
             "tag": "JANGAN BACA UTUH",
             "text": "Jangan mengeja setiap kata—sapu cepat langsung ke paragraf sasaran.",
-            "tone": "accent"
+            "tone": "accent",
+            "at": 40.34,
+            "focus_end": 48.08
           },
           {
             "tag": "JANGKAR VISUAL",
             "text": "Cari nama tempat, satuan ukuran, tahun, atau urutan proses.",
-            "tone": "correct"
+            "tone": "correct",
+            "at": 48.08
           }
         ]
       }
@@ -119,7 +134,8 @@
           {
             "tag": "ANTI DISTORSI",
             "text": "Pastikan konteks kuantitatif & kualitatif tepat dalam hitungan detik.",
-            "tone": "correct"
+            "tone": "correct",
+            "at": 68.36
           }
         ]
       }
@@ -155,21 +171,30 @@
             "title": "Kecocokan Permukaan",
             "badge": "Frasa Sama, Logika Terbalik",
             "desc": "Menyalin persis frasa teks tetapi membalik sebab-akibat/urutan.",
-            "fix": "Periksa arah hubungan sebab-akibatnya!"
+            "fix": "Periksa arah hubungan sebab-akibatnya!",
+            "at": 83.915,
+            "focus_end": 98.09,
+            "strike_at": 92.06
           },
           {
             "num": "JEBAKAN 02",
             "title": "Fakta Benar Salah Alamat",
             "badge": "Ada di Teks ≠ Menjawab Soal",
             "desc": "Tertulis eksplisit di bacaan tetapi membahas pelaku/kriteria lain.",
-            "fix": "Cocokkan tepat dengan pelaku yang ditanya!"
+            "fix": "Cocokkan tepat dengan pelaku yang ditanya!",
+            "at": 98.09,
+            "focus_end": 112.16,
+            "strike_at": 107.68
           },
           {
             "num": "JEBAKAN 03",
             "title": "Too Broad / Too Narrow",
             "badge": "SEMUA • SELALU • HANYA",
             "desc": "Memperluas data sebagian menjadi klaim absolut seluruhnya.",
-            "fix": "Coret langsung kata ekstrem tanpa dasar teks!"
+            "fix": "Coret langsung kata ekstrem tanpa dasar teks!",
+            "at": 112.16,
+            "focus_end": 126.955,
+            "strike_at": 120.345
           }
         ]
       }
@@ -195,20 +220,32 @@
         "steps": [
           {
             "tag": "LANGKAH 1",
-            "text": "Cocokkan Subjek & Predikat opsi dengan kalimat sasaran"
+            "text": "Cocokkan Subjek & Predikat opsi dengan kalimat sasaran",
+            "at": 127.255,
+            "focus_end": 131.935
           },
           {
             "tag": "LANGKAH 2",
-            "text": "Verifikasi angka tahun, persentase, dan urutan kronologi"
+            "text": "Verifikasi angka tahun, persentase, dan urutan kronologi",
+            "at": 131.935,
+            "focus_end": 134.4
           },
           {
             "tag": "LANGKAH 3",
-            "text": "Coret opsi jika satu detail kecil meleset dari teks"
+            "text": "Coret opsi jika satu detail kecil meleset dari teks",
+            "at": 134.4,
+            "focus_end": 137.9
           }
         ],
         "priority": {
           "title": "★ ATURAN PRIORITAS SCANNING:",
-          "text": "Akurasi persentase & hubungan sebab-akibat mengalahkan kemiripan kata."
+          "text": "Akurasi persentase & hubungan sebab-akibat mengalahkan kemiripan kata.",
+          "at": 137.9
+        },
+        "cues": {
+          "step1_at": 127.255,
+          "step2_at": 131.935,
+          "step3_at": 134.4
         }
       }
     },

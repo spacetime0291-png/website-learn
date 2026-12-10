@@ -32,12 +32,15 @@
           {
             "tag": "HINDARI LAMA",
             "text": "Jangan buru-buru mencari akar x₁ dan x₂ satu per satu.",
-            "tone": "danger"
+            "tone": "danger",
+            "at": 0.35,
+            "focus_end": 5.189
           },
           {
             "tag": "PAKAI RASIO",
             "text": "Gunakan langsung koefisien a, b, dan c lewat Teorema Vieta!",
-            "tone": "correct"
+            "tone": "correct",
+            "at": 5.189
           }
         ]
       }
@@ -61,39 +64,55 @@
           ],
           "label": "xp tepat di tengah x₁ & x₂"
         },
+        "cues": {
+          "hop1_at": 8.908,
+          "hop2_at": 12.405,
+          "pill_at": 15.93
+        },
         "formulas": [
           {
             "label": "TEOREMA VIETA",
             "latex": "x_1 + x_2 = -\\frac{b}{a}, \\quad x_1 \\cdot x_2 = \\frac{c}{a}",
-            "note": "Tanpa memfaktorkan!"
+            "note": "Tanpa memfaktorkan!",
+            "at": 8.508,
+            "focus_end": 12.405
           },
           {
             "label": "DISKRIMINAN",
             "latex": "D = b^2 - 4ac",
-            "note": "Penentu titik potong sumbu-x"
+            "note": "Penentu titik potong sumbu-x",
+            "at": 12.405,
+            "focus_end": 15.93
           },
           {
             "label": "TITIK PUNCAK",
             "latex": "x_p = -\\frac{b}{2a}, \\quad y_p = -\\frac{D}{4a}",
-            "note": "Nilai ekstrem kurva"
+            "note": "Nilai ekstrem kurva",
+            "at": 15.93,
+            "focus_end": 17.91
           }
         ],
         "vars_title": "ARTI SIMBOL KUNCI",
+        "vars_at": 10.708,
         "variables": [
           {
             "sym": "a > 0",
-            "desc": "Kurva terbuka ke atas"
+            "desc": "Kurva terbuka ke atas",
+            "at": 11.008
           },
           {
             "sym": "D > 0",
-            "desc": "Memotong sumbu-x di 2 titik"
+            "desc": "Memotong sumbu-x di 2 titik",
+            "at": 13.005
           },
           {
             "sym": "D < 0",
-            "desc": "Melayang (Definit)"
+            "desc": "Melayang (Definit)",
+            "at": 16.53
           }
         ],
-        "insight": "Rasio koefisien jauh lebih cepat & anti salah hitung!"
+        "insight": "Rasio koefisien jauh lebih cepat & anti salah hitung!",
+        "insight_at": 17.91
       }
     },
     {
@@ -111,6 +130,17 @@
           "a_sign": "+",
           "label": "a > 0 (ke atas) & Titik Puncak"
         },
+        "cues": {
+          "curve_at": 23.785,
+          "dot_at": 29.125
+        },
+        "table_at": 23.535,
+        "row_ats": [
+          24.085,
+          29.125,
+          30.925,
+          32.964
+        ],
         "table_headers": [
           "Kondisi",
           "Bukaan",
@@ -142,7 +172,8 @@
           {
             "tag": "ATURAN CEPAT",
             "text": "Tanda a mengatur arah bukaan; nilai D mengatur jumlah titik potong.",
-            "tone": "correct"
+            "tone": "correct",
+            "at": 31.764
           }
         ]
       }
@@ -158,6 +189,13 @@
         "title": "Jumlah Titik Potong Sumbu-x & Garis",
         "layout": "top_bottom",
         "svg_prop": "bar_chart_animated",
+        "cues": {
+          "bar_ats": [
+            35.569,
+            36.519,
+            35.351
+          ]
+        },
         "bars": [
           {
             "label": "D > 0 (Potong)",
@@ -181,12 +219,15 @@
           {
             "tag": "DEFINIT",
             "text": "Jika D < 0, kurva melayang tanpa menyentuh sumbu-x sama sekali.",
-            "tone": "accent"
+            "tone": "accent",
+            "at": 35.719,
+            "focus_end": 40.67
           },
           {
             "tag": "GARIS & KURVA",
             "text": "Cek D dari selisih persamaan untuk posisi garis & pertidaksamaan.",
-            "tone": "correct"
+            "tone": "correct",
+            "at": 40.67
           }
         ]
       }
@@ -206,7 +247,7 @@
       "id": "scene-b1-traps",
       "template": "trap_radar",
       "start": 48.52,
-      "end": 74.323,
+      "end": 85.002,
       "module": "B",
       "data": {
         "badge": "MODUL 02 • RADAR JEBAKAN",
@@ -222,21 +263,30 @@
             "title": "Lupa Tanda Minus",
             "badge": "x₁+x₂ = -b/a & xp = -b/2a",
             "desc": "Langsung membagi b/a tanpa membalik tanda negatifnya.",
-            "fix": "Selalu tulis tanda minus di depan -b/a!"
+            "fix": "Selalu tulis tanda minus di depan -b/a!",
+            "at": 53.172,
+            "focus_end": 63.092,
+            "strike_at": 58.433
           },
           {
             "num": "JEBAKAN 02",
             "title": "Salah Syarat Definit",
             "badge": "Definit Positif: a>0 & D<0",
             "desc": "Mengira definit positif berarti D > 0, padahal harus D < 0.",
-            "fix": "Definit = kurva melayang (D < 0)!"
+            "fix": "Definit = kurva melayang (D < 0)!",
+            "at": 63.092,
+            "focus_end": 74.473,
+            "strike_at": 67.916
           },
           {
             "num": "JEBAKAN 03",
             "title": "Jebakan Kecukupan Data",
             "badge": "Cek Syarat a ≠ 0 & Nilai D",
             "desc": "Hanya tahu koefisien a tanpa nilai c belum mengunci D.",
-            "fix": "Pastikan nilai D terkunci & syarat a ≠ 0!"
+            "fix": "Pastikan nilai D terkunci & syarat a ≠ 0!",
+            "at": 74.473,
+            "focus_end": 84.85199999999999,
+            "strike_at": 80.266
           }
         ]
       }
@@ -244,7 +294,7 @@
     {
       "id": "scene-b2-funnel",
       "template": "step_funnel",
-      "start": 74.323,
+      "start": 85.002,
       "end": 99.961,
       "module": "B",
       "data": {
@@ -262,20 +312,32 @@
         "steps": [
           {
             "tag": "LANGKAH 1",
-            "text": "Pastikan koefisien utama a ≠ 0 agar kurva berbentuk parabola"
+            "text": "Pastikan koefisien utama a ≠ 0 agar kurva berbentuk parabola",
+            "at": 85.152,
+            "focus_end": 88.512
           },
           {
             "tag": "LANGKAH 2",
-            "text": "Cek apakah a dan konstanta c mengunci tanda Diskriminan D"
+            "text": "Cek apakah a dan konstanta c mengunci tanda Diskriminan D",
+            "at": 88.512,
+            "focus_end": 94.918
           },
           {
             "tag": "LANGKAH 3",
-            "text": "Eliminasi opsi cukup jika D masih bisa positif atau negatif"
+            "text": "Eliminasi opsi cukup jika D masih bisa positif atau negatif",
+            "at": 94.918,
+            "focus_end": 97.118
           }
         ],
         "priority": {
           "title": "★ KUNCI KECUKUPAN DATA:",
-          "text": "Jangan pilih cukup sebelum nilai D benar-benar terkunci!"
+          "text": "Jangan pilih cukup sebelum nilai D benar-benar terkunci!",
+          "at": 97.118
+        },
+        "cues": {
+          "step1_at": 85.152,
+          "step2_at": 88.512,
+          "step3_at": 94.918
         }
       }
     },

@@ -27,7 +27,13 @@
           "label": "DISKON BESAR?",
           "tone": "danger"
         },
-        "takeaway": "Korelasi ≠ Penyebab Pasti — cek faktor lain!"
+        "takeaway": "Korelasi ≠ Penyebab Pasti — cek faktor lain!",
+        "takeaway_at": 12.038,
+        "cues": {
+          "neon_at": 3.457,
+          "sales_at": 6.22,
+          "twist_at": 11.388
+        }
       }
     },
     {
@@ -48,7 +54,13 @@
         "bridge_label": "Jembatan Asumsi Implisit",
         "strengthen_label": "+ MEMPERKUAT: Bukti Relevan",
         "weaken_label": "− MEMPERLEMAH: Sebab Lain",
-        "takeaway": "Serang Jembatan = Runtuhkan Argumen"
+        "takeaway": "Serang Jembatan = Runtuhkan Argumen",
+        "takeaway_at": 31.514,
+        "cues": {
+          "bridge_at": 19.119,
+          "pillars_at": 21.841,
+          "crack_at": 30.314
+        }
       }
     },
     {
@@ -70,12 +82,16 @@
           {
             "tag": "ATURAN PARADOKS",
             "text": "Cari satu fakta baru yang membuat A dan B logis terjadi bersamaan.",
-            "tone": "correct"
+            "tone": "correct",
+            "at": 37.5,
+            "focus_end": 41.633
           },
           {
             "tag": "HINDARI",
             "text": "Jangan memilih pernyataan yang hanya mengulang atau membantah A/B.",
-            "tone": "danger"
+            "tone": "danger",
+            "at": 41.633,
+            "focus_end": 44.19
           }
         ]
       }
@@ -97,7 +113,12 @@
         "right_sub": "Tanpa Dasar Kuat",
         "tilt_deg": -12,
         "strike_side": "right",
-        "takeaway": "Data objektif terukur selalu mengalahkan opini emosional."
+        "takeaway": "Data objektif terukur selalu mengalahkan opini emosional.",
+        "takeaway_at": 50.485,
+        "cues": {
+          "tilt_at": 47.076,
+          "strike_at": 49.385
+        }
       }
     },
     {
@@ -115,7 +136,12 @@
         "mid_label": "Simpulan",
         "hit_label": "TEPAT SASARAN",
         "miss_label": "✕ Luar Lingkup",
-        "takeaway": "Pastikan bukti menyasar inti kesimpulan, bukan topik lain."
+        "takeaway": "Pastikan bukti menyasar inti kesimpulan, bukan topik lain.",
+        "takeaway_at": 56.102,
+        "cues": {
+          "hit_at": 52.127,
+          "miss_at": 55.652
+        }
       }
     },
     {
@@ -150,7 +176,10 @@
             "title": "Korelasi ≠ Kausalitas",
             "badge": "A & B Bersamaan ≠ Sebab",
             "desc": "Dua kejadian berbarengan belum tentu saling menyebabkan.",
-            "fix": "Cek faktor ketiga / penyebab alternatif!"
+            "fix": "Cek faktor ketiga / penyebab alternatif!",
+            "at": 60.31,
+            "focus_end": 69.092,
+            "strike_at": 66.99
           },
           {
             "num": "JEBAKAN 02",
@@ -158,7 +187,10 @@
             "title": "Kata Ekstrem Absolut",
             "badge": "SEMUA • SELALU • PASTI",
             "desc": "Klaim 100% tanpa pengecualian sangat rapuh dan mudah patah.",
-            "fix": "Waspadai kuantor ekstrem yang terlalu luas!"
+            "fix": "Waspadai kuantor ekstrem yang terlalu luas!",
+            "at": 69.092,
+            "focus_end": 78.288,
+            "strike_at": 71.814
           },
           {
             "num": "JEBAKAN 03",
@@ -166,7 +198,10 @@
             "title": "Balik Arah & Opini Luar",
             "badge": "B → A / Opini Subjektif",
             "desc": "Membalik arah sebab-akibat atau menyodorkan opini luar lingkup.",
-            "fix": "Pastikan arah bukti tepat ke inti argumen!"
+            "fix": "Pastikan arah bukti tepat ke inti argumen!",
+            "at": 78.288,
+            "focus_end": 85.863,
+            "strike_at": 82.04
           }
         ]
       }
@@ -192,20 +227,33 @@
         "steps": [
           {
             "tag": "LANGKAH 1",
-            "text": "Kunci Kesimpulan Utama (Abaikan Pengecoh)"
+            "text": "Kunci Kesimpulan Utama (Abaikan Pengecoh)",
+            "at": 90.967,
+            "focus_end": 97.564
           },
           {
             "tag": "LANGKAH 2",
-            "text": "Coret Luar Topik, Opini & Klaim Absolut"
+            "text": "Coret Luar Topik, Opini & Klaim Absolut",
+            "at": 97.564,
+            "focus_end": 105.275
           },
           {
             "tag": "LANGKAH 3",
-            "text": "Uji Dampak ke Jembatan Asumsi"
+            "text": "Uji Dampak ke Jembatan Asumsi",
+            "at": 105.275,
+            "focus_end": 112.654
           }
         ],
         "priority": {
           "title": "★ ATURAN PRIORITAS (Jika 2 Bukti Relevan):",
-          "text": "Pilih data yang paling menyentuh akar sebab-akibat!"
+          "text": "Pilih data yang paling menyentuh akar sebab-akibat!",
+          "at": 112.654
+        },
+        "cues": {
+          "step1_at": 90.967,
+          "step2_at": 97.564,
+          "step3_at": 105.275,
+          "prio_at": 112.654
         }
       }
     },

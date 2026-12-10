@@ -210,9 +210,9 @@
     const layout = d.layout || (d.svg_prop === "cafe_neon_scene" ? "hero" : "top_bottom");
     const propName = d.svg_prop || "cafe_neon_scene";
     const propOpts = { ...(d.prop_opts || {}), wide: layout === "hero" || layout === "top_bottom" };
-    const anim = { tl, t0, t1, ctx, mk };
+    const anim = { tl, t0, t1, ctx, mk, cues: d.cues };
 
-    const cardsData = (d.cards || []).slice(0, 3);
+    const cardsData = (d.cards || []).slice(0, 4);
     const stripText = d.takeaway || (cardsData[0] ? cardsData[0].text : "");
 
     if (layout === "hero" || layout === "top_bottom") {
@@ -222,11 +222,20 @@
 
       if (cardsData.length > 0 && layout === "top_bottom") {
         const row = htmlEl("div", { class: "sp-kinetic-row" });
-        cardsData.forEach((c, idx) => {
+        const step = (dur * 0.65) / Math.max(1, cardsData.length);
+        const seq = cardsData.map((c, idx) => {
           const card = makeCard(c);
           row.appendChild(card);
-          mk.revealMaskText(tl, card, t0 + 0.5 + idx * 0.25, 0.45);
+          return {
+            el: card,
+            at: Number(c.at ?? (t0 + 0.55 + idx * step)),
+            focusEnd: c.focus_end != null ? Number(c.focus_end) : undefined,
+            dir: c.dir || (idx % 2 === 0 ? "up" : "pop"),
+            ctx,
+            sfx: "pop",
+          };
         });
+        mk.scheduleFocusSequence(tl, seq, t1);
         stageCol.appendChild(row);
       } else if (stripText) {
         const strip = htmlEl("div", { class: "sp-kinetic-strip", "data-autofit-text": "1" }, [
@@ -234,7 +243,8 @@
           htmlEl("span", { class: "sp-takeaway-inline", html: formatRichText(stripText) }),
         ]);
         stageCol.appendChild(strip);
-        mk.revealMaskText(tl, strip, t0 + Math.min(dur * 0.72, dur - 2.0), 0.5);
+        const stripAt = Number(d.takeaway_at ?? (t0 + Math.min(dur * 0.7, dur - 2.0)));
+        mk.revealSlide(tl, strip, stripAt, "pop", 0.5, ctx, "pop");
       }
       hLayer.appendChild(stageCol);
       return;
@@ -251,20 +261,37 @@
           tag: `POIN ${i + 1}`,
           text: `${n.label}: ${n.sub || ""}`.trim(),
           tone: n.tone,
+          at: n.at,
+          focus_end: n.focus_end,
         }));
 
-    list.forEach((c, idx) => {
+    const itemStep = (dur * 0.65) / Math.max(1, list.length);
+    const seq = list.map((c, idx) => {
       const card = makeCard(c);
       cardsCol.appendChild(card);
-      mk.revealMaskText(tl, card, t0 + 0.4 + idx * Math.min(2.0, dur * 0.22), 0.48);
+      return {
+        el: card,
+        at: Number(c.at ?? (t0 + 0.45 + idx * itemStep)),
+        focusEnd: c.focus_end != null ? Number(c.focus_end) : undefined,
+        dir: c.dir || (layout === "split_right" ? "left" : "right"),
+        ctx,
+        sfx: "pop",
+      };
     });
 
     if (d.takeaway && cardsData.length === 0) {
       const tk = makeCard({ tag: "KUNCI", text: d.takeaway, tone: "correct" });
       cardsCol.appendChild(tk);
-      mk.revealMaskText(tl, tk, t0 + dur * 0.68, 0.48);
+      seq.push({
+        el: tk,
+        at: Number(d.takeaway_at ?? (t0 + dur * 0.68)),
+        dir: "pop",
+        ctx,
+        sfx: "correct",
+      });
     }
 
+    mk.scheduleFocusSequence(tl, seq, t1);
     split.append(svgSlot, cardsCol);
     hLayer.appendChild(split);
   }
@@ -282,7 +309,7 @@
     appendHeading(hLayer, d.title || "Jembatan Asumsi Argumen", d.badge || "STRUKTUR ARGUMEN", tl, t0);
 
     const wrap = htmlEl("div", { class: "sp-layout-hero" });
-    wrap.appendChild(renderPropSlot(d.svg_prop || "cracking_bridge", d, { tl, t0, t1, ctx, mk }, "sp-svg-slot sp-svg-hero-slot"));
+    wrap.appendChild(renderPropSlot(d.svg_prop || "cracking_bridge", d, { tl, t0, t1, ctx, mk, cues: d.cues }, "sp-svg-slot sp-svg-hero-slot"));
 
     const strip = htmlEl("div", { class: "sp-kinetic-strip", "data-autofit-text": "1" }, [
       htmlEl("span", { class: "sp-card-tag is-danger-tag" }, "PRINSIP KUNCI"),
@@ -290,7 +317,7 @@
     ]);
     wrap.appendChild(strip);
     hLayer.appendChild(wrap);
-    mk.revealMaskText(tl, strip, t0 + dur * 0.72, 0.5);
+    mk.revealSlide(tl, strip, Number(d.takeaway_at ?? (t0 + dur * 0.72)), "pop", 0.5, ctx, "pop");
   }
 
   // =========================================================================
@@ -304,16 +331,27 @@
 
     appendHeading(hLayer, d.title || "Skala Evaluasi", d.badge || "EVALUASI", tl, t0);
 
+    const dur = Math.max(2.5, t1 - t0);
     const split = htmlEl("div", { class: `sp-split-grid ${d.layout === "split_right" ? "is-reversed" : ""}` });
     split.appendChild(
-      renderPropSlot(d.svg_prop || "number_line_hop", d.prop_opts || d, { tl, t0, t1, ctx, mk }, "sp-svg-slot sp-split-svg")
+      renderPropSlot(d.svg_prop || "number_line_hop", d.prop_opts || d, { tl, t0, t1, ctx, mk, cues: d.cues }, "sp-svg-slot sp-split-svg")
     );
     const cardsCol = htmlEl("div", { class: "sp-split-cards" });
-    (d.cards || []).slice(0, 3).forEach((c, idx) => {
+    const list = (d.cards || []).slice(0, 3);
+    const step = (dur * 0.6) / Math.max(1, list.length);
+    const seq = list.map((c, idx) => {
       const card = makeCard(c);
       cardsCol.appendChild(card);
-      mk.revealMaskText(tl, card, t0 + 0.45 + idx * 0.35, 0.45);
+      return {
+        el: card,
+        at: Number(c.at ?? (t0 + 0.45 + idx * step)),
+        focusEnd: c.focus_end != null ? Number(c.focus_end) : undefined,
+        dir: c.dir || "right",
+        ctx,
+        sfx: "pop",
+      };
     });
+    mk.scheduleFocusSequence(tl, seq, t1);
     split.appendChild(cardsCol);
     hLayer.appendChild(split);
   }
@@ -329,16 +367,27 @@
 
     appendHeading(hLayer, d.title || "Logika Argumen", d.badge || "LOGIKA", tl, t0);
 
+    const dur = Math.max(2.5, t1 - t0);
     const propName = d.svg_prop || (d.mode === "implication" ? "paradox_clash" : "venn_glow");
     const split = htmlEl("div", { class: `sp-split-grid ${d.layout === "split_right" ? "is-reversed" : ""}` });
-    split.appendChild(renderPropSlot(propName, d, { tl, t0, t1, ctx, mk }, "sp-svg-slot sp-split-svg"));
+    split.appendChild(renderPropSlot(propName, d, { tl, t0, t1, ctx, mk, cues: d.cues }, "sp-svg-slot sp-split-svg"));
 
     const rightCol = htmlEl("div", { class: "sp-split-cards" });
-    (d.cards || []).slice(0, 3).forEach((c, idx) => {
+    const list = (d.cards || []).slice(0, 3);
+    const step = (dur * 0.62) / Math.max(1, list.length);
+    const seq = list.map((c, idx) => {
       const card = makeCard(c);
       rightCol.appendChild(card);
-      mk.revealMaskText(tl, card, t0 + 0.5 + idx * 0.4, 0.48);
+      return {
+        el: card,
+        at: Number(c.at ?? (t0 + 0.5 + idx * step)),
+        focusEnd: c.focus_end != null ? Number(c.focus_end) : undefined,
+        dir: c.dir || (idx === 0 ? "right" : "pop"),
+        ctx,
+        sfx: "pop",
+      };
     });
+    mk.scheduleFocusSequence(tl, seq, t1);
     split.appendChild(rightCol);
     hLayer.appendChild(split);
   }
@@ -354,21 +403,31 @@
 
     appendHeading(hLayer, d.title || "Bandingkan Kualitas Bukti", d.badge || "NERACA BUKTI", tl, t0);
 
+    const dur = Math.max(2.5, t1 - t0);
     const layout = d.layout || "split_right";
     const split = htmlEl("div", { class: `sp-split-grid ${layout === "split_right" ? "is-reversed" : ""}` });
-    split.appendChild(renderPropSlot(d.svg_prop || "tipping_balance", d, { tl, t0, t1, ctx, mk }, "sp-svg-slot sp-split-svg"));
+    split.appendChild(renderPropSlot(d.svg_prop || "tipping_balance", d, { tl, t0, t1, ctx, mk, cues: d.cues }, "sp-svg-slot sp-split-svg"));
 
     const cardsCol = htmlEl("div", { class: "sp-split-cards" });
-    const leftCards = d.cards || [
-      { tag: "PILIH INI ✓", text: `${d.left_title || "Fakta Objektif"} — ${d.left_sub || "Terukur & data jelas"}`, tone: "correct" },
-      { tag: "CORET INI ✕", text: `${d.right_title || "Opini Emosional"} — ${d.right_sub || "Tanpa dasar kuat"}`, tone: "danger" },
-      { tag: "BOBOT BUKTI", text: d.takeaway || "Data objektif selalu mengalahkan opini emosional.", tone: "accent" },
-    ];
-    leftCards.slice(0, 3).forEach((c, idx) => {
+    const leftCards = (d.cards || [
+      { tag: "PILIH INI ✓", text: `${d.left_title || "Fakta Objektif"} — ${d.left_sub || "Terukur & data jelas"}`, tone: "correct", at: d.cues?.tilt_at ?? (t0 + dur * 0.24) },
+      { tag: "CORET INI ✕", text: `${d.right_title || "Opini Emosional"} — ${d.right_sub || "Tanpa dasar kuat"}`, tone: "danger", at: d.cues?.strike_at ?? (t0 + dur * 0.52) },
+      { tag: "BOBOT BUKTI", text: d.takeaway || "Data objektif selalu mengalahkan opini emosional.", tone: "accent", at: d.takeaway_at ?? (t0 + dur * 0.72) },
+    ]).slice(0, 3);
+    const step = (dur * 0.65) / Math.max(1, leftCards.length);
+    const seq = leftCards.map((c, idx) => {
       const card = makeCard(c);
       cardsCol.appendChild(card);
-      mk.revealMaskText(tl, card, t0 + 0.35 + idx * 0.45, 0.46);
+      return {
+        el: card,
+        at: Number(c.at ?? (t0 + 0.35 + idx * step)),
+        focusEnd: c.focus_end != null ? Number(c.focus_end) : undefined,
+        dir: c.dir || "left",
+        ctx,
+        sfx: c.tone === "danger" ? "cross" : "pop",
+      };
     });
+    mk.scheduleFocusSequence(tl, seq, t1);
     split.appendChild(cardsCol);
     hLayer.appendChild(split);
   }
@@ -386,7 +445,7 @@
     appendHeading(hLayer, d.title || "Arah Panah Bukti & Lingkup", d.badge || "RELEVANSI", tl, t0);
 
     const wrap = htmlEl("div", { class: "sp-layout-hero" });
-    wrap.appendChild(renderPropSlot(d.svg_prop || "target_bullseye", d, { tl, t0, t1, ctx, mk }, "sp-svg-slot sp-svg-hero-slot"));
+    wrap.appendChild(renderPropSlot(d.svg_prop || "target_bullseye", d, { tl, t0, t1, ctx, mk, cues: d.cues }, "sp-svg-slot sp-svg-hero-slot"));
 
     const strip = htmlEl("div", { class: "sp-kinetic-strip", "data-autofit-text": "1" }, [
       htmlEl("span", { class: "sp-card-tag is-correct-tag" }, d.hit_label || "TEPAT SASARAN"),
@@ -394,7 +453,7 @@
     ]);
     wrap.appendChild(strip);
     hLayer.appendChild(wrap);
-    mk.revealMaskText(tl, strip, t0 + dur * 0.58, 0.48);
+    mk.revealSlide(tl, strip, Number(d.takeaway_at ?? (t0 + dur * 0.56)), "pop", 0.48, ctx, "correct");
   }
 
   // =========================================================================
@@ -415,9 +474,9 @@
     const rightCol = htmlEl("div", { class: "sp-vars-col" });
 
     const formulas = (d.formulas || []).slice(0, 3);
-    const step = Math.min(2.6, (dur * 0.6) / Math.max(1, formulas.length));
+    const step = Math.min(3.5, (dur * 0.65) / Math.max(1, formulas.length));
 
-    formulas.forEach((f, idx) => {
+    const seq = formulas.map((f, idx) => {
       const mathBox = htmlEl("div", { class: "sp-formula-math" });
       renderKatex(mathBox, f.latex || "", true);
       const card = htmlEl("div", { class: "sp-formula-card", "data-autofit-text": "1" }, [
@@ -429,38 +488,49 @@
       ]);
       leftCol.appendChild(card);
 
-      const at = t0 + 0.3 + idx * step;
-      tl.call(() => ctx.sfx("pop"), null, at);
-      mk.revealMaskText(tl, card, at, 0.48);
-      // Focus highlight pulse while active
-      tl.to(card, { borderColor: "var(--v-accent)", duration: 0.3 }, at + 0.25);
+      return {
+        el: card,
+        at: Number(f.at ?? (t0 + 0.35 + idx * step)),
+        focusEnd: f.focus_end != null ? Number(f.focus_end) : undefined,
+        dir: "left",
+        ctx,
+        sfx: "pop",
+      };
     });
+    mk.scheduleFocusSequence(tl, seq, t1);
 
     // Right side combines live acting SVG prop (top) + concise variables/insight (bottom)
     if (d.svg_prop) {
       rightCol.appendChild(
-        renderPropSlot(d.svg_prop, d.prop_opts || {}, { tl, t0, t1, ctx, mk }, "sp-svg-slot sp-vars-svg")
+        renderPropSlot(d.svg_prop, d.prop_opts || {}, { tl, t0, t1, ctx, mk, cues: d.cues }, "sp-svg-slot sp-vars-svg")
       );
     }
 
+    const varsAt = Number(d.vars_at ?? (t0 + 0.75));
     const varsBox = htmlEl("div", { class: "sp-card sp-vars-panel is-tone-accent", "data-autofit-text": "1" }, [
       htmlEl("span", { class: "sp-card-tag" }, d.vars_title || "ARTI SIMBOL & KONDISI"),
     ]);
     const varsList = htmlEl("div", { class: "sp-vars-list" });
-    (d.variables || []).slice(0, 3).forEach((v) => {
+    const vars = (d.variables || []).slice(0, 3);
+    const varStep = (dur * 0.5) / Math.max(1, vars.length);
+    vars.forEach((v, idx) => {
       const symEl = htmlEl("span", { class: "sp-var-sym" });
       renderKatex(symEl, v.sym || "", false);
-      varsList.appendChild(htmlEl("div", { class: "sp-var-row" }, [
+      const vRow = htmlEl("div", { class: "sp-var-row" }, [
         symEl,
         htmlEl("span", { class: "sp-var-desc", html: formatRichText(v.desc || "") }),
-      ]));
+      ]);
+      varsList.appendChild(vRow);
+      mk.revealSlide(tl, vRow, Number(v.at ?? (varsAt + 0.25 + idx * varStep)), "up", 0.42);
     });
     varsBox.appendChild(varsList);
     if (d.insight) {
-      varsBox.appendChild(htmlEl("div", { class: "sp-formula-insight", html: formatRichText(d.insight) }));
+      const insightEl = htmlEl("div", { class: "sp-formula-insight", html: formatRichText(d.insight) });
+      varsBox.appendChild(insightEl);
+      mk.revealSlide(tl, insightEl, Number(d.insight_at ?? (t0 + dur * 0.7)), "pop", 0.48, ctx, "correct");
     }
     rightCol.appendChild(varsBox);
-    mk.revealMaskText(tl, varsBox, t0 + 0.65, 0.5);
+    mk.revealSlide(tl, varsBox, varsAt, "right", 0.5);
 
     grid.append(leftCol, rightCol);
     hLayer.appendChild(grid);
@@ -489,20 +559,30 @@
 
     if (layout === "top_bottom") {
       const wrap = htmlEl("div", { class: "sp-layout-hero" });
-      wrap.appendChild(renderPropSlot(propName, propOpts, { tl, t0, t1, ctx, mk }, "sp-svg-slot sp-svg-hero-slot"));
+      wrap.appendChild(renderPropSlot(propName, propOpts, { tl, t0, t1, ctx, mk, cues: d.cues }, "sp-svg-slot sp-svg-hero-slot"));
       const row = htmlEl("div", { class: "sp-kinetic-row" });
-      (d.key_points || []).slice(0, 3).forEach((kp, idx) => {
+      const kps = (d.key_points || []).slice(0, 3);
+      const step = (dur * 0.55) / Math.max(1, kps.length);
+      const seq = kps.map((kp, idx) => {
         const card = makeCard(kp);
         row.appendChild(card);
-        mk.revealMaskText(tl, card, t0 + 0.8 + idx * 0.35, 0.46);
+        return {
+          el: card,
+          at: Number(kp.at ?? (t0 + 0.8 + idx * step)),
+          focusEnd: kp.focus_end != null ? Number(kp.focus_end) : undefined,
+          dir: kp.dir || "pop",
+          ctx,
+          sfx: "pop",
+        };
       });
+      mk.scheduleFocusSequence(tl, seq, t1);
       wrap.appendChild(row);
       hLayer.appendChild(wrap);
       return;
     }
 
     const split = htmlEl("div", { class: `sp-split-grid ${layout === "split_right" ? "is-reversed" : ""}` });
-    split.appendChild(renderPropSlot(propName, propOpts, { tl, t0, t1, ctx, mk }, "sp-svg-slot sp-split-svg"));
+    split.appendChild(renderPropSlot(propName, propOpts, { tl, t0, t1, ctx, mk, cues: d.cues }, "sp-svg-slot sp-split-svg"));
 
     const rightCol = htmlEl("div", { class: "sp-split-cards" });
     if (Array.isArray(d.table_headers) && Array.isArray(d.table_rows)) {
@@ -515,22 +595,40 @@
       table.appendChild(thead);
 
       const tbody = htmlEl("tbody");
-      d.table_rows.slice(0, 5).forEach((rowVals) => {
+      const rows = d.table_rows.slice(0, 5);
+      const rowAts = Array.isArray(d.row_ats) ? d.row_ats : [];
+      const rowStep = (dur * 0.5) / Math.max(1, rows.length);
+      tableWrap.appendChild(table);
+      rightCol.appendChild(tableWrap);
+      mk.revealSlide(tl, tableWrap, Number(d.table_at ?? (t0 + 0.45)), "right", 0.46);
+
+      rows.forEach((rowVals, rIdx) => {
         const tr = htmlEl("tr");
         rowVals.forEach((cell) => tr.appendChild(htmlEl("td", { html: formatRichText(cell) })));
         tbody.appendChild(tr);
+        const rAt = Number(rowAts[rIdx] ?? (t0 + 0.8 + rIdx * rowStep));
+        gsap.set(tr, { opacity: 0, y: 10 });
+        tl.to(tr, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, rAt)
+          .to(tr, { backgroundColor: "var(--v-accent-soft)", duration: 0.25 }, rAt)
+          .to(tr, { backgroundColor: "transparent", duration: 0.35 }, Math.min(t1 - 0.3, rAt + rowStep * 0.85));
       });
       table.appendChild(tbody);
-      tableWrap.appendChild(table);
-      rightCol.appendChild(tableWrap);
-      mk.revealMaskText(tl, tableWrap, t0 + 0.5, 0.5);
     }
 
-    (d.key_points || []).slice(0, 2).forEach((kp, idx) => {
+    const kpList = (d.key_points || []).slice(0, 2);
+    const kpSeq = kpList.map((kp, idx) => {
       const card = makeCard({ ...kp, tone: kp.tone || "correct" });
       rightCol.appendChild(card);
-      mk.revealMaskText(tl, card, t0 + Math.min(1.8, dur * 0.45) + idx * 0.35, 0.45);
+      return {
+        el: card,
+        at: Number(kp.at ?? (t0 + dur * 0.58 + idx * 1.4)),
+        focusEnd: kp.focus_end != null ? Number(kp.focus_end) : undefined,
+        dir: "pop",
+        ctx,
+        sfx: "correct",
+      };
     });
+    mk.scheduleFocusSequence(tl, kpSeq, t1);
 
     split.appendChild(rightCol);
     hLayer.appendChild(split);
@@ -551,7 +649,7 @@
     const wrap = htmlEl("div", { class: "sp-compare-shell" });
     if (d.svg_prop) {
       wrap.appendChild(
-        renderPropSlot(d.svg_prop, d.prop_opts || {}, { tl, t0, t1, ctx, mk }, "sp-svg-slot sp-compare-svg")
+        renderPropSlot(d.svg_prop, d.prop_opts || {}, { tl, t0, t1, ctx, mk, cues: d.cues }, "sp-svg-slot sp-compare-svg")
       );
     }
 
@@ -574,23 +672,28 @@
     grid.append(wrongCard, rightCard);
     wrap.appendChild(grid);
 
+    const wrongAt = Number(d.wrong_at ?? (t0 + 0.35));
+    const strikeAt = Number(d.strike_at ?? (wrongAt + Math.min(1.5, dur * 0.16)));
+    const rightAt = Number(d.right_at ?? Math.max(strikeAt + 0.55, t0 + dur * 0.38));
+
     if (d.rule_note) {
       const foot = htmlEl("div", { class: "sp-kinetic-strip", "data-autofit-text": "1" }, [
         htmlEl("span", { class: "sp-card-tag" }, "ATURAN"),
         htmlEl("span", { class: "sp-takeaway-inline", html: formatRichText(d.rule_note) }),
       ]);
       wrap.appendChild(foot);
-      mk.revealMaskText(tl, foot, t0 + Math.min(2.6, dur * 0.58), 0.45);
+      mk.revealSlide(tl, foot, Number(d.rule_at ?? (t0 + dur * 0.68)), "pop", 0.48, ctx, "pop");
     }
 
     hLayer.appendChild(wrap);
 
-    tl.call(() => ctx.sfx("cross"), null, t0 + 0.35);
-    mk.revealMaskText(tl, wrongCard, t0 + 0.3, 0.48);
-    mk.strikeMultiLine(tl, wrongStrike, t0 + 0.9, 0.45);
-    const rightAt = t0 + Math.min(1.6, dur * 0.35);
-    tl.call(() => ctx.sfx("correct"), null, rightAt);
-    mk.revealMaskText(tl, rightCard, rightAt, 0.48);
+    mk.revealSlide(tl, wrongCard, wrongAt, "left", 0.5, ctx, "pop");
+    mk.focusBand(tl, wrongCard, wrongAt + 0.1, rightAt);
+    tl.call(() => ctx.sfx("cross"), null, strikeAt);
+    mk.strikeMultiLine(tl, wrongStrike, strikeAt, 0.45);
+
+    mk.revealSlide(tl, rightCard, rightAt, "right", 0.52, ctx, "correct");
+    mk.focusBand(tl, rightCard, rightAt + 0.1, Number(d.rule_at ?? (t1 - 0.35)), { dimOpacity: 1 });
   }
 
   // =========================================================================
@@ -623,25 +726,34 @@
     const rightCol = htmlEl("div", { class: "sp-text-points" });
     if (d.svg_prop) {
       rightCol.appendChild(
-        renderPropSlot(d.svg_prop, d.prop_opts || {}, { tl, t0, t1, ctx, mk }, "sp-svg-slot sp-text-svg")
+        renderPropSlot(d.svg_prop, d.prop_opts || {}, { tl, t0, t1, ctx, mk, cues: d.cues }, "sp-svg-slot sp-text-svg")
       );
     }
 
-    (d.points || []).slice(0, 3).forEach((p, idx) => {
+    const pts = (d.points || []).slice(0, 3);
+    const step = (dur * 0.55) / Math.max(1, pts.length);
+    const seq = pts.map((p, idx) => {
       const card = makeCard(p);
       rightCol.appendChild(card);
-      mk.revealMaskText(tl, card, t0 + 0.9 + idx * Math.min(2.4, dur * 0.18), 0.45);
+      return {
+        el: card,
+        at: Number(p.at ?? (t0 + 0.9 + idx * step)),
+        focusEnd: p.focus_end != null ? Number(p.focus_end) : undefined,
+        dir: "right",
+        ctx,
+        sfx: "pop",
+      };
     });
+    mk.scheduleFocusSequence(tl, seq, t1);
 
     grid.append(quoteBox, rightCol);
     hLayer.appendChild(grid);
 
-    tl.call(() => ctx.sfx("pop"), null, t0 + 0.3);
-    mk.revealMaskText(tl, quoteBox, t0 + 0.25, 0.5);
+    mk.revealSlide(tl, quoteBox, Number(d.quote_at ?? (t0 + 0.25)), "left", 0.52, ctx, "pop");
 
     const markSpan = quoteBox.querySelector(".sp-mark-sweep");
     if (markSpan) {
-      mk.sweepHighlighter(tl, markSpan, t0 + Math.min(1.6, dur * 0.25), 0.85);
+      mk.sweepHighlighter(tl, markSpan, Number(d.sweep_at ?? (t0 + Math.min(2.2, dur * 0.35))), 0.85);
     }
   }
 
@@ -660,17 +772,21 @@
     const grid = htmlEl("div", { class: "sp-trap-grid" });
     const traps = (d.traps || []).slice(0, 4);
     const defaultProps = ["chain_cause_effect", "trap_stamp_card", "split_mirror_fix"];
-    const step = Math.min(6.5, (dur * 0.72) / Math.max(1, traps.length));
+    const step = Math.min(8.5, (dur * 0.76) / Math.max(1, traps.length));
 
-    traps.forEach((tr, idx) => {
-      const at = t0 + 0.25 + idx * step;
-      const cardEnd = Math.min(t1, at + step + 1.5);
+    const seq = traps.map((tr, idx) => {
+      const at = Number(tr.at ?? (t0 + 0.35 + idx * step));
+      const nextAt = idx + 1 < traps.length ? Number(traps[idx + 1].at ?? (t0 + 0.35 + (idx + 1) * step)) : t1 - 0.3;
+      const cardEnd = Math.min(t1, nextAt);
+      const strikeAt = Number(tr.strike_at ?? (at + Math.max(1.2, Math.min(2.8, (cardEnd - at) * 0.42))));
+      const fixAt = Number(tr.fix_at ?? Math.min(cardEnd - 0.4, strikeAt + 0.55));
       const propName = (Array.isArray(d.svg_props) && d.svg_props[idx]) || tr.svg_prop || defaultProps[idx % defaultProps.length];
       const svgSlot = renderPropSlot(propName, tr.prop_opts || { word: tr.badge, left_text: tr.badge, label: tr.title }, {
-        tl, t0: at, t1: cardEnd, ctx, mk,
+        tl, t0: at, t1: cardEnd, ctx, mk, cues: tr.cues,
       }, "sp-svg-slot sp-trap-svg-slot");
 
       const strikeBar = htmlEl("div", { class: "sp-trap-strike-line" });
+      const fixEl = tr.fix ? htmlEl("div", { class: "sp-trap-fix", html: formatRichText(tr.fix) }) : null;
       const card = htmlEl("div", { class: "sp-card sp-trap-card", "data-autofit-text": "1" }, [
         htmlEl("span", { class: "sp-card-tag is-danger-tag" }, tr.num || `JEBAKAN 0${idx + 1}`),
         svgSlot,
@@ -682,14 +798,26 @@
             ])
           : strikeBar,
         htmlEl("div", { class: "sp-trap-desc", html: formatRichText(tr.desc || "") }),
-        tr.fix ? htmlEl("div", { class: "sp-trap-fix", html: formatRichText(tr.fix) }) : null,
+        fixEl,
       ]);
       grid.appendChild(card);
 
-      tl.call(() => ctx.sfx("pop"), null, at);
-      mk.revealMaskText(tl, card, at, 0.48);
-      mk.strikeMultiLine(tl, strikeBar, at + Math.min(2.0, step * 0.42), 0.42);
+      tl.call(() => ctx.sfx("cross"), null, strikeAt);
+      mk.strikeMultiLine(tl, strikeBar, strikeAt, 0.42);
+      if (fixEl) {
+        mk.revealSlide(tl, fixEl, fixAt, "pop", 0.45, ctx, "correct");
+      }
+
+      return {
+        el: card,
+        at,
+        focusEnd: Number(tr.focus_end ?? cardEnd),
+        dir: idx % 2 === 0 ? "up" : "pop",
+        ctx,
+        sfx: "pop",
+      };
     });
+    mk.scheduleFocusSequence(tl, seq, t1);
 
     hLayer.appendChild(grid);
   }
@@ -708,17 +836,25 @@
 
     const split = htmlEl("div", { class: `sp-split-grid ${d.layout === "split_right" ? "is-reversed" : ""}` });
     const propName = d.svg_prop || "filter_funnel_dots";
-    split.appendChild(renderPropSlot(propName, { dots: d.dots, ...(d.prop_opts || {}) }, { tl, t0, t1, ctx, mk }, "sp-svg-slot sp-funnel-svg-slot"));
+    split.appendChild(renderPropSlot(propName, { dots: d.dots, ...(d.prop_opts || {}) }, { tl, t0, t1, ctx, mk, cues: d.cues }, "sp-svg-slot sp-funnel-svg-slot"));
 
     const rightCol = htmlEl("div", { class: "sp-funnel-cards-v2" });
-    const stepDur = dur * 0.22;
-    (d.steps || []).slice(0, 3).forEach((sp, idx) => {
+    const steps = (d.steps || []).slice(0, 3);
+    const stepDur = (dur * 0.6) / Math.max(1, steps.length);
+    const seq = steps.map((sp, idx) => {
       const card = htmlEl("div", { class: "sp-card sp-step-card", "data-autofit-text": "1" }, [
         htmlEl("span", { class: "sp-card-tag" }, sp.tag || `LANGKAH ${idx + 1}`),
         htmlEl("div", { class: "sp-step-text", html: formatRichText(sp.text || "") }),
       ]);
       rightCol.appendChild(card);
-      mk.revealMaskText(tl, card, t0 + dur * 0.14 + idx * stepDur, 0.48);
+      return {
+        el: card,
+        at: Number(sp.at ?? (t0 + dur * 0.14 + idx * stepDur)),
+        focusEnd: sp.focus_end != null ? Number(sp.focus_end) : undefined,
+        dir: "right",
+        ctx,
+        sfx: "pop",
+      };
     });
 
     if (d.priority && d.priority.text) {
@@ -727,9 +863,17 @@
         htmlEl("div", { class: "sp-step-text", html: formatRichText(d.priority.text) }),
       ]);
       rightCol.appendChild(prio);
-      mk.revealMaskText(tl, prio, t0 + dur * 0.76, 0.5);
+      seq.push({
+        el: prio,
+        at: Number(d.priority.at ?? (t0 + dur * 0.76)),
+        focusEnd: t1 - 0.25,
+        dir: "pop",
+        ctx,
+        sfx: "correct",
+      });
     }
 
+    mk.scheduleFocusSequence(tl, seq, t1);
     split.appendChild(rightCol);
     hLayer.appendChild(split);
   }
@@ -790,7 +934,20 @@
         left_footer_1: d.left_footer_1,
         left_footer_2: d.left_footer_2,
       },
-      { tl, t0, t1, ctx, mk }
+      {
+        tl,
+        t0,
+        t1,
+        ctx,
+        mk,
+        cues: {
+          premise_at: premiseIn,
+          question_at: questionIn,
+          opt_a_at: optAIn,
+          opt_b_at: optBIn,
+          answer_at: answerStart,
+        },
+      }
     );
     if (propRes && propRes.svg) leftWrap.appendChild(propRes.svg);
     hLayer.appendChild(leftWrap);

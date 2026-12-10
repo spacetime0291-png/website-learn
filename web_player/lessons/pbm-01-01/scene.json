@@ -32,12 +32,15 @@
           {
             "tag": "KENAPA VISUAL?",
             "text": "Beda huruf kapital & miring tak terdengar telinga—harus dilihat!",
-            "tone": "accent"
+            "tone": "accent",
+            "at": 4.907,
+            "focus_end": 9.752
           },
           {
             "tag": "FOKUS UTAMA",
             "text": "Bedakan nama diri lokasi vs nama jenis makanan/benda.",
-            "tone": "correct"
+            "tone": "correct",
+            "at": 9.752
           }
         ]
       }
@@ -57,6 +60,14 @@
           "wrong_word": "jeruk Bali",
           "right_word": "✓ jeruk bali"
         },
+        "cues": {
+          "strike_at": 17.167,
+          "right_at": 20.919
+        },
+        "wrong_at": 10.927,
+        "strike_at": 17.167,
+        "right_at": 20.919,
+        "rule_at": 22.403,
         "wrong_label": "SALAH ❌",
         "wrong_sentence": "Ibu membeli jeruk Bali dan membaca \"Laskar Pelangi\".",
         "wrong_reason": "Nama jenis tidak dikapitalkan & judul buku wajib huruf miring.",
@@ -84,21 +95,30 @@
           "block_d": "presiden",
           "rule_badge": "+ Nama = P Kapital"
         },
+        "cues": {
+          "top_at": 26.995,
+          "bottom_at": 32.382
+        },
         "cards": [
           {
             "tag": "JABATAN",
             "text": "Presiden Prabowo (diikuti nama = kapital) vs presiden (kecil).",
-            "tone": "accent"
+            "tone": "accent",
+            "at": 26.795,
+            "focus_end": 34.732
           },
           {
             "tag": "SUKU & BAHASA",
             "text": "Kata 'suku' & 'bahasa' kecil; Jawa & Indonesia huruf kapital.",
-            "tone": "correct"
+            "tone": "correct",
+            "at": 34.732,
+            "focus_end": 44.848
           },
           {
             "tag": "SEJARAH",
             "text": "Nama peristiwa sejarah ditulis kapital: Perang Diponegoro.",
-            "tone": "correct"
+            "tone": "correct",
+            "at": 44.848
           }
         ]
       }
@@ -125,12 +145,15 @@
           {
             "tag": "KARYA",
             "text": "Judul buku, majalah, surat kabar & dokumen resmi.",
-            "tone": "accent"
+            "tone": "accent",
+            "at": 53.012,
+            "focus_end": 56.269
           },
           {
             "tag": "ISTILAH ASING",
             "text": "Ungkapan asing/daerah yang belum diserap ke KBBI.",
-            "tone": "correct"
+            "tone": "correct",
+            "at": 56.269
           }
         ]
       }
@@ -150,7 +173,7 @@
       "id": "scene-b1-traps",
       "template": "trap_radar",
       "start": 59.673,
-      "end": 94.356,
+      "end": 98.561,
       "module": "B",
       "data": {
         "badge": "MODUL 02 • RADAR JEBAKAN",
@@ -166,21 +189,30 @@
             "title": "Geografi Jadi Nama Jenis",
             "badge": "gula jawa • kacang bogor",
             "desc": "Menulis kapital pada kata daerah yang merujuk jenis makanan.",
-            "fix": "Bukan lokasi peta → tulis huruf kecil!"
+            "fix": "Bukan lokasi peta → tulis huruf kecil!",
+            "at": 66.584,
+            "focus_end": 81.4,
+            "strike_at": 74.081
           },
           {
             "num": "JEBAKAN 02",
             "title": "Jabatan Tanpa Nama Diri",
             "badge": "dilantik menjadi gubernur",
             "desc": "Mengapitalkan nama jabatan saat tidak diikuti nama tokoh/wilayah.",
-            "fix": "Tanpa nama tokoh/wilayah → huruf kecil!"
+            "fix": "Tanpa nama tokoh/wilayah → huruf kecil!",
+            "at": 81.4,
+            "focus_end": 94.506,
+            "strike_at": 89.104
           },
           {
             "num": "JEBAKAN 03",
             "title": "Istilah vs Lembaga Asing",
             "badge": "*work from home* vs WHO",
             "desc": "Istilah asing wajib miring, sedangkan nama lembaga asing tegak.",
-            "fix": "Istilah asing = miring; lembaga = tegak kapital!"
+            "fix": "Istilah asing = miring; lembaga = tegak kapital!",
+            "at": 94.506,
+            "focus_end": 98.411,
+            "strike_at": 96.306
           }
         ]
       }
@@ -188,7 +220,7 @@
     {
       "id": "scene-b2-funnel",
       "template": "step_funnel",
-      "start": 94.356,
+      "start": 98.561,
       "end": 112.103,
       "module": "B",
       "data": {
@@ -206,20 +238,33 @@
         "steps": [
           {
             "tag": "LANGKAH 1",
-            "text": "Cek kata geografi: nama diri (kapital) vs nama jenis (kecil)"
+            "text": "Cek kata geografi: nama diri (kapital) vs nama jenis (kecil)",
+            "at": 98.711,
+            "focus_end": 101.227
           },
           {
             "tag": "LANGKAH 2",
-            "text": "Cek jabatan: wajib diikuti nama tokoh/wilayah untuk kapital"
+            "text": "Istilah asing belum diserap (work from home) wajib huruf miring",
+            "at": 101.227,
+            "focus_end": 104.972
           },
           {
             "tag": "LANGKAH 3",
-            "text": "Bedakan istilah asing (miring) dan nama lembaga asing (tegak)"
+            "text": "Nama lembaga asing (WHO) tetap ditulis tegak berawal kapital",
+            "at": 104.972,
+            "focus_end": 108.172
           }
         ],
         "priority": {
           "title": "★ ATURAN PRIORITAS EYD V:",
-          "text": "Judul buku/media/dokumen wajib huruf miring, bukan tanda petik."
+          "text": "Judul buku/media/dokumen wajib huruf miring, bukan tanda petik.",
+          "at": 108.172
+        },
+        "cues": {
+          "step1_at": 98.711,
+          "step2_at": 101.227,
+          "step3_at": 104.972,
+          "prio_at": 108.172
         }
       }
     },

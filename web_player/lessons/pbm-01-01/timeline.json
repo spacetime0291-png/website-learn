@@ -3,95 +3,96 @@
   "subtes": "PBM",
   "judul_subbab": "Pemakaian Huruf Kapital dan Huruf Miring",
   "voice": "Sulafat",
-  "tempo": 1.0,
-  "duration_sec": 188.8,
-  "preview_only": true,
+  "tempo": 0.97,
+  "old_duration_sec": 154.672,
+  "duration_sec": 160.539,
+  "bgm_mixed": false,
   "modules": {
     "A": {
       "start": 0.0,
-      "end": 69.245
+      "end": 57.823
     },
     "B": {
-      "start": 71.095,
-      "end": 135.935
+      "start": 59.673,
+      "end": 112.103
     },
     "C": {
-      "start": 137.785,
-      "end": 188.8
+      "start": 113.952,
+      "end": 160.539
     }
   },
   "quiz_pause": {
-    "start": 162.54,
-    "end": 165.74,
-    "answer_start": 165.74
+    "start": 135.266,
+    "end": 138.465,
+    "answer_start": 138.465
   },
   "sentences": [
     {
       "idx": 0,
       "module": "A",
       "text": "Pernahkah kamu bingung membedakan penulisan huruf kapital dan huruf miring yang benar?",
-      "start": 0.18,
-      "end": 6.275,
+      "start": 0.0,
+      "end": 4.185,
       "words": [
         {
           "word": "Pernahkah",
-          "start": 0.18,
-          "end": 0.815
+          "start": 0.0,
+          "end": 0.392
         },
         {
           "word": "kamu",
-          "start": 0.845,
-          "end": 1.205
+          "start": 0.392,
+          "end": 0.618
         },
         {
           "word": "bingung",
-          "start": 1.235,
-          "end": 1.76
+          "start": 0.618,
+          "end": 0.99
         },
         {
           "word": "membedakan",
-          "start": 1.79,
-          "end": 2.44
+          "start": 0.99,
+          "end": 1.484
         },
         {
           "word": "penulisan",
-          "start": 2.47,
-          "end": 3.105
+          "start": 1.484,
+          "end": 2.041
         },
         {
           "word": "huruf",
-          "start": 3.135,
-          "end": 3.55
+          "start": 2.041,
+          "end": 2.309
         },
         {
           "word": "kapital",
-          "start": 3.58,
-          "end": 4.105
+          "start": 2.309,
+          "end": 2.804
         },
         {
           "word": "dan",
-          "start": 4.135,
-          "end": 4.44
+          "start": 2.804,
+          "end": 2.989
         },
         {
           "word": "huruf",
-          "start": 4.47,
-          "end": 4.885
+          "start": 2.989,
+          "end": 3.299
         },
         {
           "word": "miring",
-          "start": 4.915,
-          "end": 5.385
+          "start": 3.299,
+          "end": 3.546
         },
         {
           "word": "yang",
-          "start": 5.415,
-          "end": 5.775
+          "start": 3.546,
+          "end": 3.711
         },
         {
           "word": "benar?",
-          "start": 5.805,
-          "end": 6.275
+          "start": 3.711,
+          "end": 4.185
         }
       ]
     },
@@ -99,73 +100,73 @@
       "idx": 1,
       "module": "A",
       "text": "Perbedaan ejaan tidak bisa didengar telinga saja, jadi langsung lihat perbandingan di layar.",
-      "start": 6.825,
-      "end": 13.255,
+      "start": 4.907,
+      "end": 10.123,
       "words": [
         {
           "word": "Perbedaan",
-          "start": 6.825,
-          "end": 7.46
+          "start": 4.907,
+          "end": 5.278
         },
         {
           "word": "ejaan",
-          "start": 7.49,
-          "end": 7.905
+          "start": 5.278,
+          "end": 5.834
         },
         {
           "word": "tidak",
-          "start": 7.935,
-          "end": 8.35
+          "start": 5.834,
+          "end": 6.102
         },
         {
           "word": "bisa",
-          "start": 8.38,
-          "end": 8.74
+          "start": 6.102,
+          "end": 6.247
         },
         {
           "word": "didengar",
-          "start": 8.77,
-          "end": 9.35
+          "start": 6.247,
+          "end": 6.68
         },
         {
           "word": "telinga",
-          "start": 9.38,
-          "end": 9.905
+          "start": 6.742,
+          "end": 7.01
         },
         {
           "word": "saja,",
-          "start": 9.935,
-          "end": 10.35
+          "start": 7.01,
+          "end": 7.546
         },
         {
           "word": "jadi",
-          "start": 10.38,
-          "end": 10.74
+          "start": 7.937,
+          "end": 8.267
         },
         {
           "word": "langsung",
-          "start": 10.77,
-          "end": 11.35
+          "start": 8.267,
+          "end": 8.741
         },
         {
           "word": "lihat",
-          "start": 11.38,
-          "end": 11.795
+          "start": 8.741,
+          "end": 8.989
         },
         {
           "word": "perbandingan",
-          "start": 11.825,
-          "end": 12.475
+          "start": 8.989,
+          "end": 9.628
         },
         {
           "word": "di",
-          "start": 12.505,
-          "end": 12.755
+          "start": 9.628,
+          "end": 9.752
         },
         {
           "word": "layar.",
-          "start": 12.785,
-          "end": 13.255
+          "start": 9.752,
+          "end": 10.123
         }
       ]
     },
@@ -173,83 +174,83 @@
       "idx": 2,
       "module": "A",
       "text": "Pada kolom kiri, perhatikan huruf G kapital pada Gunung Semeru karena merujuk nama diri geografi.",
-      "start": 13.805,
-      "end": 20.875,
+      "start": 10.927,
+      "end": 16.617,
       "words": [
         {
           "word": "Pada",
-          "start": 13.805,
-          "end": 14.165
+          "start": 10.927,
+          "end": 11.03
         },
         {
           "word": "kolom",
-          "start": 14.195,
-          "end": 14.61
+          "start": 11.03,
+          "end": 11.298
         },
         {
           "word": "kiri,",
-          "start": 14.64,
-          "end": 15.055
+          "start": 11.298,
+          "end": 11.875
         },
         {
           "word": "perhatikan",
-          "start": 15.085,
-          "end": 15.735
+          "start": 12.102,
+          "end": 12.452
         },
         {
           "word": "huruf",
-          "start": 15.765,
-          "end": 16.18
+          "start": 12.452,
+          "end": 12.782
         },
         {
           "word": "G",
-          "start": 16.21,
-          "end": 16.43
+          "start": 12.782,
+          "end": 12.906
         },
         {
           "word": "kapital",
-          "start": 16.46,
-          "end": 16.985
+          "start": 12.906,
+          "end": 13.339
         },
         {
           "word": "pada",
-          "start": 17.015,
-          "end": 17.375
+          "start": 13.339,
+          "end": 13.607
         },
         {
           "word": "Gunung",
-          "start": 17.405,
-          "end": 17.875
+          "start": 13.607,
+          "end": 14.06
         },
         {
           "word": "Semeru",
-          "start": 17.905,
-          "end": 18.375
+          "start": 14.06,
+          "end": 14.576
         },
         {
           "word": "karena",
-          "start": 18.405,
-          "end": 18.875
+          "start": 14.576,
+          "end": 14.926
         },
         {
           "word": "merujuk",
-          "start": 18.905,
-          "end": 19.43
+          "start": 14.926,
+          "end": 15.442
         },
         {
           "word": "nama",
-          "start": 19.46,
-          "end": 19.82
+          "start": 15.442,
+          "end": 15.689
         },
         {
           "word": "diri",
-          "start": 19.85,
-          "end": 20.21
+          "start": 15.689,
+          "end": 15.936
         },
         {
           "word": "geografi.",
-          "start": 20.24,
-          "end": 20.875
+          "start": 15.936,
+          "end": 16.617
         }
       ]
     },
@@ -257,73 +258,73 @@
       "idx": 3,
       "module": "A",
       "text": "Bandingkan dengan huruf b kecil pada kata jeruk bali yang merupakan nama jenis.",
-      "start": 21.425,
-      "end": 27.275,
+      "start": 17.167,
+      "end": 21.537,
       "words": [
         {
           "word": "Bandingkan",
-          "start": 21.425,
-          "end": 22.075
+          "start": 17.167,
+          "end": 17.558
         },
         {
           "word": "dengan",
-          "start": 22.105,
-          "end": 22.575
+          "start": 17.558,
+          "end": 17.703
         },
         {
           "word": "huruf",
-          "start": 22.605,
-          "end": 23.02
+          "start": 17.703,
+          "end": 18.094
         },
         {
           "word": "b",
-          "start": 23.05,
-          "end": 23.27
+          "start": 18.115,
+          "end": 18.239
         },
         {
           "word": "kecil",
-          "start": 23.3,
-          "end": 23.715
+          "start": 18.239,
+          "end": 18.651
         },
         {
           "word": "pada",
-          "start": 23.745,
-          "end": 24.105
+          "start": 18.651,
+          "end": 18.899
         },
         {
           "word": "kata",
-          "start": 24.135,
-          "end": 24.495
+          "start": 18.899,
+          "end": 19.27
         },
         {
           "word": "jeruk",
-          "start": 24.525,
-          "end": 24.94
+          "start": 19.27,
+          "end": 19.744
         },
         {
           "word": "bali",
-          "start": 24.97,
-          "end": 25.33
+          "start": 19.785,
+          "end": 20.239
         },
         {
           "word": "yang",
-          "start": 25.36,
-          "end": 25.72
+          "start": 20.239,
+          "end": 20.527
         },
         {
           "word": "merupakan",
-          "start": 25.75,
-          "end": 26.385
+          "start": 20.527,
+          "end": 20.919
         },
         {
           "word": "nama",
-          "start": 26.415,
-          "end": 26.775
+          "start": 20.919,
+          "end": 21.146
         },
         {
           "word": "jenis.",
-          "start": 26.805,
-          "end": 27.275
+          "start": 21.146,
+          "end": 21.537
         }
       ]
     },
@@ -331,53 +332,53 @@
       "idx": 4,
       "module": "A",
       "text": "Selanjutnya, perhatikan kata jabatan dan sapaan di baris kedua.",
-      "start": 27.825,
-      "end": 32.16,
+      "start": 22.403,
+      "end": 26.156,
       "words": [
         {
           "word": "Selanjutnya,",
-          "start": 27.825,
-          "end": 28.475
+          "start": 22.403,
+          "end": 23.042
         },
         {
           "word": "perhatikan",
-          "start": 28.505,
-          "end": 29.155
+          "start": 23.372,
+          "end": 23.743
         },
         {
           "word": "kata",
-          "start": 29.185,
-          "end": 29.545
+          "start": 23.743,
+          "end": 24.032
         },
         {
           "word": "jabatan",
-          "start": 29.575,
-          "end": 30.1
+          "start": 24.032,
+          "end": 24.465
         },
         {
           "word": "dan",
-          "start": 30.13,
-          "end": 30.435
+          "start": 24.465,
+          "end": 24.692
         },
         {
           "word": "sapaan",
-          "start": 30.465,
-          "end": 30.935
+          "start": 24.692,
+          "end": 25.228
         },
         {
           "word": "di",
-          "start": 30.965,
-          "end": 31.215
+          "start": 25.228,
+          "end": 25.393
         },
         {
           "word": "baris",
-          "start": 31.245,
-          "end": 31.66
+          "start": 25.393,
+          "end": 25.681
         },
         {
           "word": "kedua.",
-          "start": 31.69,
-          "end": 32.16
+          "start": 25.681,
+          "end": 26.156
         }
       ]
     },
@@ -385,98 +386,98 @@
       "idx": 5,
       "module": "A",
       "text": "Kata presiden memakai huruf P kapital saat diikuti nama orang, tetapi memakai huruf p kecil saat berdiri sendiri.",
-      "start": 32.71,
-      "end": 41.07,
+      "start": 26.795,
+      "end": 34.072,
       "words": [
         {
           "word": "Kata",
-          "start": 32.71,
-          "end": 33.07
+          "start": 26.795,
+          "end": 26.918
         },
         {
           "word": "presiden",
-          "start": 33.1,
-          "end": 33.68
+          "start": 26.918,
+          "end": 27.64
         },
         {
           "word": "memakai",
-          "start": 33.71,
-          "end": 34.235
+          "start": 27.64,
+          "end": 28.217
         },
         {
           "word": "huruf",
-          "start": 34.265,
-          "end": 34.68
+          "start": 28.217,
+          "end": 28.568
         },
         {
           "word": "P",
-          "start": 34.71,
-          "end": 34.93
+          "start": 28.568,
+          "end": 28.774
         },
         {
           "word": "kapital",
-          "start": 34.96,
-          "end": 35.485
+          "start": 28.856,
+          "end": 29.33
         },
         {
           "word": "saat",
-          "start": 35.515,
-          "end": 35.875
+          "start": 29.33,
+          "end": 29.619
         },
         {
           "word": "diikuti",
-          "start": 35.905,
-          "end": 36.43
+          "start": 29.619,
+          "end": 30.031
         },
         {
           "word": "nama",
-          "start": 36.46,
-          "end": 36.82
+          "start": 30.031,
+          "end": 30.258
         },
         {
           "word": "orang,",
-          "start": 36.85,
-          "end": 37.32
+          "start": 30.258,
+          "end": 30.753
         },
         {
           "word": "tetapi",
-          "start": 37.35,
-          "end": 37.82
+          "start": 31.083,
+          "end": 31.475
         },
         {
           "word": "memakai",
-          "start": 37.85,
-          "end": 38.375
+          "start": 31.475,
+          "end": 31.866
         },
         {
           "word": "huruf",
-          "start": 38.405,
-          "end": 38.82
+          "start": 31.866,
+          "end": 32.175
         },
         {
           "word": "p",
-          "start": 38.85,
-          "end": 39.07
+          "start": 32.279,
+          "end": 32.382
         },
         {
           "word": "kecil",
-          "start": 39.1,
-          "end": 39.515
+          "start": 32.382,
+          "end": 32.876
         },
         {
           "word": "saat",
-          "start": 39.545,
-          "end": 39.905
+          "start": 32.876,
+          "end": 33.165
         },
         {
           "word": "berdiri",
-          "start": 39.935,
-          "end": 40.46
+          "start": 33.165,
+          "end": 33.516
         },
         {
           "word": "sendiri.",
-          "start": 40.49,
-          "end": 41.07
+          "start": 33.516,
+          "end": 34.072
         }
       ]
     },
@@ -484,63 +485,63 @@
       "idx": 6,
       "module": "A",
       "text": "Pola serupa berlaku pada nama bangsa, suku, bahasa, dan peristiwa sejarah.",
-      "start": 41.62,
-      "end": 46.98,
+      "start": 34.732,
+      "end": 39.721,
       "words": [
         {
           "word": "Pola",
-          "start": 41.62,
-          "end": 41.98
+          "start": 34.732,
+          "end": 34.814
         },
         {
           "word": "serupa",
-          "start": 42.01,
-          "end": 42.48
+          "start": 34.814,
+          "end": 35.144
         },
         {
           "word": "berlaku",
-          "start": 42.51,
-          "end": 43.035
+          "start": 35.144,
+          "end": 35.557
         },
         {
           "word": "pada",
-          "start": 43.065,
-          "end": 43.425
+          "start": 35.557,
+          "end": 35.783
         },
         {
           "word": "nama",
-          "start": 43.455,
-          "end": 43.815
+          "start": 35.783,
+          "end": 36.051
         },
         {
           "word": "bangsa,",
-          "start": 43.845,
-          "end": 44.37
+          "start": 36.051,
+          "end": 36.67
         },
         {
           "word": "suku,",
-          "start": 44.4,
-          "end": 44.815
+          "start": 37.123,
+          "end": 37.515
         },
         {
           "word": "bahasa,",
-          "start": 44.845,
-          "end": 45.37
+          "start": 37.68,
+          "end": 38.567
         },
         {
           "word": "dan",
-          "start": 45.4,
-          "end": 45.705
+          "start": 38.567,
+          "end": 38.628
         },
         {
           "word": "peristiwa",
-          "start": 45.735,
-          "end": 46.37
+          "start": 38.628,
+          "end": 39.164
         },
         {
           "word": "sejarah.",
-          "start": 46.4,
-          "end": 46.98
+          "start": 39.164,
+          "end": 39.721
         }
       ]
     },
@@ -548,88 +549,88 @@
       "idx": 7,
       "module": "A",
       "text": "Kata suku dan bahasa ditulis kecil, sedangkan nama seperti Jawa atau Perang Diponegoro memakai huruf kapital.",
-      "start": 47.53,
-      "end": 55.35,
+      "start": 40.271,
+      "end": 46.683,
       "words": [
         {
           "word": "Kata",
-          "start": 47.53,
-          "end": 47.89
+          "start": 40.271,
+          "end": 40.374
         },
         {
           "word": "suku",
-          "start": 47.92,
-          "end": 48.28
+          "start": 40.374,
+          "end": 40.848
         },
         {
           "word": "dan",
-          "start": 48.31,
-          "end": 48.615
+          "start": 40.848,
+          "end": 41.075
         },
         {
           "word": "bahasa",
-          "start": 48.645,
-          "end": 49.115
+          "start": 41.075,
+          "end": 41.529
         },
         {
           "word": "ditulis",
-          "start": 49.145,
-          "end": 49.67
+          "start": 41.529,
+          "end": 41.9
         },
         {
           "word": "kecil,",
-          "start": 49.7,
-          "end": 50.17
+          "start": 41.9,
+          "end": 42.374
         },
         {
           "word": "sedangkan",
-          "start": 50.2,
-          "end": 50.835
+          "start": 42.704,
+          "end": 43.095
         },
         {
           "word": "nama",
-          "start": 50.865,
-          "end": 51.225
+          "start": 43.095,
+          "end": 43.446
         },
         {
           "word": "seperti",
-          "start": 51.255,
-          "end": 51.78
+          "start": 43.446,
+          "end": 43.714
         },
         {
           "word": "Jawa",
-          "start": 51.81,
-          "end": 52.17
+          "start": 43.714,
+          "end": 44.394
         },
         {
           "word": "atau",
-          "start": 52.2,
-          "end": 52.56
+          "start": 44.394,
+          "end": 44.848
         },
         {
           "word": "Perang",
-          "start": 52.59,
-          "end": 53.06
+          "start": 44.848,
+          "end": 45.24
         },
         {
           "word": "Diponegoro",
-          "start": 53.09,
-          "end": 53.74
+          "start": 45.24,
+          "end": 45.941
         },
         {
           "word": "memakai",
-          "start": 53.77,
-          "end": 54.295
+          "start": 45.941,
+          "end": 46.373
         },
         {
           "word": "huruf",
-          "start": 54.325,
-          "end": 54.74
+          "start": 46.373,
+          "end": 46.58
         },
         {
           "word": "kapital.",
-          "start": 54.77,
-          "end": 55.35
+          "start": 46.58,
+          "end": 46.683
         }
       ]
     },
@@ -637,53 +638,53 @@
       "idx": 8,
       "module": "A",
       "text": "Sekarang, arahkan pandanganmu ke kolom kanan mengenai huruf miring.",
-      "start": 55.9,
-      "end": 60.55,
+      "start": 47.714,
+      "end": 50.909,
       "words": [
         {
           "word": "Sekarang,",
-          "start": 55.9,
-          "end": 56.535
+          "start": 47.714,
+          "end": 48.208
         },
         {
           "word": "arahkan",
-          "start": 56.565,
-          "end": 57.09
+          "start": 48.394,
+          "end": 48.683
         },
         {
           "word": "pandanganmu",
-          "start": 57.12,
-          "end": 57.77
+          "start": 48.683,
+          "end": 49.28
         },
         {
           "word": "ke",
-          "start": 57.8,
-          "end": 58.05
+          "start": 49.28,
+          "end": 49.445
         },
         {
           "word": "kolom",
-          "start": 58.08,
-          "end": 58.495
+          "start": 49.445,
+          "end": 49.713
         },
         {
           "word": "kanan",
-          "start": 58.525,
-          "end": 58.94
+          "start": 49.713,
+          "end": 50.043
         },
         {
           "word": "mengenai",
-          "start": 58.97,
-          "end": 59.55
+          "start": 50.043,
+          "end": 50.394
         },
         {
           "word": "huruf",
-          "start": 59.58,
-          "end": 59.995
+          "start": 50.394,
+          "end": 50.662
         },
         {
           "word": "miring.",
-          "start": 60.025,
-          "end": 60.55
+          "start": 50.662,
+          "end": 50.909
         }
       ]
     },
@@ -691,88 +692,88 @@
       "idx": 9,
       "module": "A",
       "text": "Huruf miring wajib dipakai untuk judul buku, media cetak, dokumen, serta istilah asing yang belum diserap.",
-      "start": 61.1,
-      "end": 68.795,
+      "start": 51.548,
+      "end": 57.609,
       "words": [
         {
           "word": "Huruf",
-          "start": 61.1,
-          "end": 61.515
+          "start": 51.548,
+          "end": 51.713
         },
         {
           "word": "miring",
-          "start": 61.545,
-          "end": 62.015
+          "start": 51.713,
+          "end": 51.961
         },
         {
           "word": "wajib",
-          "start": 62.045,
-          "end": 62.46
+          "start": 51.961,
+          "end": 52.393
         },
         {
           "word": "dipakai",
-          "start": 62.49,
-          "end": 63.015
+          "start": 52.393,
+          "end": 52.826
         },
         {
           "word": "untuk",
-          "start": 63.045,
-          "end": 63.46
+          "start": 52.826,
+          "end": 53.012
         },
         {
           "word": "judul",
-          "start": 63.49,
-          "end": 63.905
+          "start": 53.012,
+          "end": 53.342
         },
         {
           "word": "buku,",
-          "start": 63.935,
-          "end": 64.35
+          "start": 53.342,
+          "end": 53.898
         },
         {
           "word": "media",
-          "start": 64.38,
-          "end": 64.795
+          "start": 54.414,
+          "end": 54.414
         },
         {
           "word": "cetak,",
-          "start": 64.825,
-          "end": 65.295
+          "start": 54.414,
+          "end": 55.218
         },
         {
           "word": "dokumen,",
-          "start": 65.325,
-          "end": 65.905
+          "start": 55.218,
+          "end": 55.878
         },
         {
           "word": "serta",
-          "start": 65.935,
-          "end": 66.35
+          "start": 56.166,
+          "end": 56.269
         },
         {
           "word": "istilah",
-          "start": 66.38,
-          "end": 66.905
+          "start": 56.269,
+          "end": 56.599
         },
         {
           "word": "asing",
-          "start": 66.935,
-          "end": 67.35
+          "start": 56.599,
+          "end": 56.888
         },
         {
           "word": "yang",
-          "start": 67.38,
-          "end": 67.74
+          "start": 56.888,
+          "end": 57.053
         },
         {
           "word": "belum",
-          "start": 67.77,
-          "end": 68.185
+          "start": 57.053,
+          "end": 57.197
         },
         {
           "word": "diserap.",
-          "start": 68.215,
-          "end": 68.795
+          "start": 57.197,
+          "end": 57.609
         }
       ]
     },
@@ -780,83 +781,83 @@
       "idx": 10,
       "module": "B",
       "text": "Saat mengerjakan soal ejaan bahasa Indonesia, waspadai tiga jebakan klasik yang sering mengecoh peserta ujian.",
-      "start": 71.095,
-      "end": 78.76,
+      "start": 59.863,
+      "end": 65.883,
       "words": [
         {
           "word": "Saat",
-          "start": 71.095,
-          "end": 71.455
+          "start": 59.863,
+          "end": 60.007
         },
         {
           "word": "mengerjakan",
-          "start": 71.485,
-          "end": 72.135
+          "start": 60.007,
+          "end": 60.461
         },
         {
           "word": "soal",
-          "start": 72.165,
-          "end": 72.525
+          "start": 60.461,
+          "end": 60.77
         },
         {
           "word": "ejaan",
-          "start": 72.555,
-          "end": 72.97
+          "start": 60.77,
+          "end": 61.1
         },
         {
           "word": "bahasa",
-          "start": 73.0,
-          "end": 73.47
+          "start": 61.1,
+          "end": 61.327
         },
         {
           "word": "Indonesia,",
-          "start": 73.5,
-          "end": 74.15
+          "start": 61.327,
+          "end": 62.151
         },
         {
           "word": "waspadai",
-          "start": 74.18,
-          "end": 74.76
+          "start": 62.337,
+          "end": 62.935
         },
         {
           "word": "tiga",
-          "start": 74.79,
-          "end": 75.15
+          "start": 62.935,
+          "end": 63.306
         },
         {
           "word": "jebakan",
-          "start": 75.18,
-          "end": 75.705
+          "start": 63.306,
+          "end": 63.615
         },
         {
           "word": "klasik",
-          "start": 75.735,
-          "end": 76.205
+          "start": 63.615,
+          "end": 64.13
         },
         {
           "word": "yang",
-          "start": 76.235,
-          "end": 76.595
+          "start": 64.172,
+          "end": 64.295
         },
         {
           "word": "sering",
-          "start": 76.625,
-          "end": 77.095
+          "start": 64.295,
+          "end": 64.666
         },
         {
           "word": "mengecoh",
-          "start": 77.125,
-          "end": 77.705
+          "start": 64.666,
+          "end": 65.12
         },
         {
           "word": "peserta",
-          "start": 77.735,
-          "end": 78.26
+          "start": 65.12,
+          "end": 65.409
         },
         {
           "word": "ujian.",
-          "start": 78.29,
-          "end": 78.76
+          "start": 65.409,
+          "end": 65.883
         }
       ]
     },
@@ -864,63 +865,63 @@
       "idx": 11,
       "module": "B",
       "text": "Jebakan pertama ada pada nama geografi yang berubah menjadi nama jenis.",
-      "start": 79.31,
-      "end": 84.505,
+      "start": 66.584,
+      "end": 70.357,
       "words": [
         {
           "word": "Jebakan",
-          "start": 79.31,
-          "end": 79.835
+          "start": 66.584,
+          "end": 66.728
         },
         {
           "word": "pertama",
-          "start": 79.865,
-          "end": 80.39
+          "start": 66.728,
+          "end": 67.14
         },
         {
           "word": "ada",
-          "start": 80.42,
-          "end": 80.725
+          "start": 67.14,
+          "end": 67.78
         },
         {
           "word": "pada",
-          "start": 80.755,
-          "end": 81.115
+          "start": 67.78,
+          "end": 68.006
         },
         {
           "word": "nama",
-          "start": 81.145,
-          "end": 81.505
+          "start": 68.006,
+          "end": 68.295
         },
         {
           "word": "geografi",
-          "start": 81.535,
-          "end": 82.115
+          "start": 68.295,
+          "end": 68.913
         },
         {
           "word": "yang",
-          "start": 82.145,
-          "end": 82.505
+          "start": 68.913,
+          "end": 69.017
         },
         {
           "word": "berubah",
-          "start": 82.535,
-          "end": 83.06
+          "start": 69.017,
+          "end": 69.408
         },
         {
           "word": "menjadi",
-          "start": 83.09,
-          "end": 83.615
+          "start": 69.408,
+          "end": 69.656
         },
         {
           "word": "nama",
-          "start": 83.645,
-          "end": 84.005
+          "start": 69.656,
+          "end": 69.924
         },
         {
           "word": "jenis.",
-          "start": 84.035,
-          "end": 84.505
+          "start": 69.924,
+          "end": 70.357
         }
       ]
     },
@@ -928,53 +929,53 @@
       "idx": 12,
       "module": "B",
       "text": "Lihat contoh gula jawa dan kacang bogor di layar.",
-      "start": 85.055,
-      "end": 88.81,
+      "start": 70.907,
+      "end": 73.401,
       "words": [
         {
           "word": "Lihat",
-          "start": 85.055,
-          "end": 85.47
+          "start": 70.907,
+          "end": 71.051
         },
         {
           "word": "contoh",
-          "start": 85.5,
-          "end": 85.97
+          "start": 71.051,
+          "end": 71.36
         },
         {
           "word": "gula",
-          "start": 86.0,
-          "end": 86.36
+          "start": 71.36,
+          "end": 71.566
         },
         {
           "word": "jawa",
-          "start": 86.39,
-          "end": 86.75
+          "start": 71.566,
+          "end": 71.937
         },
         {
           "word": "dan",
-          "start": 86.78,
-          "end": 87.085
+          "start": 71.937,
+          "end": 72.247
         },
         {
           "word": "kacang",
-          "start": 87.115,
-          "end": 87.585
+          "start": 72.247,
+          "end": 72.556
         },
         {
           "word": "bogor",
-          "start": 87.615,
-          "end": 88.03
+          "start": 72.556,
+          "end": 72.886
         },
         {
           "word": "di",
-          "start": 88.06,
-          "end": 88.31
+          "start": 72.886,
+          "end": 73.03
         },
         {
           "word": "layar.",
-          "start": 88.34,
-          "end": 88.81
+          "start": 73.03,
+          "end": 73.401
         }
       ]
     },
@@ -982,93 +983,93 @@
       "idx": 13,
       "module": "B",
       "text": "Huruf J pada jawa dan B pada bogor wajib ditulis kecil karena merujuk jenis makanan, bukan lokasi.",
-      "start": 89.36,
-      "end": 96.78,
+      "start": 74.081,
+      "end": 80.699,
       "words": [
         {
           "word": "Huruf",
-          "start": 89.36,
-          "end": 89.775
+          "start": 74.081,
+          "end": 74.226
         },
         {
           "word": "J",
-          "start": 89.805,
-          "end": 90.025
+          "start": 74.226,
+          "end": 74.473
         },
         {
           "word": "pada",
-          "start": 90.055,
-          "end": 90.415
+          "start": 74.473,
+          "end": 74.782
         },
         {
           "word": "jawa",
-          "start": 90.445,
-          "end": 90.805
+          "start": 74.782,
+          "end": 75.298
         },
         {
           "word": "dan",
-          "start": 90.835,
-          "end": 91.14
+          "start": 75.298,
+          "end": 75.751
         },
         {
           "word": "B",
-          "start": 91.17,
-          "end": 91.39
+          "start": 75.751,
+          "end": 76.04
         },
         {
           "word": "pada",
-          "start": 91.42,
-          "end": 91.78
+          "start": 76.04,
+          "end": 76.329
         },
         {
           "word": "bogor",
-          "start": 91.81,
-          "end": 92.225
+          "start": 76.329,
+          "end": 76.865
         },
         {
           "word": "wajib",
-          "start": 92.255,
-          "end": 92.67
+          "start": 77.091,
+          "end": 77.421
         },
         {
           "word": "ditulis",
-          "start": 92.7,
-          "end": 93.225
+          "start": 77.421,
+          "end": 77.792
         },
         {
           "word": "kecil",
-          "start": 93.255,
-          "end": 93.67
+          "start": 78.06,
+          "end": 78.184
         },
         {
           "word": "karena",
-          "start": 93.7,
-          "end": 94.17
+          "start": 78.184,
+          "end": 78.473
         },
         {
           "word": "merujuk",
-          "start": 94.2,
-          "end": 94.725
+          "start": 78.473,
+          "end": 78.926
         },
         {
           "word": "jenis",
-          "start": 94.755,
-          "end": 95.17
+          "start": 78.968,
+          "end": 79.194
         },
         {
           "word": "makanan,",
-          "start": 95.2,
-          "end": 95.78
+          "start": 79.194,
+          "end": 79.297
         },
         {
           "word": "bukan",
-          "start": 95.81,
-          "end": 96.225
+          "start": 80.101,
+          "end": 80.143
         },
         {
           "word": "lokasi.",
-          "start": 96.255,
-          "end": 96.78
+          "start": 80.143,
+          "end": 80.699
         }
       ]
     },
@@ -1076,58 +1077,58 @@
       "idx": 14,
       "module": "B",
       "text": "Jebakan kedua adalah kata jabatan yang tidak diikuti nama diri.",
-      "start": 97.33,
-      "end": 101.97,
+      "start": 81.4,
+      "end": 84.596,
       "words": [
         {
           "word": "Jebakan",
-          "start": 97.33,
-          "end": 97.855
+          "start": 81.4,
+          "end": 81.565
         },
         {
           "word": "kedua",
-          "start": 97.885,
-          "end": 98.3
+          "start": 81.565,
+          "end": 81.895
         },
         {
           "word": "adalah",
-          "start": 98.33,
-          "end": 98.8
+          "start": 81.895,
+          "end": 82.204
         },
         {
           "word": "kata",
-          "start": 98.83,
-          "end": 99.19
+          "start": 82.204,
+          "end": 82.575
         },
         {
           "word": "jabatan",
-          "start": 99.22,
-          "end": 99.745
+          "start": 82.967,
+          "end": 83.07
         },
         {
           "word": "yang",
-          "start": 99.775,
-          "end": 100.135
+          "start": 83.07,
+          "end": 83.318
         },
         {
           "word": "tidak",
-          "start": 100.165,
-          "end": 100.58
+          "start": 83.318,
+          "end": 83.668
         },
         {
           "word": "diikuti",
-          "start": 100.61,
-          "end": 101.135
+          "start": 83.668,
+          "end": 83.998
         },
         {
           "word": "nama",
-          "start": 101.165,
-          "end": 101.525
+          "start": 83.998,
+          "end": 84.225
         },
         {
           "word": "diri.",
-          "start": 101.555,
-          "end": 101.97
+          "start": 84.225,
+          "end": 84.596
         }
       ]
     },
@@ -1135,48 +1136,48 @@
       "idx": 15,
       "module": "B",
       "text": "Perhatikan contoh kalimat dia resmi dilantik menjadi gubernur.",
-      "start": 102.52,
-      "end": 106.835,
+      "start": 85.146,
+      "end": 88.465,
       "words": [
         {
           "word": "Perhatikan",
-          "start": 102.52,
-          "end": 103.17
+          "start": 85.146,
+          "end": 85.434
         },
         {
           "word": "contoh",
-          "start": 103.2,
-          "end": 103.67
+          "start": 85.434,
+          "end": 85.702
         },
         {
           "word": "kalimat",
-          "start": 103.7,
-          "end": 104.225
+          "start": 85.702,
+          "end": 86.073
         },
         {
           "word": "dia",
-          "start": 104.255,
-          "end": 104.56
+          "start": 86.073,
+          "end": 86.589
         },
         {
           "word": "resmi",
-          "start": 104.59,
-          "end": 105.005
+          "start": 86.589,
+          "end": 87.084
         },
         {
           "word": "dilantik",
-          "start": 105.035,
-          "end": 105.615
+          "start": 87.084,
+          "end": 87.62
         },
         {
           "word": "menjadi",
-          "start": 105.645,
-          "end": 106.17
+          "start": 87.62,
+          "end": 87.867
         },
         {
           "word": "gubernur.",
-          "start": 106.2,
-          "end": 106.835
+          "start": 87.867,
+          "end": 88.465
         }
       ]
     },
@@ -1184,73 +1185,73 @@
       "idx": 16,
       "module": "B",
       "text": "Huruf G pada gubernur harus kecil karena tidak menyebut nama tokoh atau wilayahnya.",
-      "start": 107.385,
-      "end": 113.4,
+      "start": 89.104,
+      "end": 93.702,
       "words": [
         {
           "word": "Huruf",
-          "start": 107.385,
-          "end": 107.8
+          "start": 89.104,
+          "end": 89.207
         },
         {
           "word": "G",
-          "start": 107.83,
-          "end": 108.05
+          "start": 89.207,
+          "end": 89.434
         },
         {
           "word": "pada",
-          "start": 108.08,
-          "end": 108.44
+          "start": 89.434,
+          "end": 89.681
         },
         {
           "word": "gubernur",
-          "start": 108.47,
-          "end": 109.05
+          "start": 89.681,
+          "end": 90.217
         },
         {
           "word": "harus",
-          "start": 109.08,
-          "end": 109.495
+          "start": 90.217,
+          "end": 90.403
         },
         {
           "word": "kecil",
-          "start": 109.525,
-          "end": 109.94
+          "start": 90.671,
+          "end": 90.877
         },
         {
           "word": "karena",
-          "start": 109.97,
-          "end": 110.44
+          "start": 90.877,
+          "end": 91.393
         },
         {
           "word": "tidak",
-          "start": 110.47,
-          "end": 110.885
+          "start": 91.393,
+          "end": 91.722
         },
         {
           "word": "menyebut",
-          "start": 110.915,
-          "end": 111.495
+          "start": 91.722,
+          "end": 92.032
         },
         {
           "word": "nama",
-          "start": 111.525,
-          "end": 111.885
+          "start": 92.032,
+          "end": 92.258
         },
         {
           "word": "tokoh",
-          "start": 111.915,
-          "end": 112.33
+          "start": 92.258,
+          "end": 92.712
         },
         {
           "word": "atau",
-          "start": 112.36,
-          "end": 112.72
+          "start": 92.712,
+          "end": 93.021
         },
         {
           "word": "wilayahnya.",
-          "start": 112.75,
-          "end": 113.4
+          "start": 93.021,
+          "end": 93.702
         }
       ]
     },
@@ -1258,58 +1259,58 @@
       "idx": 17,
       "module": "B",
       "text": "Jebakan ketiga adalah membedakan istilah asing dan nama lembaga asing.",
-      "start": 113.95,
-      "end": 118.935,
+      "start": 94.506,
+      "end": 98.134,
       "words": [
         {
           "word": "Jebakan",
-          "start": 113.95,
-          "end": 114.475
+          "start": 94.506,
+          "end": 94.712
         },
         {
           "word": "ketiga",
-          "start": 114.505,
-          "end": 114.975
+          "start": 94.712,
+          "end": 95.083
         },
         {
           "word": "adalah",
-          "start": 115.005,
-          "end": 115.475
+          "start": 95.083,
+          "end": 95.454
         },
         {
           "word": "membedakan",
-          "start": 115.505,
-          "end": 116.155
+          "start": 95.454,
+          "end": 96.031
         },
         {
           "word": "istilah",
-          "start": 116.185,
-          "end": 116.71
+          "start": 96.031,
+          "end": 96.444
         },
         {
           "word": "asing",
-          "start": 116.74,
-          "end": 117.155
+          "start": 96.444,
+          "end": 96.918
         },
         {
           "word": "dan",
-          "start": 117.185,
-          "end": 117.49
+          "start": 96.918,
+          "end": 97.145
         },
         {
           "word": "nama",
-          "start": 117.52,
-          "end": 117.88
+          "start": 97.145,
+          "end": 97.371
         },
         {
           "word": "lembaga",
-          "start": 117.91,
-          "end": 118.435
+          "start": 97.371,
+          "end": 97.701
         },
         {
           "word": "asing.",
-          "start": 118.465,
-          "end": 118.935
+          "start": 97.701,
+          "end": 98.134
         }
       ]
     },
@@ -1317,38 +1318,38 @@
       "idx": 18,
       "module": "B",
       "text": "Lihat perbandingan pada bagian bawah layar.",
-      "start": 119.485,
-      "end": 122.415,
+      "start": 98.711,
+      "end": 100.649,
       "words": [
         {
           "word": "Lihat",
-          "start": 119.485,
-          "end": 119.9
+          "start": 98.711,
+          "end": 98.835
         },
         {
           "word": "perbandingan",
-          "start": 119.93,
-          "end": 120.58
+          "start": 98.835,
+          "end": 99.454
         },
         {
           "word": "pada",
-          "start": 120.61,
-          "end": 120.97
+          "start": 99.454,
+          "end": 99.618
         },
         {
           "word": "bagian",
-          "start": 121.0,
-          "end": 121.47
+          "start": 99.618,
+          "end": 99.948
         },
         {
           "word": "bawah",
-          "start": 121.5,
-          "end": 121.915
+          "start": 99.948,
+          "end": 100.216
         },
         {
           "word": "layar.",
-          "start": 121.945,
-          "end": 122.415
+          "start": 100.216,
+          "end": 100.649
         }
       ]
     },
@@ -1356,53 +1357,53 @@
       "idx": 19,
       "module": "B",
       "text": "Istilah asing seperti work from home wajib ditulis miring.",
-      "start": 122.965,
-      "end": 127.215,
+      "start": 101.227,
+      "end": 104.422,
       "words": [
         {
           "word": "Istilah",
-          "start": 122.965,
-          "end": 123.49
+          "start": 101.227,
+          "end": 101.35
         },
         {
           "word": "asing",
-          "start": 123.52,
-          "end": 123.935
+          "start": 101.35,
+          "end": 101.763
         },
         {
           "word": "seperti",
-          "start": 123.965,
-          "end": 124.49
+          "start": 101.763,
+          "end": 102.01
         },
         {
           "word": "work",
-          "start": 124.52,
-          "end": 124.88
+          "start": 102.01,
+          "end": 102.505
         },
         {
           "word": "from",
-          "start": 124.91,
-          "end": 125.27
+          "start": 102.505,
+          "end": 102.773
         },
         {
           "word": "home",
-          "start": 125.3,
-          "end": 125.66
+          "start": 102.773,
+          "end": 103.185
         },
         {
           "word": "wajib",
-          "start": 125.69,
-          "end": 126.105
+          "start": 103.185,
+          "end": 103.762
         },
         {
           "word": "ditulis",
-          "start": 126.135,
-          "end": 126.66
+          "start": 103.762,
+          "end": 104.113
         },
         {
           "word": "miring.",
-          "start": 126.69,
-          "end": 127.215
+          "start": 104.113,
+          "end": 104.422
         }
       ]
     },
@@ -1410,83 +1411,83 @@
       "idx": 20,
       "module": "B",
       "text": "Sebaliknya, nama lembaga asing seperti World Health Organization tetap ditulis tegak dengan awalan huruf kapital.",
-      "start": 127.765,
-      "end": 135.485,
+      "start": 104.972,
+      "end": 111.611,
       "words": [
         {
           "word": "Sebaliknya,",
-          "start": 127.765,
-          "end": 128.415
+          "start": 104.972,
+          "end": 105.735
         },
         {
           "word": "nama",
-          "start": 128.445,
-          "end": 128.805
+          "start": 105.817,
+          "end": 105.879
         },
         {
           "word": "lembaga",
-          "start": 128.835,
-          "end": 129.36
+          "start": 105.879,
+          "end": 106.23
         },
         {
           "word": "asing",
-          "start": 129.39,
-          "end": 129.805
+          "start": 106.23,
+          "end": 106.663
         },
         {
           "word": "seperti",
-          "start": 129.835,
-          "end": 130.36
+          "start": 106.663,
+          "end": 106.931
         },
         {
           "word": "World",
-          "start": 130.39,
-          "end": 130.805
+          "start": 107.013,
+          "end": 107.528
         },
         {
           "word": "Health",
-          "start": 130.835,
-          "end": 131.305
+          "start": 107.528,
+          "end": 107.92
         },
         {
           "word": "Organization",
-          "start": 131.335,
-          "end": 131.985
+          "start": 107.92,
+          "end": 108.539
         },
         {
           "word": "tetap",
-          "start": 132.015,
-          "end": 132.43
+          "start": 108.745,
+          "end": 109.487
         },
         {
           "word": "ditulis",
-          "start": 132.46,
-          "end": 132.985
+          "start": 109.487,
+          "end": 109.837
         },
         {
           "word": "tegak",
-          "start": 133.015,
-          "end": 133.43
+          "start": 109.858,
+          "end": 110.147
         },
         {
           "word": "dengan",
-          "start": 133.46,
-          "end": 133.93
+          "start": 110.188,
+          "end": 110.394
         },
         {
           "word": "awalan",
-          "start": 133.96,
-          "end": 134.43
+          "start": 110.394,
+          "end": 110.806
         },
         {
           "word": "huruf",
-          "start": 134.46,
-          "end": 134.875
+          "start": 110.806,
+          "end": 111.074
         },
         {
           "word": "kapital.",
-          "start": 134.905,
-          "end": 135.485
+          "start": 111.074,
+          "end": 111.611
         }
       ]
     },
@@ -1494,53 +1495,53 @@
       "idx": 21,
       "module": "C",
       "text": "Sekarang uji ketelitian matamu melalui kuis cepat di layar.",
-      "start": 137.785,
-      "end": 142.05,
+      "start": 114.188,
+      "end": 117.446,
       "words": [
         {
           "word": "Sekarang",
-          "start": 137.785,
-          "end": 138.365
+          "start": 114.188,
+          "end": 114.621
         },
         {
           "word": "uji",
-          "start": 138.395,
-          "end": 138.7
+          "start": 114.621,
+          "end": 115.034
         },
         {
           "word": "ketelitian",
-          "start": 138.73,
-          "end": 139.38
+          "start": 115.034,
+          "end": 115.529
         },
         {
           "word": "matamu",
-          "start": 139.41,
-          "end": 139.88
+          "start": 115.529,
+          "end": 116.023
         },
         {
           "word": "melalui",
-          "start": 139.91,
-          "end": 140.435
+          "start": 116.023,
+          "end": 116.415
         },
         {
           "word": "kuis",
-          "start": 140.465,
-          "end": 140.825
+          "start": 116.415,
+          "end": 116.662
         },
         {
           "word": "cepat",
-          "start": 140.855,
-          "end": 141.27
+          "start": 116.662,
+          "end": 116.972
         },
         {
           "word": "di",
-          "start": 141.3,
-          "end": 141.55
+          "start": 116.972,
+          "end": 117.116
         },
         {
           "word": "layar.",
-          "start": 141.58,
-          "end": 142.05
+          "start": 117.116,
+          "end": 117.446
         }
       ]
     },
@@ -1548,63 +1549,63 @@
       "idx": 22,
       "module": "C",
       "text": "Bandingkan penulisan kalimat pada opsi A dan opsi B dengan saksama.",
-      "start": 142.6,
-      "end": 147.585,
+      "start": 117.996,
+      "end": 121.686,
       "words": [
         {
           "word": "Bandingkan",
-          "start": 142.6,
-          "end": 143.25
+          "start": 117.996,
+          "end": 118.387
         },
         {
           "word": "penulisan",
-          "start": 143.28,
-          "end": 143.915
+          "start": 118.387,
+          "end": 118.8
         },
         {
           "word": "kalimat",
-          "start": 143.945,
-          "end": 144.47
+          "start": 118.8,
+          "end": 119.192
         },
         {
           "word": "pada",
-          "start": 144.5,
-          "end": 144.86
+          "start": 119.192,
+          "end": 119.46
         },
         {
           "word": "opsi",
-          "start": 144.89,
-          "end": 145.25
+          "start": 119.46,
+          "end": 119.81
         },
         {
           "word": "A",
-          "start": 145.28,
-          "end": 145.5
+          "start": 119.81,
+          "end": 120.099
         },
         {
           "word": "dan",
-          "start": 145.53,
-          "end": 145.835
+          "start": 120.099,
+          "end": 120.346
         },
         {
           "word": "opsi",
-          "start": 145.865,
-          "end": 146.225
+          "start": 120.346,
+          "end": 120.8
         },
         {
           "word": "B",
-          "start": 146.255,
-          "end": 146.475
+          "start": 120.8,
+          "end": 120.965
         },
         {
           "word": "dengan",
-          "start": 146.505,
-          "end": 146.975
+          "start": 120.965,
+          "end": 121.171
         },
         {
           "word": "saksama.",
-          "start": 147.005,
-          "end": 147.585
+          "start": 121.171,
+          "end": 121.686
         }
       ]
     },
@@ -1612,63 +1613,63 @@
       "idx": 23,
       "module": "C",
       "text": "Manakah kalimat yang sesuai dengan kaidah Ejaan yang Disempurnakan edisi kelima?",
-      "start": 148.135,
-      "end": 153.62,
+      "start": 122.236,
+      "end": 126.339,
       "words": [
         {
           "word": "Manakah",
-          "start": 148.135,
-          "end": 148.66
+          "start": 122.236,
+          "end": 122.463
         },
         {
           "word": "kalimat",
-          "start": 148.69,
-          "end": 149.215
+          "start": 122.463,
+          "end": 122.855
         },
         {
           "word": "yang",
-          "start": 149.245,
-          "end": 149.605
+          "start": 122.855,
+          "end": 123.04
         },
         {
           "word": "sesuai",
-          "start": 149.635,
-          "end": 150.105
+          "start": 123.04,
+          "end": 123.494
         },
         {
           "word": "dengan",
-          "start": 150.135,
-          "end": 150.605
+          "start": 123.494,
+          "end": 123.7
         },
         {
           "word": "kaidah",
-          "start": 150.635,
-          "end": 151.105
+          "start": 123.7,
+          "end": 124.153
         },
         {
           "word": "Ejaan",
-          "start": 151.135,
-          "end": 151.55
+          "start": 124.153,
+          "end": 124.566
         },
         {
           "word": "yang",
-          "start": 151.58,
-          "end": 151.94
+          "start": 124.566,
+          "end": 124.669
         },
         {
           "word": "Disempurnakan",
-          "start": 151.97,
-          "end": 152.62
+          "start": 124.669,
+          "end": 125.308
         },
         {
           "word": "edisi",
-          "start": 152.65,
-          "end": 153.065
+          "start": 125.308,
+          "end": 125.782
         },
         {
           "word": "kelima?",
-          "start": 153.095,
-          "end": 153.62
+          "start": 125.782,
+          "end": 126.339
         }
       ]
     },
@@ -1676,68 +1677,68 @@
       "idx": 24,
       "module": "C",
       "text": "Perhatikan huruf B pada kata bali serta bentuk huruf pada judul novel.",
-      "start": 154.17,
-      "end": 159.41,
+      "start": 126.978,
+      "end": 132.297,
       "words": [
         {
           "word": "Perhatikan",
-          "start": 154.17,
-          "end": 154.82
+          "start": 126.978,
+          "end": 127.493
         },
         {
           "word": "huruf",
-          "start": 154.85,
-          "end": 155.265
+          "start": 127.493,
+          "end": 127.988
         },
         {
           "word": "B",
-          "start": 155.295,
-          "end": 155.515
+          "start": 127.988,
+          "end": 128.38
         },
         {
           "word": "pada",
-          "start": 155.545,
-          "end": 155.905
+          "start": 128.545,
+          "end": 128.689
         },
         {
           "word": "kata",
-          "start": 155.935,
-          "end": 156.295
+          "start": 128.689,
+          "end": 129.039
         },
         {
           "word": "bali",
-          "start": 156.325,
-          "end": 156.685
+          "start": 129.039,
+          "end": 129.637
         },
         {
           "word": "serta",
-          "start": 156.715,
-          "end": 157.13
+          "start": 129.637,
+          "end": 130.318
         },
         {
           "word": "bentuk",
-          "start": 157.16,
-          "end": 157.63
+          "start": 130.318,
+          "end": 130.689
         },
         {
           "word": "huruf",
-          "start": 157.66,
-          "end": 158.075
+          "start": 130.73,
+          "end": 131.08
         },
         {
           "word": "pada",
-          "start": 158.105,
-          "end": 158.465
+          "start": 131.184,
+          "end": 131.431
         },
         {
           "word": "judul",
-          "start": 158.495,
-          "end": 158.91
+          "start": 131.431,
+          "end": 131.885
         },
         {
           "word": "novel.",
-          "start": 158.94,
-          "end": 159.41
+          "start": 131.885,
+          "end": 132.297
         }
       ]
     },
@@ -1745,33 +1746,33 @@
       "idx": 25,
       "module": "C",
       "text": "Tentukan pilihanmu dalam tiga detik.",
-      "start": 159.96,
-      "end": 162.54,
+      "start": 133.719,
+      "end": 135.266,
       "words": [
         {
           "word": "Tentukan",
-          "start": 159.96,
-          "end": 160.54
+          "start": 133.719,
+          "end": 133.822
         },
         {
           "word": "pilihanmu",
-          "start": 160.57,
-          "end": 161.205
+          "start": 133.822,
+          "end": 134.441
         },
         {
           "word": "dalam",
-          "start": 161.235,
-          "end": 161.65
+          "start": 134.441,
+          "end": 134.627
         },
         {
           "word": "tiga",
-          "start": 161.68,
-          "end": 162.04
+          "start": 134.627,
+          "end": 135.08
         },
         {
           "word": "detik.",
-          "start": 162.07,
-          "end": 162.54
+          "start": 135.08,
+          "end": 135.266
         }
       ]
     },
@@ -1779,48 +1780,48 @@
       "idx": 26,
       "module": "C",
       "text": "Jawabannya adalah opsi A karena dua alasan penting.",
-      "start": 165.74,
-      "end": 169.475,
+      "start": 138.465,
+      "end": 141.826,
       "words": [
         {
           "word": "Jawabannya",
-          "start": 165.74,
-          "end": 166.39
+          "start": 138.465,
+          "end": 138.898
         },
         {
           "word": "adalah",
-          "start": 166.42,
-          "end": 166.89
+          "start": 138.898,
+          "end": 139.331
         },
         {
           "word": "opsi",
-          "start": 166.92,
-          "end": 167.28
+          "start": 139.331,
+          "end": 139.847
         },
         {
           "word": "A",
-          "start": 167.31,
-          "end": 167.53
+          "start": 139.847,
+          "end": 140.197
         },
         {
           "word": "karena",
-          "start": 167.56,
-          "end": 168.03
+          "start": 140.197,
+          "end": 140.589
         },
         {
           "word": "dua",
-          "start": 168.06,
-          "end": 168.365
+          "start": 140.589,
+          "end": 141.001
         },
         {
           "word": "alasan",
-          "start": 168.395,
-          "end": 168.865
+          "start": 141.001,
+          "end": 141.352
         },
         {
           "word": "penting.",
-          "start": 168.895,
-          "end": 169.475
+          "start": 141.352,
+          "end": 141.826
         }
       ]
     },
@@ -1828,73 +1829,73 @@
       "idx": 27,
       "module": "C",
       "text": "Pertama, kata jeruk bali adalah nama jenis sehingga huruf B wajib ditulis kecil.",
-      "start": 170.025,
-      "end": 175.97,
+      "start": 143.083,
+      "end": 148.835,
       "words": [
         {
           "word": "Pertama,",
-          "start": 170.025,
-          "end": 170.605
+          "start": 143.083,
+          "end": 143.722
         },
         {
           "word": "kata",
-          "start": 170.635,
-          "end": 170.995
+          "start": 144.197,
+          "end": 144.3
         },
         {
           "word": "jeruk",
-          "start": 171.025,
-          "end": 171.44
+          "start": 144.3,
+          "end": 144.691
         },
         {
           "word": "bali",
-          "start": 171.47,
-          "end": 171.83
+          "start": 144.733,
+          "end": 145.186
         },
         {
           "word": "adalah",
-          "start": 171.86,
-          "end": 172.33
+          "start": 145.186,
+          "end": 145.516
         },
         {
           "word": "nama",
-          "start": 172.36,
-          "end": 172.72
+          "start": 145.516,
+          "end": 145.846
         },
         {
           "word": "jenis",
-          "start": 172.75,
-          "end": 173.165
+          "start": 145.846,
+          "end": 146.3
         },
         {
           "word": "sehingga",
-          "start": 173.195,
-          "end": 173.775
+          "start": 146.526,
+          "end": 146.836
         },
         {
           "word": "huruf",
-          "start": 173.805,
-          "end": 174.22
+          "start": 146.836,
+          "end": 147.124
         },
         {
           "word": "B",
-          "start": 174.25,
-          "end": 174.47
+          "start": 147.165,
+          "end": 147.351
         },
         {
           "word": "wajib",
-          "start": 174.5,
-          "end": 174.915
+          "start": 147.351,
+          "end": 147.908
         },
         {
           "word": "ditulis",
-          "start": 174.945,
-          "end": 175.47
+          "start": 147.908,
+          "end": 148.32
         },
         {
           "word": "kecil.",
-          "start": 175.5,
-          "end": 175.97
+          "start": 148.32,
+          "end": 148.835
         }
       ]
     },
@@ -1902,68 +1903,68 @@
       "idx": 28,
       "module": "C",
       "text": "Kedua, judul buku Laskar Pelangi harus ditulis miring, bukan memakai tanda petik.",
-      "start": 176.52,
-      "end": 182.38,
+      "start": 149.681,
+      "end": 154.484,
       "words": [
         {
           "word": "Kedua,",
-          "start": 176.52,
-          "end": 176.99
+          "start": 149.681,
+          "end": 150.237
         },
         {
           "word": "judul",
-          "start": 177.02,
-          "end": 177.435
+          "start": 150.65,
+          "end": 150.794
         },
         {
           "word": "buku",
-          "start": 177.465,
-          "end": 177.825
+          "start": 150.959,
+          "end": 151.062
         },
         {
           "word": "Laskar",
-          "start": 177.855,
-          "end": 178.325
+          "start": 151.062,
+          "end": 151.433
         },
         {
           "word": "Pelangi",
-          "start": 178.355,
-          "end": 178.88
+          "start": 151.433,
+          "end": 151.804
         },
         {
           "word": "harus",
-          "start": 178.91,
-          "end": 179.325
+          "start": 151.804,
+          "end": 152.155
         },
         {
           "word": "ditulis",
-          "start": 179.355,
-          "end": 179.88
+          "start": 152.155,
+          "end": 152.526
         },
         {
           "word": "miring,",
-          "start": 179.91,
-          "end": 180.435
+          "start": 152.526,
+          "end": 152.959
         },
         {
           "word": "bukan",
-          "start": 180.465,
-          "end": 180.88
+          "start": 153.433,
+          "end": 153.536
         },
         {
           "word": "memakai",
-          "start": 180.91,
-          "end": 181.435
+          "start": 153.536,
+          "end": 154.072
         },
         {
           "word": "tanda",
-          "start": 181.465,
-          "end": 181.88
+          "start": 154.072,
+          "end": 154.361
         },
         {
           "word": "petik.",
-          "start": 181.91,
-          "end": 182.38
+          "start": 154.361,
+          "end": 154.484
         }
       ]
     },
@@ -1971,68 +1972,68 @@
       "idx": 29,
       "module": "C",
       "text": "Opsi B salah karena mengapitalkan nama jenis dan tidak memiringkan judul buku.",
-      "start": 182.93,
-      "end": 188.35,
+      "start": 155.742,
+      "end": 160.216,
       "words": [
         {
           "word": "Opsi",
-          "start": 182.93,
-          "end": 183.29
+          "start": 155.742,
+          "end": 155.948
         },
         {
           "word": "B",
-          "start": 183.32,
-          "end": 183.54
+          "start": 155.948,
+          "end": 156.051
         },
         {
           "word": "salah",
-          "start": 183.57,
-          "end": 183.985
+          "start": 156.051,
+          "end": 156.36
         },
         {
           "word": "karena",
-          "start": 184.015,
-          "end": 184.485
+          "start": 156.36,
+          "end": 156.752
         },
         {
           "word": "mengapitalkan",
-          "start": 184.515,
-          "end": 185.165
+          "start": 156.752,
+          "end": 157.412
         },
         {
           "word": "nama",
-          "start": 185.195,
-          "end": 185.555
+          "start": 157.412,
+          "end": 157.618
         },
         {
           "word": "jenis",
-          "start": 185.585,
-          "end": 186.0
+          "start": 157.618,
+          "end": 158.071
         },
         {
           "word": "dan",
-          "start": 186.03,
-          "end": 186.335
+          "start": 158.071,
+          "end": 158.339
         },
         {
           "word": "tidak",
-          "start": 186.365,
-          "end": 186.78
+          "start": 158.339,
+          "end": 158.793
         },
         {
           "word": "memiringkan",
-          "start": 186.81,
-          "end": 187.46
+          "start": 158.793,
+          "end": 159.308
         },
         {
           "word": "judul",
-          "start": 187.49,
-          "end": 187.905
+          "start": 159.308,
+          "end": 159.721
         },
         {
           "word": "buku.",
-          "start": 187.935,
-          "end": 188.35
+          "start": 159.721,
+          "end": 160.216
         }
       ]
     }

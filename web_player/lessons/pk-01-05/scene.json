@@ -3,20 +3,20 @@
   "subtes": "PK",
   "judul": "Persamaan dan Fungsi Kuadrat",
   "voice": "Varo",
-  "duration_sec": 185.0,
-  "preview_only": true,
+  "duration_sec": 151.122,
+  "preview_only": false,
   "badge_text": "PK • Persamaan dan Fungsi…",
   "quiz_pause": {
-    "start": 156.37,
-    "end": 159.57,
-    "answer_start": 159.57
+    "start": 126.401,
+    "end": 129.6,
+    "answer_start": 129.6
   },
   "scenes": [
     {
       "id": "scene-a1-machine",
       "template": "story_flow",
       "start": 0.0,
-      "end": 11.305,
+      "end": 8.358,
       "module": "A",
       "data": {
         "badge": "PK • STRATEGI CEPAT",
@@ -45,8 +45,8 @@
     {
       "id": "scene-a2-formula",
       "template": "formula_katex",
-      "start": 11.305,
-      "end": 27.18,
+      "start": 8.358,
+      "end": 21.161,
       "module": "A",
       "data": {
         "badge": "PK • TEOREMA VIETA",
@@ -99,8 +99,8 @@
     {
       "id": "scene-a3-graph",
       "template": "graph_table",
-      "start": 27.18,
-      "end": 46.115,
+      "start": 21.161,
+      "end": 35.119,
       "module": "A",
       "data": {
         "badge": "GRAFIK PARABOLA",
@@ -150,8 +150,8 @@
     {
       "id": "scene-a4-bars",
       "template": "graph_table",
-      "start": 46.115,
-      "end": 62.145,
+      "start": 35.119,
+      "end": 46.67,
       "module": "A",
       "data": {
         "badge": "DEFINIT & KEDUDUKAN",
@@ -194,8 +194,8 @@
     {
       "id": "chapter-2",
       "template": "chapter_stinger",
-      "start": 62.145,
-      "end": 63.995,
+      "start": 46.67,
+      "end": 48.52,
       "module": "B",
       "data": {
         "modul_label": "MODUL 02",
@@ -205,8 +205,8 @@
     {
       "id": "scene-b1-traps",
       "template": "trap_radar",
-      "start": 63.995,
-      "end": 96.325,
+      "start": 48.52,
+      "end": 74.323,
       "module": "B",
       "data": {
         "badge": "MODUL 02 • RADAR JEBAKAN",
@@ -244,8 +244,8 @@
     {
       "id": "scene-b2-funnel",
       "template": "step_funnel",
-      "start": 96.325,
-      "end": 125.75,
+      "start": 74.323,
+      "end": 99.961,
       "module": "B",
       "data": {
         "badge": "ALGORITMA CEPAT",
@@ -282,8 +282,8 @@
     {
       "id": "chapter-3",
       "template": "chapter_stinger",
-      "start": 125.75,
-      "end": 127.6,
+      "start": 99.961,
+      "end": 101.811,
       "module": "C",
       "data": {
         "modul_label": "MODUL 03",
@@ -293,8 +293,8 @@
     {
       "id": "scene-quiz",
       "template": "quiz_split",
-      "start": 127.6,
-      "end": 185.0,
+      "start": 101.811,
+      "end": 151.122,
       "module": "C",
       "data": {
         "badge": "KUIS KILAT • MODUL 03",
@@ -316,28 +316,28 @@
         "anchor_title_default": "Kunci: Opsi B",
         "anchor_sub": "D = 4² - 4(-2)(-5) = 16 - 40 < 0 & a < 0 → Definit Negatif",
         "quiz_pause": {
-          "start": 156.37,
-          "end": 159.57,
-          "answer_start": 159.57
+          "start": 126.401,
+          "end": 129.6,
+          "answer_start": 129.6
         },
         "timings": {
-          "overlay_in": 131.035,
-          "premise_in": 131.285,
-          "question_in": 138.425,
-          "mark_in": 139.325,
-          "opt_a_in": 143.29,
-          "opt_b_in": 147.54,
-          "wait_in": 153.79,
-          "answer_start": 159.57,
-          "eliminate_wrong": 166.57
+          "overlay_in": 105.379,
+          "premise_in": 105.629,
+          "question_in": 111.319,
+          "mark_in": 112.219,
+          "opt_a_in": 115.979,
+          "opt_b_in": 119.35,
+          "wait_in": 124.896,
+          "answer_start": 129.6,
+          "eliminate_wrong": 136.6
         }
       }
     },
     {
       "id": "scene-end",
       "template": "end_card",
-      "start": 185.0,
-      "end": 187.0,
+      "start": 151.122,
+      "end": 153.122,
       "module": "C",
       "data": {
         "title": "skolace.my.id",

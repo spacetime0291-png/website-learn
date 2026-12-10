@@ -3,20 +3,20 @@
   "subtes": "PBM",
   "judul": "Pemakaian Huruf Kapital dan Huruf Miring",
   "voice": "Sulafat",
-  "duration_sec": 188.8,
-  "preview_only": true,
+  "duration_sec": 160.539,
+  "preview_only": false,
   "badge_text": "PBM • Pemakaian Huruf Kapital…",
   "quiz_pause": {
-    "start": 162.54,
-    "end": 165.74,
-    "answer_start": 165.74
+    "start": 135.266,
+    "end": 138.465,
+    "answer_start": 138.465
   },
   "scenes": [
     {
       "id": "scene-a1-scan",
       "template": "story_flow",
       "start": 0.0,
-      "end": 13.655,
+      "end": 10.777,
       "module": "A",
       "data": {
         "badge": "PBM • BEDAH VISUAL",
@@ -45,8 +45,8 @@
     {
       "id": "scene-a2-compare",
       "template": "sentence_compare",
-      "start": 13.655,
-      "end": 32.56,
+      "start": 10.777,
+      "end": 26.645,
       "module": "A",
       "data": {
         "badge": "EYD V • GEOGRAFI & BUKU",
@@ -69,8 +69,8 @@
     {
       "id": "scene-a3-blocks",
       "template": "story_flow",
-      "start": 32.56,
-      "end": 55.75,
+      "start": 26.645,
+      "end": 47.564,
       "module": "A",
       "data": {
         "badge": "JABATAN, SUKU & SEJARAH",
@@ -106,8 +106,8 @@
     {
       "id": "scene-a4-gates",
       "template": "story_flow",
-      "start": 55.75,
-      "end": 69.245,
+      "start": 47.564,
+      "end": 57.823,
       "module": "A",
       "data": {
         "badge": "ATURAN HURUF MIRING",
@@ -138,8 +138,8 @@
     {
       "id": "chapter-2",
       "template": "chapter_stinger",
-      "start": 69.245,
-      "end": 71.095,
+      "start": 57.823,
+      "end": 59.673,
       "module": "B",
       "data": {
         "modul_label": "MODUL 02",
@@ -149,8 +149,8 @@
     {
       "id": "scene-b1-traps",
       "template": "trap_radar",
-      "start": 71.095,
-      "end": 113.8,
+      "start": 59.673,
+      "end": 94.356,
       "module": "B",
       "data": {
         "badge": "MODUL 02 • RADAR JEBAKAN",
@@ -188,8 +188,8 @@
     {
       "id": "scene-b2-funnel",
       "template": "step_funnel",
-      "start": 113.8,
-      "end": 135.935,
+      "start": 94.356,
+      "end": 112.103,
       "module": "B",
       "data": {
         "badge": "ALGORITMA CEPAT",
@@ -226,8 +226,8 @@
     {
       "id": "chapter-3",
       "template": "chapter_stinger",
-      "start": 135.935,
-      "end": 137.785,
+      "start": 112.103,
+      "end": 113.952,
       "module": "C",
       "data": {
         "modul_label": "MODUL 03",
@@ -237,8 +237,8 @@
     {
       "id": "scene-quiz",
       "template": "quiz_split",
-      "start": 137.785,
-      "end": 188.8,
+      "start": 113.952,
+      "end": 160.539,
       "module": "C",
       "data": {
         "badge": "KUIS KILAT • MODUL 03",
@@ -260,28 +260,28 @@
         "anchor_title_default": "Kunci: Opsi A",
         "anchor_sub": "jeruk bali (nama jenis = 'b' kecil) + *Laskar Pelangi* (judul buku = miring)",
         "quiz_pause": {
-          "start": 162.54,
-          "end": 165.74,
-          "answer_start": 165.74
+          "start": 135.266,
+          "end": 138.465,
+          "answer_start": 138.465
         },
         "timings": {
-          "overlay_in": 142.35,
-          "premise_in": 142.6,
-          "question_in": 148.135,
-          "mark_in": 149.035,
-          "opt_a_in": 151.635,
-          "opt_b_in": 155.135,
-          "wait_in": 159.96,
-          "answer_start": 165.74,
-          "eliminate_wrong": 182.93
+          "overlay_in": 117.746,
+          "premise_in": 117.996,
+          "question_in": 122.236,
+          "mark_in": 123.136,
+          "opt_a_in": 125.736,
+          "opt_b_in": 129.236,
+          "wait_in": 133.719,
+          "answer_start": 138.465,
+          "eliminate_wrong": 155.742
         }
       }
     },
     {
       "id": "scene-end",
       "template": "end_card",
-      "start": 188.8,
-      "end": 190.8,
+      "start": 160.539,
+      "end": 162.539,
       "module": "C",
       "data": {
         "title": "skolace.my.id",

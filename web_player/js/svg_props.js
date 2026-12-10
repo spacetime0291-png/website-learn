@@ -130,13 +130,15 @@
     }, opts.sales_label || "↑ Omzet Naik"));
     gsap.set(sales, { autoAlpha: 0, y: 16 });
 
-    const diskon = el("g", { "data-part": "diskon-banner", transform: "translate(510, 212)" });
+    const diskonWrap = el("g", { transform: "translate(510, 212)" });
+    const diskon = el("g", { "data-part": "diskon-banner" });
     diskon.appendChild(pill(0, 0, 212, 54, opts.twist_label || "DISKON BESAR?", {
       pill: false, fill: "var(--v-danger-bg)", stroke: "var(--v-danger)", strokeWidth: 3, ink: "var(--v-danger)", fontSize: 23,
     }));
     gsap.set(diskon, { autoAlpha: 0, y: -38, rotation: -6, transformOrigin: "0px 0px" });
+    diskonWrap.appendChild(diskon);
 
-    rig.append(ground, building, neon, ...visitors, sales, diskon);
+    rig.append(ground, building, neon, ...visitors, sales, diskonWrap);
 
     // Living motion sequence
     [ground, cafeBody, awning, door, windowRect].forEach((node, idx) => {
@@ -401,6 +403,7 @@
     const cx = 610;
     const cy = 174;
     const r3 = el("circle", { cx, cy, r: 146, fill: "var(--v-surface)", stroke: "var(--v-border)", "stroke-width": 3, "stroke-dasharray": "10 8" });
+    gsap.set(r3, { autoAlpha: 0, scale: 0.9, transformOrigin: `${cx}px ${cy}px` });
     const r2 = el("circle", { cx, cy, r: 96, fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", "stroke-width": 3 });
     const r1 = el("circle", { cx, cy, r: 48, fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", "stroke-width": 4 });
     const t1Txt = el("text", { x: cx, y: cy - 4, "text-anchor": "middle", "font-size": 19, "font-weight": 800, fill: "var(--v-correct)" }, opts.core_label || "Inti");
@@ -408,8 +411,9 @@
 
     const hitPath = el("path", { d: `M160 154 Q360 118 ${cx - 52} 168`, fill: "none", stroke: "var(--v-correct)", "stroke-width": 5.5, "stroke-linecap": "round" });
     const hitTip = el("path", { d: `M${cx - 68} 154 L${cx - 48} 169 L${cx - 72} 178`, fill: "none", stroke: "var(--v-correct)", "stroke-width": 5.5, "stroke-linecap": "round", "stroke-linejoin": "round" });
-    const missPath = el("path", { d: "M160 246 Q410 326 880 292", fill: "none", stroke: "var(--v-danger)", "stroke-width": 4.5, "stroke-linecap": "round", "stroke-dasharray": "8 6" });
-    const missWrap = el("g", { transform: "translate(915, 286)", "data-part": "miss-badge" });
+    const missPath = el("path", { d: "M160 246 Q410 326 840 292", fill: "none", stroke: "var(--v-danger)", "stroke-width": 4.5, "stroke-linecap": "round", "stroke-dasharray": "8 6" });
+    gsap.set(missPath, { autoAlpha: 0 });
+    const missWrap = el("g", { transform: "translate(945, 286)", "data-part": "miss-badge" });
     const missBadge = pill(0, 0, 210, 42, opts.miss_label || "✕ Luar Lingkup", {
       pill: false, fill: "var(--v-danger-bg)", stroke: "var(--v-danger)", ink: "var(--v-danger)", fontSize: 20,
     });
@@ -417,20 +421,21 @@
     missWrap.appendChild(missBadge);
 
     rig.append(r3, r2, r1, t1Txt, t2Txt, hitPath, hitTip, missPath, missWrap);
-    mk.drawPath(tl, r3, t0 + 0.1, 0.55);
+    tl.to(r3, { autoAlpha: 1, scale: 1, duration: 0.5, ease: "power2.out" }, t0 + 0.1);
     mk.drawPath(tl, r2, t0 + 0.25, 0.5);
     mk.drawPath(tl, r1, t0 + 0.4, 0.45);
 
-    const hitAt = t0 + dur * 0.28;
+    const hitAt = t0 + dur * 0.22;
     tl.call(() => ctx.sfx("pop"), null, hitAt);
-    mk.drawPath(tl, hitPath, hitAt, 0.58);
-    mk.drawPath(tl, hitTip, hitAt + 0.42, 0.25);
-    mk.sparkBurst(tl, rig, cx - 42, 168, "var(--v-correct)", hitAt + 0.55, 7, 48);
+    mk.drawPath(tl, hitPath, hitAt, 0.55);
+    mk.drawPath(tl, hitTip, hitAt + 0.4, 0.25);
+    mk.sparkBurst(tl, rig, cx - 42, 168, "var(--v-correct)", hitAt + 0.52, 7, 48);
 
-    const missAt = hitAt + dur * 0.34;
+    const missAt = t0 + dur * 0.42;
     tl.call(() => ctx.sfx("cross"), null, missAt);
-    mk.drawPath(tl, missPath, missAt, 0.65);
-    mk.springSwing(tl, missBadge, missAt + 0.5, { scale: 0.75 });
+    tl.to(missPath, { autoAlpha: 1, duration: 0.45, ease: "power2.out" }, missAt);
+    mk.springSwing(tl, missBadge, missAt + 0.18, { scale: 0.75 });
+    mk.sparkBurst(tl, rig, 840, 292, "var(--v-danger)", missAt + 0.25, 6, 36);
     mk.ambientFloat(tl, r1, t0 + 0.9, t1 - 0.2, 2);
 
     return { svg };
@@ -760,39 +765,39 @@
     return { svg };
   }
 
-  // 13. number_line_hop (520x360)
+  // 13. number_line_hop (520x250)
   function buildNumberLineHop(opts, anim) {
     const { tl, t0, t1, ctx, mk } = anim;
-    const svg = makeSvg("0 0 520 360");
+    const svg = makeSvg("0 0 520 250");
     const rig = el("g", { "data-part": "camera-rig" });
     svg.appendChild(rig);
 
-    const line = el("line", { x1: 52, y1: 224, x2: 468, y2: 224, stroke: "var(--v-ink)", "stroke-width": 4, "stroke-linecap": "round" });
-    const ticks = [110, 260, 410].map((tx, idx) => {
+    const line = el("line", { x1: 42, y1: 168, x2: 478, y2: 168, stroke: "var(--v-ink)", "stroke-width": 4, "stroke-linecap": "round" });
+    const ticks = [104, 260, 416].map((tx, idx) => {
       const g = el("g", {});
-      g.appendChild(el("line", { x1: tx, y1: 212, x2: tx, y2: 236, stroke: "var(--v-ink)", "stroke-width": 3 }));
+      g.appendChild(el("line", { x1: tx, y1: 156, x2: tx, y2: 180, stroke: "var(--v-ink)", "stroke-width": 3 }));
       const lbl = (opts.ticks || ["x₁", "xp = -b/2a", "x₂"])[idx];
-      g.appendChild(el("text", { x: tx, y: 266, "text-anchor": "middle", "font-size": 20, "font-weight": 800, fill: idx === 1 ? "var(--v-correct)" : "var(--v-accent)" }, lbl));
+      g.appendChild(el("text", { x: tx, y: 212, "text-anchor": "middle", "font-size": 21, "font-weight": 800, fill: idx === 1 ? "var(--v-correct)" : "var(--v-accent)" }, lbl));
       return g;
     });
-    const hop1 = el("path", { d: "M110 210 Q185 112 260 210", fill: "none", stroke: "var(--v-accent)", "stroke-width": 4, "stroke-linecap": "round" });
-    const hop2 = el("path", { d: "M260 210 Q335 112 410 210", fill: "none", stroke: "var(--v-correct)", "stroke-width": 4, "stroke-linecap": "round" });
-    const dotMid = el("circle", { cx: 260, cy: 224, r: 10, fill: "var(--v-correct)", stroke: "var(--v-surface)", "stroke-width": 2.5 });
-    gsap.set(dotMid, { autoAlpha: 0, scale: 0.4, transformOrigin: "260px 224px" });
+    const hop1 = el("path", { d: "M104 154 Q182 74 260 154", fill: "none", stroke: "var(--v-accent)", "stroke-width": 4, "stroke-linecap": "round" });
+    const hop2 = el("path", { d: "M260 154 Q338 74 416 154", fill: "none", stroke: "var(--v-correct)", "stroke-width": 4, "stroke-linecap": "round" });
+    const dotMid = el("circle", { cx: 260, cy: 168, r: 10, fill: "var(--v-correct)", stroke: "var(--v-surface)", "stroke-width": 2.5 });
+    gsap.set(dotMid, { autoAlpha: 0, scale: 0.4, transformOrigin: "260px 168px" });
 
-    const sumPill = pill(260, 88, 280, 42, opts.label || "xp tepat di tengah x₁ & x₂", {
+    const sumPill = pill(260, 44, 310, 42, opts.label || "xp tepat di tengah x₁ & x₂", {
       fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", ink: "var(--v-correct)", fontSize: 19,
     });
     gsap.set(sumPill, { autoAlpha: 0, y: 10 });
 
     rig.append(line, ...ticks, hop1, hop2, dotMid, sumPill);
     mk.drawPath(tl, line, t0 + 0.15, 0.55);
-    mk.drawPath(tl, hop1, t0 + 0.6, 0.65);
-    tl.call(() => ctx.sfx("pop"), null, t0 + 1.15);
-    tl.to(dotMid, { autoAlpha: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, t0 + 1.15);
-    mk.drawPath(tl, hop2, t0 + 1.4, 0.65);
-    tl.to(sumPill, { autoAlpha: 1, y: 0, duration: 0.45 }, t0 + 1.75);
-    mk.pulseHalo(tl, dotMid, t0 + 2.1, 2);
+    mk.drawPath(tl, hop1, t0 + 0.55, 0.6);
+    tl.call(() => ctx.sfx("pop"), null, t0 + 1.05);
+    tl.to(dotMid, { autoAlpha: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, t0 + 1.05);
+    mk.drawPath(tl, hop2, t0 + 1.25, 0.6);
+    tl.to(sumPill, { autoAlpha: 1, y: 0, duration: 0.45 }, t0 + 1.5);
+    mk.pulseHalo(tl, dotMid, t0 + 1.9, 2);
 
     return { svg };
   }
@@ -819,16 +824,16 @@
     return { svg };
   }
 
-  // 15. data_table_scanner (520x360)
+  // 15. data_table_scanner (520x250)
   function buildDataTableScanner(opts, anim) {
     const { tl, t0, t1, ctx, mk } = anim;
     const dur = Math.max(2.5, t1 - t0);
-    const svg = makeSvg("0 0 520 360");
+    const svg = makeSvg("0 0 520 250");
     const rig = el("g", { "data-part": "camera-rig" });
     svg.appendChild(rig);
 
-    const frame = el("rect", { x: 44, y: 48, width: 432, height: 256, rx: 18, fill: "var(--v-surface)", stroke: "var(--v-border)", "stroke-width": 3 });
-    const scanBar = el("rect", { x: 56, y: 112, width: 408, height: 48, rx: 10, fill: "var(--v-mark-bg)", "fill-opacity": "0.65", stroke: "var(--v-accent)", "stroke-width": 2.5 });
+    const frame = el("rect", { x: 24, y: 18, width: 472, height: 214, rx: 18, fill: "var(--v-surface)", stroke: "var(--v-border)", "stroke-width": 3 });
+    const scanBar = el("rect", { x: 38, y: 38, width: 444, height: 48, rx: 10, fill: "var(--v-mark-bg)", "fill-opacity": "0.65", stroke: "var(--v-accent)", "stroke-width": 2.5 });
     gsap.set(scanBar, { autoAlpha: 0, y: 0 });
 
     const rows = opts.rows || [
@@ -838,15 +843,15 @@
     ];
     rig.append(frame, scanBar);
     rows.slice(0, 3).forEach((txt, i) => {
-      rig.appendChild(el("text", { x: 76, y: 144 + i * 56, "font-size": 20, "font-weight": 800, fill: "var(--v-ink)" }, txt));
+      rig.appendChild(el("text", { x: 56, y: 70 + i * 58, "font-size": 21, "font-weight": 800, fill: "var(--v-ink)" }, txt));
     });
 
     mk.drawPath(tl, frame, t0 + 0.15, 0.55);
     tl.to(scanBar, { autoAlpha: 1, duration: 0.25 }, t0 + 0.6);
-    tl.to(scanBar, { y: 56, duration: 0.65, ease: "power2.inOut" }, t0 + 1.0)
-      .to(scanBar, { y: 112, duration: 0.65, ease: "power2.inOut" }, t0 + Math.min(2.0, dur * 0.45));
-    tl.call(() => ctx.sfx("correct"), null, t0 + Math.min(2.7, dur * 0.55));
-    mk.sparkBurst(tl, rig, 420, 248, "var(--v-correct)", t0 + Math.min(2.7, dur * 0.55), 6, 36);
+    tl.to(scanBar, { y: 58, duration: 0.65, ease: "power2.inOut" }, t0 + 0.9)
+      .to(scanBar, { y: 116, duration: 0.65, ease: "power2.inOut" }, t0 + Math.min(1.9, dur * 0.45));
+    tl.call(() => ctx.sfx("correct"), null, t0 + Math.min(2.6, dur * 0.55));
+    mk.sparkBurst(tl, rig, 430, 178, "var(--v-correct)", t0 + Math.min(2.6, dur * 0.55), 6, 36);
 
     return { svg };
   }
@@ -950,48 +955,51 @@
     return { svg };
   }
 
-  // 18. magnifying_scan (520x360)
+  // 18. magnifying_scan (520x320)
   function buildMagnifyingScan(opts, anim) {
     const { tl, t0, t1, ctx, mk } = anim;
     const dur = Math.max(2.5, t1 - t0);
-    const svg = makeSvg("0 0 520 360");
+    const svg = makeSvg("0 0 520 320");
     const rig = el("g", { "data-part": "camera-rig" });
     svg.appendChild(rig);
 
-    const card = el("rect", { x: 34, y: 84, width: 452, height: 196, rx: 20, fill: "var(--v-surface)", stroke: "var(--v-border)", "stroke-width": 3 });
-    const wA = pill(150, 154, 180, 44, opts.left_word || "Gunung Semeru", { pill: false, fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", ink: "var(--v-correct)", fontSize: 19 });
-    const wB = pill(370, 154, 170, 44, opts.right_word || "jeruk bali", { pill: false, fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", ink: "var(--v-accent)", fontSize: 19 });
-    const subTag = pill(260, 232, 310, 38, opts.sub_label || "Cek Nama Diri vs Nama Jenis", { fill: "var(--v-surface-alt)", stroke: "var(--v-border)", ink: "var(--v-ink)", fontSize: 17 });
+    const card = el("rect", { x: 24, y: 44, width: 472, height: 222, rx: 22, fill: "var(--v-surface)", stroke: "var(--v-border)", "stroke-width": 3 });
+    const wA = pill(146, 122, 196, 48, opts.left_word || "Gunung Semeru", { pill: false, fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", ink: "var(--v-correct)", fontSize: 19 });
+    const wB = pill(374, 122, 184, 48, opts.right_word || "jeruk bali", { pill: false, fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", ink: "var(--v-accent)", fontSize: 19 });
+    const subTag = pill(260, 212, 336, 40, opts.sub_label || "Cek Nama Diri vs Nama Jenis", { fill: "var(--v-surface-alt)", stroke: "var(--v-border)", ink: "var(--v-ink)", fontSize: 18 });
 
-    const lens = el("g", { transform: "translate(140, 148)", "data-part": "magnifier" });
-    lens.appendChild(el("circle", { cx: 0, cy: 0, r: 44, fill: "var(--v-mark-bg)", "fill-opacity": "0.35", stroke: "var(--v-accent)", "stroke-width": 5 }));
-    lens.appendChild(el("line", { x1: 31, y1: 31, x2: 64, y2: 64, stroke: "var(--v-accent)", "stroke-width": 7, "stroke-linecap": "round" }));
+    const lens = el("g", { "data-part": "magnifier" });
+    const lensInner = el("g", {});
+    lensInner.appendChild(el("circle", { cx: 0, cy: 0, r: 42, fill: "var(--v-mark-bg)", "fill-opacity": "0.35", stroke: "var(--v-accent)", "stroke-width": 5 }));
+    lensInner.appendChild(el("line", { x1: 30, y1: 30, x2: 58, y2: 58, stroke: "var(--v-accent)", "stroke-width": 7, "stroke-linecap": "round" }));
+    lens.appendChild(lensInner);
+    gsap.set(lens, { x: 146, y: 122 });
 
     rig.append(card, wA, wB, subTag, lens);
     mk.drawPath(tl, card, t0 + 0.1, 0.55);
     tl.call(() => ctx.sfx("pop"), null, t0 + 0.6);
-    tl.to(lens, { x: 360, duration: Math.min(2.2, dur * 0.42), ease: "power2.inOut" }, t0 + 0.7)
-      .to(lens, { x: 255, duration: Math.min(1.6, dur * 0.25), ease: "power2.inOut" }, t0 + Math.min(3.4, dur * 0.65));
-    mk.ambientFloat(tl, lens, t0 + 0.4, t1 - 0.3, 3);
+    tl.to(lens, { x: 374, y: 122, duration: Math.min(2.0, dur * 0.4), ease: "power2.inOut" }, t0 + 0.65)
+      .to(lens, { x: 260, y: 122, duration: Math.min(1.4, dur * 0.25), ease: "power2.inOut" }, t0 + Math.min(3.0, dur * 0.62));
+    mk.ambientFloat(tl, lensInner, t0 + 0.4, t1 - 0.3, 3);
 
     return { svg };
   }
 
-  // 19. split_mirror_fix (520x360)
+  // 19. split_mirror_fix (520x250)
   function buildSplitMirrorFix(opts, anim) {
     const { tl, t0, ctx, mk } = anim;
-    const svg = makeSvg("0 0 520 360");
+    const svg = makeSvg("0 0 520 250");
     const rig = el("g", { "data-part": "camera-rig" });
     svg.appendChild(rig);
 
-    const cardL = pill(116, 176, 186, 128, opts.left_short || "B → A (Salah)", {
-      pill: false, fill: "var(--v-danger-bg)", stroke: "var(--v-danger)", ink: "var(--v-danger)", fontSize: 22,
+    const cardL = pill(118, 125, 198, 134, opts.left_short || "B → A (Salah)", {
+      pill: false, fill: "var(--v-danger-bg)", stroke: "var(--v-danger)", ink: "var(--v-danger)", fontSize: 23,
     });
-    const cardR = pill(404, 176, 186, 128, opts.right_short || "A → B (Benar)", {
-      pill: false, fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", ink: "var(--v-correct)", fontSize: 22,
+    const cardR = pill(402, 125, 198, 134, opts.right_short || "A → B (Benar)", {
+      pill: false, fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", ink: "var(--v-correct)", fontSize: 23,
     });
-    const midArr = el("path", { d: "M220 176 L296 176 M282 164 L298 176 L282 188", fill: "none", stroke: "var(--v-accent)", "stroke-width": 4.5, "stroke-linecap": "round", "stroke-linejoin": "round" });
-    const strikeL = el("line", { x1: 36, y1: 176, x2: 196, y2: 176, stroke: "var(--v-danger)", "stroke-width": 5, "stroke-linecap": "round" });
+    const midArr = el("path", { d: "M228 125 L296 125 M282 113 L298 125 L282 137", fill: "none", stroke: "var(--v-accent)", "stroke-width": 4.5, "stroke-linecap": "round", "stroke-linejoin": "round" });
+    const strikeL = el("line", { x1: 34, y1: 125, x2: 202, y2: 125, stroke: "var(--v-danger)", "stroke-width": 5, "stroke-linecap": "round" });
 
     gsap.set([cardL, cardR], { autoAlpha: 0, y: 12 });
     rig.append(cardL, cardR, midArr, strikeL);
@@ -1032,27 +1040,27 @@
     return { svg };
   }
 
-  // 21. trap_stamp_card (520x360)
+  // 21. trap_stamp_card (520x240)
   function buildTrapStampCard(opts, anim) {
     const { tl, t0, ctx, mk } = anim;
-    const svg = makeSvg("0 0 520 360");
+    const svg = makeSvg("0 0 520 240");
     const rig = el("g", { "data-part": "camera-rig" });
     svg.appendChild(rig);
 
-    const card = pill(260, 118, 330, 74, opts.word_short || "KLAIM EKSTREM", {
-      pill: false, fill: "var(--v-mark-bg)", stroke: "var(--v-accent)", ink: "var(--v-mark-ink)", fontSize: 25,
+    const card = pill(260, 68, 370, 72, opts.word_short || "KLAIM EKSTREM", {
+      pill: false, fill: "var(--v-mark-bg)", stroke: "var(--v-accent)", ink: "var(--v-mark-ink)", fontSize: 26,
     });
-    const stamp = el("g", { transform: "translate(260, 238) rotate(-7)", "data-part": "stamp" });
-    stamp.appendChild(pill(0, 0, 250, 66, opts.stamp || "✕ JEBAKAN", {
+    const stamp = el("g", { "data-part": "stamp" });
+    stamp.appendChild(pill(0, 0, 276, 66, opts.stamp || "✕ JEBAKAN", {
       pill: false, fill: "var(--v-danger-bg)", stroke: "var(--v-danger)", strokeWidth: 4, ink: "var(--v-danger)", fontSize: 28,
     }));
-    gsap.set(stamp, { autoAlpha: 0, scale: 1.45, transformOrigin: "0px 0px" });
+    gsap.set(stamp, { x: 260, y: 168, rotation: -6, autoAlpha: 0, scale: 1.45, transformOrigin: "0px 0px" });
 
     rig.append(card, stamp);
-    tl.call(() => ctx.sfx("cross"), null, t0 + 0.7);
-    tl.to(stamp, { autoAlpha: 1, scale: 1, duration: 0.32, ease: "power3.in" }, t0 + 0.7);
-    mk.shakeCamera(tl, rig, t0 + 1.0, 3.5, 0.16);
-    mk.sparkBurst(tl, rig, 260, 238, "var(--v-danger)", t0 + 1.0, 7, 50);
+    tl.call(() => ctx.sfx("cross"), null, t0 + 0.65);
+    tl.to(stamp, { autoAlpha: 1, scale: 1, duration: 0.32, ease: "power3.in" }, t0 + 0.65);
+    mk.shakeCamera(tl, rig, t0 + 0.95, 3.5, 0.16);
+    mk.sparkBurst(tl, rig, 260, 168, "var(--v-danger)", t0 + 0.95, 7, 50);
 
     return { svg };
   }
@@ -1095,32 +1103,32 @@
     return { svg };
   }
 
-  // 23. highlighter_sweep_doc (520x360)
+  // 23. highlighter_sweep_doc (520x250)
   function buildHighlighterSweepDoc(opts, anim) {
     const { tl, t0, t1, ctx, mk } = anim;
-    const svg = makeSvg("0 0 520 360");
+    const svg = makeSvg("0 0 520 250");
     const rig = el("g", { "data-part": "camera-rig" });
     svg.appendChild(rig);
 
-    const doc = el("rect", { x: 42, y: 50, width: 256, height: 248, rx: 18, fill: "var(--v-surface)", stroke: "var(--v-border)", "stroke-width": 3 });
-    const hl = el("rect", { x: 64, y: 146, width: 210, height: 30, rx: 6, fill: "var(--v-mark-bg)" });
-    gsap.set(hl, { scaleX: 0, transformOrigin: "64px 161px" });
-    const conn = el("path", { d: "M276 161 Q330 161 360 161", fill: "none", stroke: "var(--v-accent)", "stroke-width": 4, "stroke-linecap": "round" });
-    const outPill = pill(422, 161, 132, 64, opts.output || "Inti Teks", {
-      pill: false, fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", ink: "var(--v-correct)", fontSize: 19,
+    const doc = el("rect", { x: 24, y: 20, width: 278, height: 210, rx: 18, fill: "var(--v-surface)", stroke: "var(--v-border)", "stroke-width": 3 });
+    const hl = el("rect", { x: 48, y: 108, width: 228, height: 32, rx: 6, fill: "var(--v-mark-bg)" });
+    gsap.set(hl, { scaleX: 0, transformOrigin: "48px 124px" });
+    const conn = el("path", { d: "M294 124 Q330 124 356 124", fill: "none", stroke: "var(--v-accent)", "stroke-width": 4, "stroke-linecap": "round" });
+    const outPill = pill(428, 124, 144, 68, opts.output || "Inti Teks", {
+      pill: false, fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", ink: "var(--v-correct)", fontSize: 20,
     });
-    gsap.set(outPill, { autoAlpha: 0, scale: 0.85, transformOrigin: "422px 161px" });
+    gsap.set(outPill, { autoAlpha: 0, scale: 0.85, transformOrigin: "428px 124px" });
 
     rig.append(doc, hl, conn, outPill);
-    [102, 161, 214, 254].forEach((ly) => {
-      rig.appendChild(el("line", { x1: 68, y1: ly, x2: 266, y2: ly, stroke: ly === 161 ? "var(--v-ink)" : "var(--v-muted)", "stroke-width": 6, "stroke-linecap": "round" }));
+    [68, 124, 168, 202].forEach((ly) => {
+      rig.appendChild(el("line", { x1: 52, y1: ly, x2: 272, y2: ly, stroke: ly === 124 ? "var(--v-ink)" : "var(--v-muted)", "stroke-width": 6, "stroke-linecap": "round" }));
     });
 
     mk.drawPath(tl, doc, t0 + 0.1, 0.55);
-    tl.to(hl, { scaleX: 1, duration: 0.75, ease: "power2.out" }, t0 + 0.65);
-    mk.marchingDash(tl, conn, t0 + 1.2, t1 - 0.2, "7 5", 28);
-    tl.call(() => ctx.sfx("pop"), null, t0 + 1.35);
-    tl.to(outPill, { autoAlpha: 1, scale: 1, duration: 0.45, ease: "back.out(1.5)" }, t0 + 1.35);
+    tl.to(hl, { scaleX: 1, duration: 0.75, ease: "power2.out" }, t0 + 0.6);
+    mk.marchingDash(tl, conn, t0 + 1.15, t1 - 0.2, "7 5", 28);
+    tl.call(() => ctx.sfx("pop"), null, t0 + 1.3);
+    tl.to(outPill, { autoAlpha: 1, scale: 1, duration: 0.45, ease: "back.out(1.5)" }, t0 + 1.3);
 
     return { svg };
   }
@@ -1181,18 +1189,20 @@
 
     const outer = el("circle", { cx: 260, cy: 170, r: 120, fill: "var(--v-surface)", stroke: "var(--v-accent)", "stroke-width": 4 });
     const inner = el("circle", { cx: 260, cy: 170, r: 90, fill: "var(--v-accent-soft)", stroke: "var(--v-border)", "stroke-width": 2, "stroke-dasharray": "6 6" });
-    const needle = el("g", { transform: "translate(260, 170)", "data-part": "needle" });
+    const needleWrap = el("g", { transform: "translate(260, 170)" });
+    const needle = el("g", { "data-part": "needle" });
     needle.appendChild(el("polygon", { points: "0,-76 14,0 0,14 -14,0", fill: "var(--v-correct)" }));
     needle.appendChild(el("polygon", { points: "0,76 14,0 0,-14 -14,0", fill: "var(--v-muted)", opacity: "0.4" }));
     needle.appendChild(el("circle", { cx: 0, cy: 0, r: 9, fill: "var(--v-surface)", stroke: "var(--v-ink)", "stroke-width": 3 }));
     gsap.set(needle, { rotation: -125, transformOrigin: "0px 0px" });
+    needleWrap.appendChild(needle);
 
     const badge = pill(260, 322, 260, 38, opts.label || "Kunci Jangkar Visual", {
       fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", ink: "var(--v-correct)", fontSize: 18,
     });
     gsap.set(badge, { autoAlpha: 0, y: 10 });
 
-    rig.append(outer, inner, needle, badge);
+    rig.append(outer, inner, needleWrap, badge);
     mk.drawPath(tl, outer, t0 + 0.15, 0.65);
     tl.call(() => ctx.sfx("pop"), null, t0 + 0.7);
     tl.to(needle, { rotation: 25, duration: 1.0, ease: "elastic.out(1, 0.45)" }, t0 + 0.7);
@@ -1202,19 +1212,19 @@
     return { svg };
   }
 
-  // 26. chain_cause_effect (520x360)
+  // 26. chain_cause_effect (520x240)
   function buildChainCauseEffect(opts, anim) {
     const { tl, t0, ctx, mk } = anim;
-    const svg = makeSvg("0 0 520 360");
+    const svg = makeSvg("0 0 520 240");
     const rig = el("g", { "data-part": "camera-rig" });
     svg.appendChild(rig);
 
-    const l1 = el("rect", { x: 56, y: 140, width: 136, height: 68, rx: 34, fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", "stroke-width": 5 });
-    const l2 = el("rect", { x: 192, y: 140, width: 136, height: 68, rx: 34, fill: "var(--v-surface)", stroke: "var(--v-danger)", "stroke-width": 5 });
-    const l3 = el("rect", { x: 328, y: 140, width: 136, height: 68, rx: 34, fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", "stroke-width": 5 });
-    const crack = el("path", { d: "M260 112 L248 164 L274 176 L256 236", fill: "none", stroke: "var(--v-danger)", "stroke-width": 5, "stroke-linecap": "round" });
-    const lbl = pill(260, 282, 280, 42, opts.label || "Korelasi ≠ Kausalitas", {
-      fill: "var(--v-danger-bg)", stroke: "var(--v-danger)", ink: "var(--v-danger)", fontSize: 19,
+    const l1 = el("rect", { x: 40, y: 56, width: 146, height: 72, rx: 36, fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", "stroke-width": 5 });
+    const l2 = el("rect", { x: 187, y: 56, width: 146, height: 72, rx: 36, fill: "var(--v-surface)", stroke: "var(--v-danger)", "stroke-width": 5 });
+    const l3 = el("rect", { x: 334, y: 56, width: 146, height: 72, rx: 36, fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", "stroke-width": 5 });
+    const crack = el("path", { d: "M260 30 L248 82 L274 94 L256 150", fill: "none", stroke: "var(--v-danger)", "stroke-width": 5, "stroke-linecap": "round" });
+    const lbl = pill(260, 198, 290, 44, opts.label || "Korelasi ≠ Kausalitas", {
+      fill: "var(--v-danger-bg)", stroke: "var(--v-danger)", ink: "var(--v-danger)", fontSize: 20,
     });
     gsap.set(lbl, { autoAlpha: 0, y: 10 });
 
@@ -1224,9 +1234,9 @@
     mk.drawPath(tl, l3, t0 + 0.5, 0.45);
     tl.call(() => ctx.sfx("cross"), null, t0 + 0.9);
     mk.drawPath(tl, crack, t0 + 0.9, 0.35);
-    tl.to(l1, { x: -14, rotation: -6, duration: 0.4, transformOrigin: "124px 174px" }, t0 + 1.05);
-    tl.to(l3, { x: 14, rotation: 6, duration: 0.4, transformOrigin: "396px 174px" }, t0 + 1.05);
-    mk.sparkBurst(tl, rig, 260, 174, "var(--v-danger)", t0 + 1.05, 6, 46);
+    tl.to(l1, { x: -14, rotation: -6, duration: 0.4, transformOrigin: "113px 92px" }, t0 + 1.05);
+    tl.to(l3, { x: 14, rotation: 6, duration: 0.4, transformOrigin: "407px 92px" }, t0 + 1.05);
+    mk.sparkBurst(tl, rig, 260, 92, "var(--v-danger)", t0 + 1.05, 6, 46);
     tl.to(lbl, { autoAlpha: 1, y: 0, duration: 0.4 }, t0 + 1.25);
 
     return { svg };
@@ -1307,13 +1317,16 @@
       const sheet = el("rect", { x: 48, y: 92, width: 308, height: 226, rx: 18, fill: "var(--v-surface-alt)", stroke: "var(--v-border)", "stroke-width": 2.5 });
       const p1 = pill(202, 146, 210, 42, "jeruk bali", { pill: false, fill: "var(--v-surface)", stroke: "var(--v-accent)", ink: "var(--v-ink)", fontSize: 21 });
       const p2 = pill(202, 212, 236, 42, "*Laskar Pelangi*", { pill: false, fill: "var(--v-surface)", stroke: "var(--v-correct)", ink: "var(--v-correct)", fontSize: 20 });
-      const lens = el("g", { transform: "translate(140, 170)" });
-      lens.appendChild(el("circle", { cx: 0, cy: 0, r: 38, fill: "var(--v-mark-bg)", "fill-opacity": "0.35", stroke: "var(--v-accent)", "stroke-width": 4.5 }));
-      lens.appendChild(el("line", { x1: 27, y1: 27, x2: 52, y2: 52, stroke: "var(--v-accent)", "stroke-width": 6, "stroke-linecap": "round" }));
+      const lens = el("g", {});
+      const lensInner = el("g", {});
+      lensInner.appendChild(el("circle", { cx: 0, cy: 0, r: 38, fill: "var(--v-mark-bg)", "fill-opacity": "0.35", stroke: "var(--v-accent)", "stroke-width": 4.5 }));
+      lensInner.appendChild(el("line", { x1: 27, y1: 27, x2: 52, y2: 52, stroke: "var(--v-accent)", "stroke-width": 6, "stroke-linecap": "round" }));
+      lens.appendChild(lensInner);
+      gsap.set(lens, { x: 140, y: 170 });
       svg.append(sheet, p1, p2, lens);
       mk.drawPath(tl, sheet, t0 + 0.2, 0.55);
       tl.to(lens, { x: 256, y: 214, duration: 1.4, ease: "power2.inOut" }, t0 + 0.8);
-      mk.ambientFloat(tl, lens, t0 + 2.2, t1 - 0.3, 3);
+      mk.ambientFloat(tl, lensInner, t0 + 2.2, t1 - 0.3, 3);
     } else {
       // reading_scanner
       const doc = el("rect", { x: 44, y: 90, width: 316, height: 248, rx: 18, fill: "var(--v-surface-alt)", stroke: "var(--v-border)", "stroke-width": 2.5 });

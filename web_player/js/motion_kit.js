@@ -18,16 +18,43 @@
     return node;
   }
 
-  function prepDraw(el, length = null) {
+  function computeSvgLength(el) {
     if (!el) return 0;
-    let len = length;
-    if (!len) {
-      try {
-        len = typeof el.getTotalLength === "function" ? Math.ceil(el.getTotalLength()) : 300;
-      } catch {
-        len = 300;
+    const tag = (el.tagName || "").toLowerCase();
+    if (tag === "circle") {
+      const r = parseFloat(el.getAttribute("r") || "0");
+      if (r > 0) return Math.ceil(2 * Math.PI * r) + 4;
+    } else if (tag === "rect") {
+      const w = parseFloat(el.getAttribute("width") || "0");
+      const h = parseFloat(el.getAttribute("height") || "0");
+      if (w > 0 || h > 0) return Math.ceil(2 * (w + h)) + 4;
+    } else if (tag === "line") {
+      const x1 = parseFloat(el.getAttribute("x1") || "0");
+      const y1 = parseFloat(el.getAttribute("y1") || "0");
+      const x2 = parseFloat(el.getAttribute("x2") || "0");
+      const y2 = parseFloat(el.getAttribute("y2") || "0");
+      return Math.ceil(Math.hypot(x2 - x1, y2 - y1)) + 4;
+    } else if (tag === "ellipse") {
+      const rx = parseFloat(el.getAttribute("rx") || "0");
+      const ry = parseFloat(el.getAttribute("ry") || "0");
+      if (rx > 0 || ry > 0) {
+        return Math.ceil(Math.PI * (3 * (rx + ry) - Math.sqrt((3 * rx + ry) * (rx + 3 * ry)))) + 4;
       }
     }
+    try {
+      if (typeof el.getTotalLength === "function") {
+        const len = el.getTotalLength();
+        if (Number.isFinite(len) && len > 1) return Math.ceil(len) + 4;
+      }
+    } catch {
+      // Fallback below for detached elements
+    }
+    return 900;
+  }
+
+  function prepDraw(el, length = null) {
+    if (!el) return 0;
+    const len = length || computeSvgLength(el);
     gsap.set(el, { strokeDasharray: len, strokeDashoffset: len });
     return len;
   }
@@ -36,6 +63,9 @@
     if (!el) return;
     prepDraw(el, length);
     tl.to(el, { strokeDashoffset: 0, duration, ease }, atTime);
+    if (el.getAttribute && el.getAttribute("data-keep-dash") !== "1") {
+      tl.set(el, { strokeDasharray: "none" }, atTime + duration);
+    }
   }
 
   function marchingDash(tl, el, start, end, dash = "10 8", speedPx = 34) {

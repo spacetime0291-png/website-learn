@@ -969,7 +969,7 @@
 /* Custom Subtitle Layer */
 .skolace-player .sp-subtitle-layer {
   position: absolute;
-  bottom: 12px;
+  bottom: 34px;
   left: 4%;
   right: 4%;
   pointer-events: none;
@@ -983,12 +983,12 @@
 
 .skolace-player:fullscreen .sp-subtitle-layer,
 .skolace-player.is-pseudo-fullscreen .sp-subtitle-layer {
-  bottom: calc(var(--sp-controls-h, 76px) + 8px);
+  bottom: calc(var(--sp-controls-h, 76px) + 12px);
 }
 
 .skolace-player:fullscreen.is-controls-hidden .sp-subtitle-layer,
 .skolace-player.is-pseudo-fullscreen.is-controls-hidden .sp-subtitle-layer {
-  bottom: 14px;
+  bottom: 32px;
 }
 
 .skolace-player .sp-subtitle-layer.is-visible {
@@ -1943,10 +1943,17 @@
   }
   .skolace-player:fullscreen.is-controls-hidden .sp-subtitle-layer,
   .skolace-player.is-pseudo-fullscreen.is-controls-hidden .sp-subtitle-layer {
-    bottom: 8px;
+    bottom: 20px;
+  }
+  .skolace-player:fullscreen .sp-subtitle-pill,
+  .skolace-player.is-pseudo-fullscreen .sp-subtitle-pill {
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-size: calc(12px * var(--sub-font-scale, 1));
+    line-height: 1.25;
   }
   .skolace-player:not(:fullscreen):not(.is-pseudo-fullscreen) .sp-subtitle-layer {
-    bottom: 4px;
+    bottom: 12px;
     left: 2%;
     right: 2%;
   }

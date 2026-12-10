@@ -13,48 +13,30 @@
   },
   "scenes": [
     {
-      "id": "scene-a1-story",
+      "id": "scene-a1-scan",
       "template": "story_flow",
       "start": 0.0,
-      "end": 32.59,
+      "end": 13.655,
       "module": "A",
       "data": {
-        "badge": "PBM • PETA KAIDAH",
+        "badge": "PBM • BEDAH VISUAL",
         "title": "Kapital vs Miring (EYD V): Cek Visualnya!",
-        "nodes": [
-          {
-            "icon": "Aa",
-            "label": "Nama Diri vs Jenis",
-            "sub": "Semeru vs jeruk bali",
-            "tone": "accent"
-          },
-          {
-            "icon": "P",
-            "label": "Jabatan & Sapaan",
-            "sub": "Diikuti nama = Kapital",
-            "tone": "accent"
-          },
-          {
-            "icon": "I",
-            "label": "Huruf Miring",
-            "sub": "Judul & istilah asing",
-            "tone": "correct"
-          }
-        ],
+        "layout": "split_left",
+        "svg_prop": "magnifying_scan",
+        "prop_opts": {
+          "left_word": "Gunung Semeru",
+          "right_word": "jeruk bali",
+          "sub_label": "Nama Diri vs Nama Jenis"
+        },
         "cards": [
           {
-            "tag": "POIN 1",
-            "text": "Geografi: Gunung Semeru (nama diri = kapital) vs jeruk bali (nama jenis…",
+            "tag": "KENAPA VISUAL?",
+            "text": "Beda huruf kapital & miring tak terdengar telinga—harus dilihat!",
             "tone": "accent"
           },
           {
-            "tag": "POIN 2",
-            "text": "Jabatan & Sapaan: Presiden Prabowo (diikuti nama = kapital) vs…",
-            "tone": "accent"
-          },
-          {
-            "tag": "POIN 3",
-            "text": "Bangsa, Suku, Bahasa, Sejarah: suku Jawa, bahasa Indonesia, Perang…",
+            "tag": "FOKUS UTAMA",
+            "text": "Bedakan nama diri lokasi vs nama jenis makanan/benda.",
             "tone": "correct"
           }
         ]
@@ -63,20 +45,94 @@
     {
       "id": "scene-a2-compare",
       "template": "sentence_compare",
-      "start": 32.59,
-      "end": 69.245,
+      "start": 13.655,
+      "end": 32.56,
       "module": "A",
       "data": {
-        "badge": "EYD V • KAPITAL & MIRING",
-        "title": "Bandingkan Penulisan Nama Jenis & Judul Buku",
-        "rule_tag": "EYD V",
+        "badge": "EYD V • GEOGRAFI & BUKU",
+        "title": "Nama Diri Kapital vs Nama Jenis Huruf Kecil",
+        "svg_prop": "red_pen_proofread",
+        "prop_opts": {
+          "strip": true,
+          "wrong_word": "jeruk Bali",
+          "right_word": "✓ jeruk bali"
+        },
         "wrong_label": "SALAH ❌",
         "wrong_sentence": "Ibu membeli jeruk Bali dan membaca \"Laskar Pelangi\".",
         "wrong_reason": "Nama jenis tidak dikapitalkan & judul buku wajib huruf miring.",
         "right_label": "BENAR ✅",
         "right_sentence": "Ibu membeli jeruk bali dan membaca *Laskar Pelangi*.",
-        "right_reason": "jeruk bali = nama jenis (kecil) + *Laskar Pelangi* = judul buku…",
-        "rule_note": "Nama diri geografi (Gunung Semeru) kapital; istilah asing belum…"
+        "right_reason": "jeruk bali (kecil) + *Laskar Pelangi* (huruf miring).",
+        "rule_note": "Gunung Semeru kapital (nama diri); jeruk bali kecil (nama jenis)."
+      }
+    },
+    {
+      "id": "scene-a3-blocks",
+      "template": "story_flow",
+      "start": 32.56,
+      "end": 55.75,
+      "module": "A",
+      "data": {
+        "badge": "JABATAN, SUKU & SEJARAH",
+        "title": "Aturan Jabatan, Sapaan & Peristiwa Sejarah",
+        "layout": "split_right",
+        "svg_prop": "word_magnet_blocks",
+        "prop_opts": {
+          "block_a": "Presiden",
+          "block_b": "Prabowo",
+          "block_c": "seorang",
+          "block_d": "presiden",
+          "rule_badge": "+ Nama = P Kapital"
+        },
+        "cards": [
+          {
+            "tag": "JABATAN",
+            "text": "Presiden Prabowo (diikuti nama = kapital) vs presiden (kecil).",
+            "tone": "accent"
+          },
+          {
+            "tag": "SUKU & BAHASA",
+            "text": "Kata 'suku' & 'bahasa' kecil; Jawa & Indonesia huruf kapital.",
+            "tone": "correct"
+          },
+          {
+            "tag": "SEJARAH",
+            "text": "Nama peristiwa sejarah ditulis kapital: Perang Diponegoro.",
+            "tone": "correct"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-a4-gates",
+      "template": "story_flow",
+      "start": 55.75,
+      "end": 69.245,
+      "module": "A",
+      "data": {
+        "badge": "ATURAN HURUF MIRING",
+        "title": "3 Wajib Huruf Miring Sesuai EYD V",
+        "layout": "top_bottom",
+        "svg_prop": "punctuation_gates",
+        "prop_opts": {
+          "items": [
+            "Judul Buku",
+            "Media Cetak",
+            "Istilah Asing"
+          ]
+        },
+        "cards": [
+          {
+            "tag": "KARYA",
+            "text": "Judul buku, majalah, surat kabar & dokumen resmi.",
+            "tone": "accent"
+          },
+          {
+            "tag": "ISTILAH ASING",
+            "text": "Ungkapan asing/daerah yang belum diserap ke KBBI.",
+            "tone": "correct"
+          }
+        ]
       }
     },
     {
@@ -94,35 +150,37 @@
       "id": "scene-b1-traps",
       "template": "trap_radar",
       "start": 71.095,
-      "end": 107.235,
+      "end": 113.8,
       "module": "B",
       "data": {
         "badge": "MODUL 02 • RADAR JEBAKAN",
         "title": "3 Jebakan Klasik yang Wajib Diwaspadai",
+        "svg_props": [
+          "trap_stamp_card",
+          "red_pen_proofread",
+          "split_mirror_fix"
+        ],
         "traps": [
           {
             "num": "JEBAKAN 01",
-            "icon": "flip",
-            "title": "Geografi Jenis",
-            "badge": "WASPADA 01",
-            "desc": "gula jawa, kacang bogor -> huruf kecil (bukan lokasi peta)",
-            "fix": "Coret opsi pengecoh sebelum menghitung/memilih!"
+            "title": "Geografi Jadi Nama Jenis",
+            "badge": "gula jawa • kacang bogor",
+            "desc": "Menulis kapital pada kata daerah yang merujuk jenis makanan.",
+            "fix": "Bukan lokasi peta → tulis huruf kecil!"
           },
           {
             "num": "JEBAKAN 02",
-            "icon": "scope",
-            "title": "Jabatan Tanpa Nama",
-            "badge": "WASPADA 02",
-            "desc": "dilantik menjadi gubernur -> huruf 'g' kecil",
-            "fix": "Coret opsi pengecoh sebelum menghitung/memilih!"
+            "title": "Jabatan Tanpa Nama Diri",
+            "badge": "dilantik menjadi gubernur",
+            "desc": "Mengapitalkan nama jabatan saat tidak diikuti nama tokoh/wilayah.",
+            "fix": "Tanpa nama tokoh/wilayah → huruf kecil!"
           },
           {
             "num": "JEBAKAN 03",
-            "icon": "warn",
             "title": "Istilah vs Lembaga Asing",
-            "badge": "WASPADA 03",
-            "desc": "*work from home* (miring) vs World Health Organization (tegak, kapital)",
-            "fix": "Coret opsi pengecoh sebelum menghitung/memilih!"
+            "badge": "*work from home* vs WHO",
+            "desc": "Istilah asing wajib miring, sedangkan nama lembaga asing tegak.",
+            "fix": "Istilah asing = miring; lembaga = tegak kapital!"
           }
         ]
       }
@@ -130,12 +188,14 @@
     {
       "id": "scene-b2-funnel",
       "template": "step_funnel",
-      "start": 107.235,
+      "start": 113.8,
       "end": 135.935,
       "module": "B",
       "data": {
         "badge": "ALGORITMA CEPAT",
         "title": "Algoritma Eliminasi 3 Langkah",
+        "layout": "split_left",
+        "svg_prop": "filter_funnel_dots",
         "dots": [
           "1",
           "2",
@@ -146,20 +206,20 @@
         "steps": [
           {
             "tag": "LANGKAH 1",
-            "text": "Huruf G pada gubernur harus kecil karena tidak menyebut nama…"
+            "text": "Cek kata geografi: nama diri (kapital) vs nama jenis (kecil)"
           },
           {
             "tag": "LANGKAH 2",
-            "text": "Jebakan ketiga adalah membedakan istilah asing dan nama lembaga…"
+            "text": "Cek jabatan: wajib diikuti nama tokoh/wilayah untuk kapital"
           },
           {
             "tag": "LANGKAH 3",
-            "text": "Lihat perbandingan pada bagian bawah layar."
+            "text": "Bedakan istilah asing (miring) dan nama lembaga asing (tegak)"
           }
         ],
         "priority": {
-          "title": "★ ATURAN PRIORITAS:",
-          "text": "Eliminasi opsi pengecoh terlebih dahulu untuk mengunci akurasi."
+          "title": "★ ATURAN PRIORITAS EYD V:",
+          "text": "Judul buku/media/dokumen wajib huruf miring, bukan tanda petik."
         }
       }
     },
@@ -183,12 +243,12 @@
       "data": {
         "badge": "KUIS KILAT • MODUL 03",
         "left_mode": "quote",
-        "left_badge": "STIMULUS SOAL",
-        "left_title": "Kapital vs Miring (EYD V): Cek Visualnya!",
-        "left_body": "Bandingkan penulisan kalimat pada opsi A dan opsi B dengan saksama.",
-        "left_footer_1": "Bandingkan Opsi A vs Opsi B",
-        "left_footer_2": "Eliminasi jebakan klasik!",
-        "premise_fact": "Cermati kasus dan kaidah inti yang berlaku.",
+        "svg_prop": "quiz_context_badge",
+        "svg_preset": "eyd_magnifier",
+        "left_badge": "BEDAH EJAAN",
+        "left_footer_1": "Cek nama jenis vs nama diri",
+        "left_footer_2": "Cek judul buku = huruf miring",
+        "premise_fact": "Cermati penulisan kapital & huruf miring.",
         "premise_conc": "Subtes PBM • Uji Ketelitian 3 Detik",
         "question": "Manakah penulisan yang sesuai kaidah EYD V?",
         "keyword_mark": "EYD V",
@@ -209,11 +269,11 @@
           "premise_in": 142.6,
           "question_in": 148.135,
           "mark_in": 149.035,
-          "opt_a_in": 153.785,
-          "opt_b_in": 182.93,
+          "opt_a_in": 151.635,
+          "opt_b_in": 155.135,
           "wait_in": 159.96,
           "answer_start": 165.74,
-          "eliminate_wrong": 172.74
+          "eliminate_wrong": 182.93
         }
       }
     },

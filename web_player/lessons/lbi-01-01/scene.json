@@ -13,66 +13,115 @@
   },
   "scenes": [
     {
-      "id": "scene-a1-highlight",
-      "template": "text_highlight",
+      "id": "scene-a1-book",
+      "template": "story_flow",
       "start": 0.0,
-      "end": 40.22,
+      "end": 14.395,
       "module": "A",
       "data": {
-        "badge": "LBI • SCANNING CEPAT",
-        "title": "STOP Baca Teks dari Awal! Pakai Strategi 2 Tahap",
-        "source_tag": "KUTIPAN BACAAN",
-        "passage": "Pada tahun 2024, produksi panel surya nasional meningkat 40 persen tepat setelah pemerintah menurunkan tarif impor komponen utama untuk mempercepat transisi energi bersih daerah.",
-        "highlight_phrase": "meningkat 40 persen tepat setelah pemerintah menurunkan tarif impor",
-        "points": [
+        "badge": "LBI • STRATEGI 2 TAHAP",
+        "title": "STOP Baca Teks dari Awal Sampai Akhir!",
+        "layout": "split_left",
+        "svg_prop": "open_book_glow",
+        "prop_opts": {
+          "label": "Peta Mental Paragraf"
+        },
+        "cards": [
           {
-            "tag": "TAHAP 1",
-            "text": "1. Skimming: Peta kalimat awal paragraf (definisi, klasifikasi…",
-            "tone": "accent"
+            "tag": "MASALAH",
+            "text": "Membaca seluruh teks panjang dari awal hanya membuang waktu ujian.",
+            "tone": "danger"
           },
           {
-            "tag": "TAHAP 2",
-            "text": "2. Lock Keyword: Kunci pelaku, tahun, angka, atau penyebab dari soal",
-            "tone": "accent"
-          },
-          {
-            "tag": "TAHAP 3",
-            "text": "3. Scanning + Verifikasi: Sapu jangkar visual, lalu baca 1 kalimat…",
+            "tag": "SOLUSI 2 TAHAP",
+            "text": "Skimming peta paragraf dulu, baru Scanning kata kunci spesifik!",
             "tone": "correct"
           }
         ]
       }
     },
     {
-      "id": "scene-a2-flow",
+      "id": "scene-a2-highlight",
+      "template": "text_highlight",
+      "start": 14.395,
+      "end": 40.19,
+      "module": "A",
+      "data": {
+        "badge": "LBI • SKIMMING & LOCK KEYWORD",
+        "title": "Petakan Paragraf & Kunci Kata Kunci Soal",
+        "svg_prop": "highlighter_sweep_doc",
+        "prop_opts": {
+          "output": "Jangkar Fakta"
+        },
+        "source_tag": "KUTIPAN BACAAN",
+        "passage": "Pada tahun 2024, produksi panel surya nasional meningkat 40 persen tepat setelah pemerintah menurunkan tarif impor komponen utama untuk mempercepat transisi energi bersih daerah.",
+        "highlight_phrase": "meningkat 40 persen tepat setelah pemerintah menurunkan tarif impor",
+        "points": [
+          {
+            "tag": "TAHAP 1 • SKIMMING",
+            "text": "Baca kalimat awal tiap paragraf (definisi, klasifikasi, kronologi).",
+            "tone": "accent"
+          },
+          {
+            "tag": "TAHAP 2 • LOCK",
+            "text": "Kunci pelaku, tahun, angka %, atau penyebab dari pertanyaan.",
+            "tone": "correct"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-a3-compass",
       "template": "story_flow",
-      "start": 40.22,
+      "start": 40.19,
+      "end": 57.175,
+      "module": "A",
+      "data": {
+        "badge": "SCANNING VISUAL",
+        "title": "Sapu Mata Cepat ke Jangkar Visual Sasaran",
+        "layout": "split_right",
+        "svg_prop": "compass_context",
+        "prop_opts": {
+          "label": "Kunci Tahun, Angka & Pelaku"
+        },
+        "cards": [
+          {
+            "tag": "JANGAN BACA UTUH",
+            "text": "Jangan mengeja setiap kata—sapu cepat langsung ke paragraf sasaran.",
+            "tone": "accent"
+          },
+          {
+            "tag": "JANGKAR VISUAL",
+            "text": "Cari nama tempat, satuan ukuran, tahun, atau urutan proses.",
+            "tone": "correct"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-a4-web",
+      "template": "story_flow",
+      "start": 57.175,
       "end": 74.405,
       "module": "A",
       "data": {
-        "badge": "ALUR EKSTRAKSI",
-        "title": "Strategi 2 Tahap Anti Kehabisan Waktu",
-        "nodes": [
+        "badge": "VERIFIKASI KONTEKS",
+        "title": "Baca ±1 Kalimat Sebelum & Sesudah Titik Data",
+        "layout": "top_bottom",
+        "svg_prop": "evidence_web",
+        "prop_opts": {
+          "n1": "Kalimat Sebelum",
+          "n2": "Titik Informasi",
+          "n3": "Kalimat Sesudah",
+          "hub": "Konteks Terverifikasi"
+        },
+        "cards": [
           {
-            "icon": "1",
-            "label": "Skimming Awal",
-            "sub": "Peta topik paragraf",
-            "tone": "accent"
-          },
-          {
-            "icon": "2",
-            "label": "Lock Keyword",
-            "sub": "Pelaku, tahun, angka",
-            "tone": "accent"
-          },
-          {
-            "icon": "3",
-            "label": "Scan & Cek",
-            "sub": "Baca ±1 kalimat konteks",
+            "tag": "ANTI DISTORSI",
+            "text": "Pastikan konteks kuantitatif & kualitatif tepat dalam hitungan detik.",
             "tone": "correct"
           }
-        ],
-        "takeaway": "Kunci jangkar visual → Verifikasi 1 kalimat sebelum & sesudahnya!"
+        ]
       }
     },
     {
@@ -95,30 +144,32 @@
       "data": {
         "badge": "MODUL 02 • RADAR JEBAKAN",
         "title": "3 Jebakan Klasik yang Wajib Diwaspadai",
+        "svg_props": [
+          "chain_cause_effect",
+          "target_bullseye",
+          "trap_stamp_card"
+        ],
         "traps": [
           {
             "num": "JEBAKAN 01",
-            "icon": "flip",
-            "title": "Kecocokan Kata Permukaan",
-            "badge": "WASPADA 01",
-            "desc": "Frasa sama, tapi sebab-akibat/urutan dibalik",
-            "fix": "Coret opsi pengecoh sebelum menghitung/memilih!"
+            "title": "Kecocokan Permukaan",
+            "badge": "Frasa Sama, Logika Terbalik",
+            "desc": "Menyalin persis frasa teks tetapi membalik sebab-akibat/urutan.",
+            "fix": "Periksa arah hubungan sebab-akibatnya!"
           },
           {
             "num": "JEBAKAN 02",
-            "icon": "scope",
             "title": "Fakta Benar Salah Alamat",
-            "badge": "WASPADA 02",
-            "desc": "Ada di teks, tapi tidak menjawab soal",
-            "fix": "Coret opsi pengecoh sebelum menghitung/memilih!"
+            "badge": "Ada di Teks ≠ Menjawab Soal",
+            "desc": "Tertulis eksplisit di bacaan tetapi membahas pelaku/kriteria lain.",
+            "fix": "Cocokkan tepat dengan pelaku yang ditanya!"
           },
           {
             "num": "JEBAKAN 03",
-            "icon": "warn",
             "title": "Too Broad / Too Narrow",
-            "badge": "WASPADA 03",
-            "desc": "Waspadai kata ekstrem (semua, selalu, hanya)",
-            "fix": "Coret opsi pengecoh sebelum menghitung/memilih!"
+            "badge": "SEMUA • SELALU • HANYA",
+            "desc": "Memperluas data sebagian menjadi klaim absolut seluruhnya.",
+            "fix": "Coret langsung kata ekstrem tanpa dasar teks!"
           }
         ]
       }
@@ -132,6 +183,8 @@
       "data": {
         "badge": "ALGORITMA CEPAT",
         "title": "Algoritma Eliminasi 3 Langkah",
+        "layout": "split_left",
+        "svg_prop": "step_stairs_climb",
         "dots": [
           "1",
           "2",
@@ -142,20 +195,20 @@
         "steps": [
           {
             "tag": "LANGKAH 1",
-            "text": "Untuk mengeliminasi opsi dengan cepat, cocokkan subjek, predikat…"
+            "text": "Cocokkan Subjek & Predikat opsi dengan kalimat sasaran"
           },
           {
             "tag": "LANGKAH 2",
-            "text": "Jika satu detail kecil seperti persentase atau waktu meleset dari…"
+            "text": "Verifikasi angka tahun, persentase, dan urutan kronologi"
           },
           {
             "tag": "LANGKAH 3",
-            "text": "Verifikasi kecocokan syarat utama soal dengan pilihan jawaban."
+            "text": "Coret opsi jika satu detail kecil meleset dari teks"
           }
         ],
         "priority": {
-          "title": "★ ATURAN PRIORITAS:",
-          "text": "Eliminasi opsi pengecoh terlebih dahulu untuk mengunci akurasi."
+          "title": "★ ATURAN PRIORITAS SCANNING:",
+          "text": "Akurasi persentase & hubungan sebab-akibat mengalahkan kemiripan kata."
         }
       }
     },
@@ -179,11 +232,11 @@
       "data": {
         "badge": "KUIS KILAT • MODUL 03",
         "left_mode": "quote",
-        "left_badge": "STIMULUS SOAL",
-        "left_title": "STOP Baca Teks dari Awal! Pakai Strategi 2 Tahap",
-        "left_body": "\"Tahun 2024, produksi panel surya nasional naik 40% setelah pemerintah menurunkan tarif impor komponen utama.\"",
-        "left_footer_1": "Bandingkan Opsi A vs Opsi B",
-        "left_footer_2": "Eliminasi jebakan klasik!",
+        "svg_prop": "quiz_context_badge",
+        "svg_preset": "reading_scanner",
+        "left_badge": "STIMULUS BACAAN",
+        "left_footer_1": "Cocokkan sebab & persentase",
+        "left_footer_2": "Waspadai kata ekstrem!",
         "premise_fact": "\"Tahun 2024, produksi panel surya nasional naik 40% setelah pemerintah menurunkan tarif…",
         "premise_conc": "Subtes LBI • Uji Ketelitian 3 Detik",
         "question": "Manakah yang sesuai secara eksplisit?",
@@ -205,11 +258,11 @@
           "premise_in": 149.28,
           "question_in": 160.72,
           "mark_in": 161.62,
-          "opt_a_in": 193.055,
+          "opt_a_in": 166.085,
           "opt_b_in": 171.22,
           "wait_in": 179.63,
           "answer_start": 185.41,
-          "eliminate_wrong": 192.41
+          "eliminate_wrong": 193.055
         }
       }
     },

@@ -1,0 +1,217 @@
+/**
+ * SkolAce Living Motion Kit (V5+ Choreography Primitives)
+ * Centralized GSAP 60 FPS helpers so NO frame ever sits static > 2 seconds.
+ * All animations are timeline-scrubbable (100% deterministic via masterTl.time(t)).
+ */
+
+(function () {
+  "use strict";
+
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  function svgEl(tag, attrs = {}, text = null) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v !== null && v !== undefined) node.setAttribute(k, String(v));
+    }
+    if (text !== null && text !== undefined) node.textContent = String(text);
+    return node;
+  }
+
+  function prepDraw(el, length = null) {
+    if (!el) return 0;
+    let len = length;
+    if (!len) {
+      try {
+        len = typeof el.getTotalLength === "function" ? Math.ceil(el.getTotalLength()) : 300;
+      } catch {
+        len = 300;
+      }
+    }
+    gsap.set(el, { strokeDasharray: len, strokeDashoffset: len });
+    return len;
+  }
+
+  function drawPath(tl, el, atTime, duration = 0.72, ease = "power2.out", length = null) {
+    if (!el) return;
+    prepDraw(el, length);
+    tl.to(el, { strokeDashoffset: 0, duration, ease }, atTime);
+  }
+
+  function marchingDash(tl, el, start, end, dash = "10 8", speedPx = 34) {
+    if (!el || end <= start) return;
+    const dur = Math.max(0.5, end - start);
+    const totalOffset = -Math.round(dur * speedPx);
+    gsap.set(el, { strokeDasharray: dash, strokeDashoffset: 0 });
+    tl.to(el, { strokeDashoffset: totalOffset, duration: dur, ease: "none" }, start);
+  }
+
+  function ambientFloat(tl, el, start, end, ampY = 3, ampRot = 0) {
+    if (!el || end - start < 1.2) return;
+    const halfPeriod = 1.65;
+    const cycles = Math.max(1, Math.floor((end - start) / (halfPeriod * 2)));
+    const step = (end - start) / (cycles * 2);
+    for (let i = 0; i < cycles; i++) {
+      const tUp = start + i * 2 * step;
+      const tDown = tUp + step;
+      tl.to(
+        el,
+        { y: -ampY, rotation: ampRot, duration: step, ease: "sine.inOut" },
+        tUp
+      );
+      tl.to(
+        el,
+        { y: 0, rotation: 0, duration: step, ease: "sine.inOut" },
+        tDown
+      );
+    }
+  }
+
+  function attachCameraRig(tl, rig, start, end, cues = []) {
+    if (!rig || end <= start) return;
+    const dur = end - start;
+    // Continuous subtle breathing drift when no custom cues override
+    if (!cues || cues.length === 0) {
+      const mid = start + dur * 0.5;
+      tl.to(rig, { scale: 1.024, x: 0, y: 0, duration: dur * 0.48, ease: "sine.inOut" }, start + 0.1)
+        .to(rig, { scale: 1.0, x: 0, y: 0, duration: dur * 0.48, ease: "sine.inOut" }, mid);
+      return;
+    }
+
+    cues.forEach((cue) => {
+      tl.to(
+        rig,
+        {
+          scale: Math.min(1.09, Math.max(0.98, Number(cue.scale ?? 1.02))),
+          x: Math.max(-36, Math.min(36, Number(cue.x ?? 0))),
+          y: Math.max(-28, Math.min(28, Number(cue.y ?? 0))),
+          duration: Number(cue.duration ?? 1.1),
+          ease: cue.ease || "power2.inOut",
+        },
+        Number(cue.at ?? start)
+      );
+    });
+    // Return gently to 1.0 before scene exit
+    const settleAt = Math.max(start + 0.4, end - 0.85);
+    tl.to(rig, { scale: 1, x: 0, y: 0, duration: 0.65, ease: "power2.inOut" }, settleAt);
+  }
+
+  function shakeCamera(tl, rig, atTime, amp = 3, dur = 0.18) {
+    if (!rig) return;
+    const q = dur / 4;
+    tl.to(rig, { x: -amp, y: amp * 0.6, duration: q, ease: "none" }, atTime)
+      .to(rig, { x: amp, y: -amp * 0.6, duration: q, ease: "none" }, atTime + q)
+      .to(rig, { x: -amp * 0.6, y: amp * 0.4, duration: q, ease: "none" }, atTime + q * 2)
+      .to(rig, { x: 0, y: 0, duration: q, ease: "none" }, atTime + q * 3);
+  }
+
+  function sparkBurst(tl, parentSvg, cx, cy, colorVar, atTime, count = 7, radius = 52) {
+    if (!parentSvg) return [];
+    const wrap = svgEl("g", { transform: `translate(${cx}, ${cy})` });
+    const parts = [];
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + 0.25;
+      const dx = Math.cos(angle) * radius;
+      const dy = Math.sin(angle) * radius;
+      const shard = svgEl("circle", {
+        cx: 0,
+        cy: 0,
+        r: i % 2 === 0 ? 5 : 3.5,
+        fill: colorVar || "var(--v-accent)",
+      });
+      gsap.set(shard, { autoAlpha: 0, scale: 0.35, transformOrigin: "0px 0px" });
+      wrap.appendChild(shard);
+      parts.push({ shard, dx, dy });
+    }
+    parentSvg.appendChild(wrap);
+
+    parts.forEach(({ shard, dx, dy }, idx) => {
+      tl.to(shard, { autoAlpha: 1, scale: 1.15, duration: 0.11, ease: "power2.out" }, atTime + idx * 0.012);
+      tl.to(
+        shard,
+        { x: dx, y: dy, autoAlpha: 0, scale: 0.2, duration: 0.45, ease: "power3.out" },
+        atTime + 0.06 + idx * 0.012
+      );
+    });
+    return parts;
+  }
+
+  function springSwing(tl, el, atTime, fromVars = {}, toVars = {}) {
+    if (!el) return;
+    gsap.set(el, { autoAlpha: 0, ...fromVars });
+    tl.to(
+      el,
+      {
+        autoAlpha: 1,
+        x: 0,
+        y: 0,
+        rotation: 0,
+        scale: 1,
+        duration: 0.78,
+        ease: "elastic.out(1, 0.55)",
+        ...toVars,
+      },
+      atTime
+    );
+  }
+
+  function pulseHalo(tl, el, atTime, count = 2) {
+    if (!el) return;
+    for (let i = 0; i < count; i++) {
+      const t = atTime + i * 0.75;
+      tl.to(el, { scale: 1.07, duration: 0.32, ease: "power2.out" }, t)
+        .to(el, { scale: 1.0, duration: 0.38, ease: "power2.inOut" }, t + 0.32);
+    }
+  }
+
+  function revealMaskText(tl, el, atTime, duration = 0.48) {
+    if (!el) return;
+    gsap.set(el, { opacity: 0, y: 14, clipPath: "inset(0% 0% 100% 0%)" });
+    tl.to(
+      el,
+      {
+        opacity: 1,
+        y: 0,
+        clipPath: "inset(0% 0% 0% 0%)",
+        duration,
+        ease: "power3.out",
+      },
+      atTime
+    );
+  }
+
+  function sweepHighlighter(tl, markEl, atTime, duration = 0.65) {
+    if (!markEl) return;
+    gsap.set(markEl, { "--mark-progress": 0 });
+    tl.to(markEl, { "--mark-progress": 1, duration, ease: "power2.out" }, atTime);
+  }
+
+  function strikeMultiLine(tl, strikeEls, atTime, duration = 0.42) {
+    const els = Array.isArray(strikeEls) ? strikeEls : [strikeEls];
+    els.forEach((el, idx) => {
+      if (!el) return;
+      if (el.tagName && el.tagName.toLowerCase() === "line") {
+        drawPath(tl, el, atTime + idx * 0.14, duration, "power2.out");
+      } else {
+        gsap.set(el, { scaleX: 0, transformOrigin: "left center" });
+        tl.to(el, { scaleX: 1, duration, ease: "power2.out" }, atTime + idx * 0.14);
+      }
+    });
+  }
+
+  window.SkolAceMotionKit = {
+    svgEl,
+    prepDraw,
+    drawPath,
+    marchingDash,
+    ambientFloat,
+    attachCameraRig,
+    shakeCamera,
+    sparkBurst,
+    springSwing,
+    pulseHalo,
+    revealMaskText,
+    sweepHighlighter,
+    strikeMultiLine,
+  };
+})();

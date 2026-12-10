@@ -115,7 +115,8 @@
     });
 
     function runAutoFit() {
-      autoFitSvgBoxes(svg);
+      const virtualStage = document.getElementById("virtual-stage");
+      autoFitSvgBoxes(virtualStage || svg);
       if (activeZone) fitOverflowingContainers(activeZone);
       if (quizOverlay) fitOverflowingContainers(quizOverlay);
     }

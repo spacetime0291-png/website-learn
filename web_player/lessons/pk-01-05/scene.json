@@ -13,19 +13,59 @@
   },
   "scenes": [
     {
-      "id": "scene-a1-formula",
-      "template": "formula_katex",
+      "id": "scene-a1-machine",
+      "template": "story_flow",
       "start": 0.0,
-      "end": 30.855,
+      "end": 11.305,
       "module": "A",
       "data": {
-        "badge": "PK • KONSEP RUMUS",
-        "title": "Tak Perlu Faktorkan! Kuasai Vieta & Diskriminan",
+        "badge": "PK • STRATEGI CEPAT",
+        "title": "Tak Perlu Faktorkan Persamaan Kuadrat!",
+        "layout": "split_right",
+        "svg_prop": "equation_machine",
+        "prop_opts": {
+          "input_label": "ax²+bx+c",
+          "output_label": "-b/a & c/a",
+          "caption": "Rasio Koefisien Langsung"
+        },
+        "cards": [
+          {
+            "tag": "HINDARI LAMA",
+            "text": "Jangan buru-buru mencari akar x₁ dan x₂ satu per satu.",
+            "tone": "danger"
+          },
+          {
+            "tag": "PAKAI RASIO",
+            "text": "Gunakan langsung koefisien a, b, dan c lewat Teorema Vieta!",
+            "tone": "correct"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-a2-formula",
+      "template": "formula_katex",
+      "start": 11.305,
+      "end": 27.18,
+      "module": "A",
+      "data": {
+        "badge": "PK • TEOREMA VIETA",
+        "title": "Kuasai Rasio Vieta, Diskriminan & Puncak",
+        "layout": "split_left",
+        "svg_prop": "number_line_hop",
+        "prop_opts": {
+          "ticks": [
+            "x₁",
+            "xp = -b/2a",
+            "x₂"
+          ],
+          "label": "xp tepat di tengah x₁ & x₂"
+        },
         "formulas": [
           {
             "label": "TEOREMA VIETA",
             "latex": "x_1 + x_2 = -\\frac{b}{a}, \\quad x_1 \\cdot x_2 = \\frac{c}{a}",
-            "note": "Tanpa memfaktorkan akar!"
+            "note": "Tanpa memfaktorkan!"
           },
           {
             "label": "DISKRIMINAN",
@@ -35,41 +75,41 @@
           {
             "label": "TITIK PUNCAK",
             "latex": "x_p = -\\frac{b}{2a}, \\quad y_p = -\\frac{D}{4a}",
-            "note": "Nilai ekstrem parabola"
+            "note": "Nilai ekstrem kurva"
           }
         ],
-        "vars_title": "ARTI SIMBOL & KONDISI",
+        "vars_title": "ARTI SIMBOL KUNCI",
         "variables": [
           {
             "sym": "a > 0",
-            "desc": "Kurva parabola terbuka ke atas"
+            "desc": "Kurva terbuka ke atas"
           },
           {
             "sym": "D > 0",
-            "desc": "Memotong sumbu-x di 2 titik berbeda"
+            "desc": "Memotong sumbu-x di 2 titik"
           },
           {
             "sym": "D < 0",
-            "desc": "Melayang tanpa potong sumbu-x (Definit)"
+            "desc": "Melayang (Definit)"
           }
         ],
-        "insight": "Pakai rasio koefisien sebelum mencari nilai x satu per satu."
+        "insight": "Rasio koefisien jauh lebih cepat & anti salah hitung!"
       }
     },
     {
-      "id": "scene-a2-graph",
+      "id": "scene-a3-graph",
       "template": "graph_table",
-      "start": 30.855,
-      "end": 62.145,
+      "start": 27.18,
+      "end": 46.115,
       "module": "A",
       "data": {
-        "badge": "GRAFIK & TABEL",
-        "title": "Analisis Kurva Parabola & Diskriminan",
-        "chart_type": "parabola",
-        "chart_title": "Parabola f(x) = ax² + bx + c",
+        "badge": "GRAFIK PARABOLA",
+        "title": "Baca Kurva dari Tanda Koefisien a & D",
+        "layout": "split_left",
+        "svg_prop": "coord_plane_curve",
         "curve": {
           "a_sign": "+",
-          "label": "D > 0 (2 titik) vs D < 0 (Definit)"
+          "label": "a > 0 (ke atas) & Titik Puncak"
         },
         "table_headers": [
           "Kondisi",
@@ -90,18 +130,62 @@
           [
             "a > 0, D < 0",
             "Ke atas",
-            "Definit Positif (melayang)"
+            "Definit Positif"
           ],
           [
             "a < 0, D < 0",
             "Ke bawah",
-            "Definit Negatif (di bawah)"
+            "Definit Negatif"
           ]
         ],
         "key_points": [
           {
-            "tag": "KUNCI CEPAT",
-            "text": "Cek tanda a dan nilai D untuk menentukan posisi kurva secara instan.",
+            "tag": "ATURAN CEPAT",
+            "text": "Tanda a mengatur arah bukaan; nilai D mengatur jumlah titik potong.",
+            "tone": "correct"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-a4-bars",
+      "template": "graph_table",
+      "start": 46.115,
+      "end": 62.145,
+      "module": "A",
+      "data": {
+        "badge": "DEFINIT & KEDUDUKAN",
+        "title": "Jumlah Titik Potong Sumbu-x & Garis",
+        "layout": "top_bottom",
+        "svg_prop": "bar_chart_animated",
+        "bars": [
+          {
+            "label": "D > 0 (Potong)",
+            "value": 2,
+            "display": "2 Titik",
+            "highlight": true
+          },
+          {
+            "label": "D = 0 (Singgung)",
+            "value": 1,
+            "display": "1 Titik"
+          },
+          {
+            "label": "D < 0 (Definit)",
+            "value": 0.22,
+            "display": "0 Titik",
+            "tone": "danger"
+          }
+        ],
+        "key_points": [
+          {
+            "tag": "DEFINIT",
+            "text": "Jika D < 0, kurva melayang tanpa menyentuh sumbu-x sama sekali.",
+            "tone": "accent"
+          },
+          {
+            "tag": "GARIS & KURVA",
+            "text": "Cek D dari selisih persamaan untuk posisi garis & pertidaksamaan.",
             "tone": "correct"
           }
         ]
@@ -127,30 +211,32 @@
       "data": {
         "badge": "MODUL 02 • RADAR JEBAKAN",
         "title": "3 Jebakan Klasik yang Wajib Diwaspadai",
+        "svg_props": [
+          "trap_stamp_card",
+          "split_mirror_fix",
+          "data_table_scanner"
+        ],
         "traps": [
           {
             "num": "JEBAKAN 01",
-            "icon": "flip",
-            "title": "Pola Jebakan 1",
-            "badge": "WASPADA 01",
-            "desc": "Lupa tanda minus pada x₁ + x₂ = -b/a & xp = -b/(2a)",
-            "fix": "Coret opsi pengecoh sebelum menghitung/memilih!"
+            "title": "Lupa Tanda Minus",
+            "badge": "x₁+x₂ = -b/a & xp = -b/2a",
+            "desc": "Langsung membagi b/a tanpa membalik tanda negatifnya.",
+            "fix": "Selalu tulis tanda minus di depan -b/a!"
           },
           {
             "num": "JEBAKAN 02",
-            "icon": "scope",
-            "title": "Pola Jebakan 2",
-            "badge": "WASPADA 02",
-            "desc": "Definit positif berarti a > 0 & D < 0 (bukan D > 0!)",
-            "fix": "Coret opsi pengecoh sebelum menghitung/memilih!"
+            "title": "Salah Syarat Definit",
+            "badge": "Definit Positif: a>0 & D<0",
+            "desc": "Mengira definit positif berarti D > 0, padahal harus D < 0.",
+            "fix": "Definit = kurva melayang (D < 0)!"
           },
           {
             "num": "JEBAKAN 03",
-            "icon": "warn",
-            "title": "Pola Jebakan 3",
-            "badge": "WASPADA 03",
-            "desc": "Kecukupan Data — cek syarat a ≠ 0 dan kecukupan nilai D",
-            "fix": "Coret opsi pengecoh sebelum menghitung/memilih!"
+            "title": "Jebakan Kecukupan Data",
+            "badge": "Cek Syarat a ≠ 0 & Nilai D",
+            "desc": "Hanya tahu koefisien a tanpa nilai c belum mengunci D.",
+            "fix": "Pastikan nilai D terkunci & syarat a ≠ 0!"
           }
         ]
       }
@@ -164,6 +250,8 @@
       "data": {
         "badge": "ALGORITMA CEPAT",
         "title": "Algoritma Eliminasi 3 Langkah",
+        "layout": "split_left",
+        "svg_prop": "step_stairs_climb",
         "dots": [
           "1",
           "2",
@@ -174,20 +262,20 @@
         "steps": [
           {
             "tag": "LANGKAH 1",
-            "text": "Ketiga, jebakan pada soal kecukupan data yang menanyakan letak akar…"
+            "text": "Pastikan koefisien utama a ≠ 0 agar kurva berbentuk parabola"
           },
           {
             "tag": "LANGKAH 2",
-            "text": "Pernyataan satu sering hanya memberi koefisien utama tanpa nilai…"
+            "text": "Cek apakah a dan konstanta c mengunci tanda Diskriminan D"
           },
           {
             "tag": "LANGKAH 3",
-            "text": "Jangan langsung memilih cukup sebelum memastikan apakah kedua…"
+            "text": "Eliminasi opsi cukup jika D masih bisa positif atau negatif"
           }
         ],
         "priority": {
-          "title": "★ ATURAN PRIORITAS:",
-          "text": "Eliminasi opsi pengecoh terlebih dahulu untuk mengunci akurasi."
+          "title": "★ KUNCI KECUKUPAN DATA:",
+          "text": "Jangan pilih cukup sebelum nilai D benar-benar terkunci!"
         }
       }
     },
@@ -211,10 +299,10 @@
       "data": {
         "badge": "KUIS KILAT • MODUL 03",
         "left_mode": "katex",
-        "left_badge": "MODEL PERSAMAAN",
-        "left_title": "Periksa Koefisien & Diskriminan",
-        "left_latex": "f(x) = -2x^2 + 4x - 5",
-        "left_footer_1": "Cek tanda a (arah bukaan kurva)",
+        "svg_prop": "quiz_context_badge",
+        "svg_preset": "parabola_negatif",
+        "left_badge": "MODEL PARABOLA",
+        "left_footer_1": "Cek tanda a (bukaan kurva)",
         "left_footer_2": "Cek D = b² - 4ac (titik potong)",
         "premise_fact": "Tak Perlu Faktorkan! Kuasai Vieta & Diskriminan",
         "premise_conc": "Fokus Soal: f(x) = -2x² + 4x - 5",

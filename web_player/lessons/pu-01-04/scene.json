@@ -21,26 +21,8 @@
       "data": {
         "badge": "KASUS PEMBUKA",
         "title": "Kafe Ramai Usai Pasang Lampu Neon",
-        "nodes": [
-          {
-            "icon": "💡",
-            "label": "NEON KAFE",
-            "sub": "Pasang lampu baru",
-            "tone": "accent"
-          },
-          {
-            "icon": "👥",
-            "label": "Ramai Pengunjung",
-            "sub": "Tepat di hari sama",
-            "tone": "accent"
-          },
-          {
-            "icon": "↑",
-            "label": "Omzet Naik",
-            "sub": "Pemilik yakin efek lampu",
-            "tone": "correct"
-          }
-        ],
+        "layout": "hero",
+        "svg_prop": "cafe_neon_scene",
         "twist": {
           "label": "DISKON BESAR?",
           "tone": "danger"
@@ -57,6 +39,8 @@
       "data": {
         "badge": "ANATOMI ARGUMEN",
         "title": "Jembatan Asumsi: Memperkuat vs Memperlemah",
+        "layout": "hero",
+        "svg_prop": "cracking_bridge",
         "left_island": "Fakta Awal",
         "left_sub": "(Pulau 1)",
         "right_island": "Kesimpulan",
@@ -76,6 +60,8 @@
       "data": {
         "badge": "RESOLUSI PARADOKS",
         "title": "Menyelesaikan Paradoks Dua Fakta",
+        "layout": "split_left",
+        "svg_prop": "paradox_clash",
         "mode": "implication",
         "premise_p": "Fakta A",
         "conclusion_q": "Fakta B",
@@ -103,6 +89,8 @@
       "data": {
         "badge": "KUALITAS BUKTI",
         "title": "Bandingkan Kualitas Bukti",
+        "layout": "split_right",
+        "svg_prop": "tipping_balance",
         "left_title": "Fakta Objektif",
         "left_sub": "Terukur & Data Jelas",
         "right_title": "Opini Emosional",
@@ -121,6 +109,8 @@
       "data": {
         "badge": "FOKUS LINGKUP",
         "title": "Arah Panah Bukti ke Inti Simpulan",
+        "layout": "top_bottom",
+        "svg_prop": "target_bullseye",
         "core_label": "Inti",
         "mid_label": "Simpulan",
         "hit_label": "TEPAT SASARAN",
@@ -148,10 +138,15 @@
       "data": {
         "badge": "MODUL 02 • RADAR JEBAKAN",
         "title": "3 Jebakan Klasik yang Wajib Diwaspadai",
+        "svg_props": [
+          "chain_cause_effect",
+          "trap_stamp_card",
+          "split_mirror_fix"
+        ],
         "traps": [
           {
             "num": "JEBAKAN 01",
-            "icon": "flip",
+            "svg_prop": "chain_cause_effect",
             "title": "Korelasi ≠ Kausalitas",
             "badge": "A & B Bersamaan ≠ Sebab",
             "desc": "Dua kejadian berbarengan belum tentu saling menyebabkan.",
@@ -159,7 +154,7 @@
           },
           {
             "num": "JEBAKAN 02",
-            "icon": "scope",
+            "svg_prop": "trap_stamp_card",
             "title": "Kata Ekstrem Absolut",
             "badge": "SEMUA • SELALU • PASTI",
             "desc": "Klaim 100% tanpa pengecualian sangat rapuh dan mudah patah.",
@@ -167,7 +162,7 @@
           },
           {
             "num": "JEBAKAN 03",
-            "icon": "warn",
+            "svg_prop": "split_mirror_fix",
             "title": "Balik Arah & Opini Luar",
             "badge": "B → A / Opini Subjektif",
             "desc": "Membalik arah sebab-akibat atau menyodorkan opini luar lingkup.",
@@ -185,6 +180,8 @@
       "data": {
         "badge": "ALGORITMA CEPAT",
         "title": "Algoritma Eliminasi 3 Langkah",
+        "layout": "split_left",
+        "svg_prop": "filter_funnel_dots",
         "dots": [
           "1",
           "2",
@@ -232,6 +229,7 @@
       "data": {
         "badge": "KUIS KILAT • MODUL 03",
         "left_mode": "svg_case",
+        "svg_prop": "bike_pollution_scene",
         "svg_preset": "bike_pollution",
         "left_badge": "ILUSTRASI KASUS",
         "left_footer_1": "Fakta: Polusi turun bersamaan",
